@@ -9,7 +9,7 @@ import { choose, declareMatta, type Level } from './ai';
 import { DEFAULT_RULES, MATTA, PRIMIERA, bestFour, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, value, type Card, type Knock, type Rules, type SideScore, type State } from './engine';
 import { BACKS, backFor, backUrl } from './backs';
 import { DECKS, cardUrl, deckById, type Deck } from './decks';
-import { LANGS, RTL, cardText, first, list, loadLang, rankName, setSuits, t } from './i18n';
+import { LANGS, RTL, cardText, digits, first, list, loadLang, rankName, setSuits, t } from './i18n';
 import { setSound, sfx, unlock } from './sound';
 
 interface Settings { lang: string; deck: string; backs: Record<string, string>; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: TableId; fast: boolean }
@@ -155,7 +155,7 @@ function options() {
     toggle(t('sound'), t('soundNote'), set.sound, v => { set.sound = v; unlock(); }),
     toggle(t('fast'), t('fastNote'), set.fast, v => { set.fast = v; }),
     H(t('house')), P('houseNote'),
-    h('p', { class: 'lab' }, t('target')), seg(t('target'), [['26', 26], ['51', 51], ['101', 101]], set.rules.target, v => { set.rules.target = v; }),
+    h('p', { class: 'lab' }, t('target')), seg(t('target'), ([26, 51, 101] as const).map(v => [digits(v), v] as [string, number]), set.rules.target, v => { set.rules.target = v; }),
     toggle(t('low13'), t('low13Note'), set.rules.stackKnocks, v => { set.rules.stackKnocks = v; }),
     toggle(t('pic7'), t('pic7Note'), set.rules.piccolaTo7, v => { set.rules.piccolaTo7 = v; }));
 }
@@ -245,7 +245,7 @@ function layout(delay?: (c: Card) => number) {
   const ph = [54, Math.min(g.top, 84)], px = [g.W - 14 - 54 * g.a, g.W - 14 - ph[1]! * g.a], py = [g.bandY + 4, 8];
   s.piles.forEach((p, side) => p.forEach((c, i) => put(c, px[side]! - Math.min(i, 20) * 0.3, py[side]! - Math.min(i, 20) * 0.25, ph[side]!, false, i)));
   const val = els[MATTA]!.querySelector<HTMLElement>('.val')!, showVal = s.matta > 0 && !s.piles.some(p => p.includes(MATTA));
-  val.hidden = !showVal; val.textContent = showVal ? `= ${s.matta === 1 ? list('short')[0] : s.matta < 8 ? s.matta : list('short')[s.matta - 7]}` : '';
+  val.hidden = !showVal; val.textContent = showVal ? `= ${s.matta === 1 ? list('short')[0] : s.matta < 8 ? digits(s.matta) : list('short')[s.matta - 7]}` : '';
   if (floating) { put(floating.c, floating.x, floating.y, floating.k, true, 75); }
   const nm = NAMES(s.n), at: [number, number][] = s.n === 2 ? [[g.W / 2, g.bandY + 20], [g.W / 2, g.top + 12]] : [[g.W / 2, g.bandY + 20], [g.W - 34, g.ty + g.th / 2 - 96], [g.W / 2, g.top + 12], [30, g.ty + g.th / 2 - 96]];
   const geoW = g.W;
@@ -256,12 +256,12 @@ function layout(delay?: (c: Card) => number) {
   });
   badge(0, px[0]! - 6, py[0]! + 16, s); badge(1, px[1]! + ph[1]! * g.a / 2, py[1]! + ph[1]! + 4, s);
   const [us, them] = s.n === 2 ? [nm[0]!, nm[1]!] : list('usThem');
-  scoreEl.replaceChildren(h('span', {}, us!, h('b', {}, String(s.totals[0]))), h('span', {}, them!, h('b', {}, String(s.totals[1]))), h('i', {}, t('to', { n: s.rules.target })));
+  scoreEl.replaceChildren(h('span', {}, us!, h('b', {}, digits(s.totals[0]))), h('span', {}, them!, h('b', {}, digits(s.totals[1]))), h('i', {}, t('to', { n: s.rules.target })));
 }
 function badge(side: number, x: number, y: number, s: State) {
   let b = board.querySelector<HTMLElement>(`.tag.b${side}`);
   if (!b) { b = h('div', { class: `tag b${side}` }); board.append(b); }
-  b.replaceChildren(...(s.scope[side] ? [h('em', { title: t('bonus') }, `+${s.scope[side]}`)] : []));
+  b.replaceChildren(...(s.scope[side] ? [h('em', { title: t('bonus') }, `+${digits(s.scope[side]!)}`)] : []));
   b.style.left = `${x - (side ? 0 : 18)}px`; b.style.top = `${y}px`;
 }
 async function say(big: string, small = '', ms = 1350) { const e = h('div', { class: 'say', role: 'status' }, h('b', { class: 'serif' }, big), small ? h('span', {}, small) : null); board.append(e); await wait(ms); e.remove(); }
@@ -304,7 +304,7 @@ function offerKnock(k: Knock) {
       P('mattaNote'),
       h('div', { class: 'opts vals' }, ...k.mattas.map(v => h('button', { 'data-matta': v, on: () => void claim(v) }, first(rankName(v))))));
     board.append(trayEl);
-  } }, `Bussa! +${k.points}`);
+  } }, `Bussa! +${digits(k.points)}`);
   knockEl.style.top = `${geo().bandY + 8}px`; board.append(knockEl); tags[0]!.style.visibility = 'hidden'; // the button says it is your turn
 }
 /** Runs the computer's turns until it is yours. */
@@ -396,10 +396,10 @@ function results() {
       row('Denari', 'dinæ', t('xDen'), a.diamondsPt, b.diamondsPt, () => [P('xDen1'), ...both(i => [dia[i]!.length ? minis(dia[i]!) : text(t('none'))])], String(a.diamonds), String(b.diamonds)),
       row('Settebello', 'settebello', t('xSet'), a.settebello, b.settebello, () => [P('xSet1'), minis([6]), h('p', {}, t('took', { who: en[a.settebello ? 0 : 1]! }))]),
       row('Primiera', 'primmea', t('xPri'), a.primieraPt, b.primieraPt, () => [P('xPri1'),
-        h('p', { class: 'vals' }, ...[7, 6, 1, 5, 4, 3, 2].map(v => h('span', {}, `${rankName(v)} = ${PRIMIERA[v]}`)), h('span', {}, `${[8, 9, 10].map(v => rankName(v)).join(' / ')} = ${PRIMIERA[8]}`)), P('xPri2'),
+        h('p', { class: 'vals' }, ...[7, 6, 1, 5, 4, 3, 2].map(v => h('span', {}, `${rankName(v)} = ${digits(PRIMIERA[v]!)}`)), h('span', {}, `${[8, 9, 10].map(v => rankName(v)).join(' / ')} = ${digits(PRIMIERA[8]!)}`)), P('xPri2'),
         ...both(i => [minis(bestFour(s.piles[i]!)), text(sc[i].primiera === null ? t('missing') : t('totalN', { n: sc[i].primiera! }))])], a.primiera === null ? '–' : String(a.primiera), b.primiera === null ? '–' : String(b.primiera)),
       row('Piccola', 'scâ bassa', t('xPic'), a.piccola, b.piccola, () => [h('p', {}, t('xPic1', { n: runTop })), ...both(i => { const p = sc[i].piccola; return [p ? minis(dia[i]!.slice(0, p)) : text(t('noRun'))]; })]),
-      row('Grande', 'scâ erta', t('xGra'), a.grande, b.grande, () => [P('xGra1'), minis([7, 8, 9]), ...both(i => [h('span', { dir: 'ltr' }, `${dia[i]!.filter(c => c >= 7).length} / 3`)])]),
+      row('Grande', 'scâ erta', t('xGra'), a.grande, b.grande, () => [P('xGra1'), minis([7, 8, 9]), ...both(i => [h('span', { dir: 'ltr' }, digits(`${dia[i]!.filter(c => c >= 7).length} / 3`))])]),
       h('tr', { class: 'sum' }, h('td', {}, 'Totale'), h('td', {}, String(a.total)), h('td', {}, String(b.total))))),
     h('div', { class: 'race' }, ...[us, them].flatMap((n, i) => { const pts = s.totals[i]!, bar = h('i'); bar.style.width = `${Math.min(100, pts / s.rules.target * 100)}%`; return [h('div', {}, h('span', { style: 'all:unset' }, n!), h('span', { style: 'all:unset' }, `${pts} / ${s.rules.target}`)), h('span', { class: i ? 'them' : '' }, bar)]; })),
     h('button', { class: 'big', 'data-next': '1', on: () => {
