@@ -1,3 +1,4 @@
+import { TABLES, tableById, tableUrl, type TableId } from './tables';
 import '@fontsource/bodoni-moda/600.css'; import '@fontsource/bodoni-moda/600-italic.css'; import '@fontsource/bodoni-moda/700-italic.css';
 import '@fontsource/cinzel-decorative/latin-900.css';
 import '@fontsource/molle/latin-400-italic.css';
@@ -8,7 +9,7 @@ import { BACKS, backFor, backUrl } from './backs';
 import { DECKS, cardName, cardUrl, deckById } from './decks';
 import { setSound, sfx, unlock } from './sound';
 
-interface Settings { deck: string; backs: Record<string, string>; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: 'verde' | 'ardesia' | 'vino'; fast: boolean }
+interface Settings { deck: string; backs: Record<string, string>; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: TableId; fast: boolean }
 interface Saved { s: State; opening: boolean; result: { sc: [SideScore, SideScore]; winner: number } | null; level: Level }
 const load = <T,>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? 'null') as T; } catch { return null; } };
 const store = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: play on without saving */ } };
@@ -19,7 +20,12 @@ let game: Saved | null = load<Saved>('cirulla:game');
 if (game) { game.s.matta ??= 0; game.s.knocks ??= [0, 0]; game.result?.sc.forEach(x => { x.knocks ??= 0; }); } // games saved by older versions
 let run = 0;            // changes whenever the table is left, so old animations stop
 let screen: 'home' | 'table' = 'home';
-const apply = () => { document.documentElement.dataset.table = set.table; setSound(set.sound); store('cirulla:settings', set); };
+const apply = () => {
+  const t = tableById(set.table), root = document.documentElement; set.table = root.dataset.table = t.id;
+  root.style.setProperty('--felt2', t.edge); root.style.setProperty('--cloth', `url("${tableUrl(t.id)}")`);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t.edge);
+  setSound(set.sound); store('cirulla:settings', set);
+};
 const save = () => store('cirulla:game', game);
 const NAMES = (n: number) => (n === 2 ? ['You', 'Baciccia'] : ['You', 'Baciccia', 'Giggia', 'Steva']);
 
@@ -117,10 +123,18 @@ function toggle(label: string, note: string, cur: boolean, f: (v: boolean) => vo
   const b = h('button', { class: 'row', role: 'switch', 'aria-checked': cur, on: () => { cur = !cur; b.setAttribute('aria-checked', String(cur)); f(cur); apply(); } }, h('span', {}, label, h('small', {}, note)), h('span', { class: 'sw' }));
   return b;
 }
+function tablePicker() {
+  const box = h('div', { class: 'backs cloths', role: 'group', 'aria-label': 'Table' });
+  for (const t of TABLES) box.append(h('button', { 'aria-pressed': set.table === t.id, 'data-cloth': t.id, on: () => {
+    set.table = t.id; apply(); box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cloth === t.id)));
+  } }, h('span', { class: 'cloth', style: `background-image:url("${tableUrl(t.id)}")` }, img('c7'), img('d7')), h('b', {}, t.name), h('small', {}, t.note)));
+  requestAnimationFrame(() => { const on = box.querySelector<HTMLElement>('[aria-pressed=true]'); if (on) box.scrollLeft = on.offsetLeft - 60; });
+  return box;
+}
 function options() {
   sheet('Options',
     h('h2', { class: 'serif' }, 'Table'),
-    seg('Table', [['Green felt', 'verde'], ['Slate', 'ardesia'], ['Wine', 'vino']] as [string, Settings['table']][], set.table, v => { set.table = v; }),
+    tablePicker(),
     h('h2', { class: 'serif' }, `Card backs: ${deckById(set.deck).name}`), backPicker(set.deck),
     h('button', { class: 'row', on: allBacks }, h('span', {}, 'Backs for every deck', h('small', {}, 'Six each, from all over Italy')), h('span', { class: 'go' }, '›')),
     h('h2', { class: 'serif' }, 'Play'),
@@ -151,7 +165,7 @@ function credits() {
   sheet('Credits', h('p', {}, 'A free game made for fun, with no ads and nothing to buy. The card designs belong to their makers and to the people who scanned them. Thank you to all of them. If something here is yours and you want it changed or removed, please open an issue.'),
     links([['Report a card or ask for removal', 'https://github.com/Mpenja/cirulla/issues']]),
     ...DECKS.flatMap(d => [h('h2', { class: 'serif' }, d.name), h('p', {}, d.credit), links(d.links)]),
-    h('h2', { class: 'serif' }, 'Card backs'), h('p', {}, 'Drawn for this game, each inspired by its part of Italy.'),
+    h('h2', { class: 'serif' }, 'Card backs'), h('p', {}, 'Drawn for this game, each inspired by its part of Italy. The tables were made for it too.'),
     h('h2', { class: 'serif' }, 'Rules'), h('p', {}, 'Based on John McLeod\'s description of Cirulla and the Italian Wikipedia. Genoese scoring names from sbiro.eu, a site on traditional Ligurian card games.'), links([['pagat.com', 'https://www.pagat.com/fishing/cirulla.html'], ['Wikipedia', 'https://it.wikipedia.org/wiki/Cirulla'], ['sbiro.eu', 'https://sbiro.eu/cirolla.html']]),
     h('h2', { class: 'serif' }, 'Licences'), h('p', {}, 'Images under CC BY-SA were cropped and resized, and these versions are shared under the same licences. Typefaces: Bodoni Moda, Cinzel Decorative and Molle, SIL Open Font License.'),
     links([['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], ['Open Font License', 'https://openfontlicense.org/']]));

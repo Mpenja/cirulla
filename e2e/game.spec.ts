@@ -42,3 +42,18 @@ test('sheets, decks and offline', async ({ page, context }) => {
   expect(await page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>('.card img')].every(i => i.naturalWidth > 0))).toBe(true);
   expect(await page.evaluate(async () => { const u = getComputedStyle(document.querySelector('.card .bk')!).backgroundImage.slice(5, -2); const i = new Image(); i.src = u; await i.decode(); return u.includes('gondola') && i.naturalWidth > 0; })).toBe(true);
 });
+test('every table can be picked and is kept', async ({ page, context }) => {
+  await page.goto('/'); await page.evaluate(async () => { await navigator.serviceWorker.ready; }); await context.setOffline(true);
+  const ids = ['verde', 'ardesia', 'vino', 'osteria', 'marmo', 'mare', 'cotto', 'quadretti'];
+  for (const id of ids) {
+    await page.getByRole('button', { name: 'Options' }).click(); await expect(page.locator('[data-cloth]')).toHaveCount(ids.length);
+    if (id === 'verde') { await page.waitForTimeout(500); await shot(page, 'options-tables'); }
+    await page.locator(`[data-cloth=${id}]`).click(); await expect(page.locator(`[data-cloth=${id}]`)).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Done' }).click(); await page.reload();
+    expect(await page.evaluate(async () => { const u = getComputedStyle(document.querySelector('#app')!).backgroundImage.match(/url\("(.*?)"\)/)![1]!; const i = new Image(); i.src = u; await i.decode(); return u; })).toContain(`/tables/${id}.webp`);
+    await page.waitForTimeout(300); await shot(page, `cloth-home-${id}`);
+    await page.getByRole('button', { name: 'New game' }).click(); if (await page.locator('.sheet').count()) await page.locator('.sheet .big').first().click();
+    await page.waitForSelector('.card.mine:not(.wait)', { timeout: 30_000 }); await page.waitForTimeout(500); await shot(page, `cloth-play-${id}`);
+    await page.getByRole('button', { name: 'Back to menu' }).click();
+  }
+});
