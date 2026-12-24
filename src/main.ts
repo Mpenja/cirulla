@@ -1,4 +1,5 @@
 import '@fontsource/bodoni-moda/600.css'; import '@fontsource/bodoni-moda/600-italic.css'; import '@fontsource/bodoni-moda/700-italic.css';
+import '@fontsource/elsie-swash-caps/latin-900.css';
 import './style.css';
 import { choose, type Level } from './ai';
 import { DEFAULT_RULES, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, type Card, type Rules, type SideScore, type State } from './engine';
@@ -34,6 +35,29 @@ const wait = (ms: number) => new Promise<void>(r => setTimeout(r, set.fast ? ms 
 const img = (id: string, deck = set.deck) => h('img', { src: cardUrl(deck, id), alt: cardName(deckById(deck), id), draggable: 'false' });
 
 // ───────── home ─────────
+const PIPS = {
+  d: 'M12 2Q15 8 20 12Q15 16 12 22Q9 16 4 12Q9 8 12 2Z',
+  c: 'M12 21C5 15 3 12 3 8.4C3 5.4 5.2 3.4 7.7 3.4C9.6 3.4 11.2 4.5 12 6.2C12.8 4.5 14.4 3.4 16.3 3.4C18.8 3.4 21 5.4 21 8.4C21 12 19 15 12 21Z',
+};
+const ICONS = {
+  decks: '<rect x="3.5" y="6" width="10" height="14" rx="1.6" transform="rotate(-10 8 13)"/><rect x="10" y="4.5" width="10" height="14" rx="1.6" transform="rotate(8 15 12)" fill="var(--tile)"/>',
+  options: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+  rules: '<path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.500 0 8.500 1.500c2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500zM12 6.500v13"/>',
+  credits: '<path d="M4 20c1-6 5-12 15-16c0 8-5 12-11 12M4 20l5-6"/>',
+};
+/** Inline drawing, only ever from the fixed strings in this file. */
+function svg(box: string, inner: string, cls = ''): Element { const t = document.createElement('template'); t.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" class="${cls}" aria-hidden="true">${inner}</svg>`; return t.content.firstElementChild!; }
+function title(): HTMLElement {
+  const arc = (dx: number, dy: number, attr: string) => `<text transform="translate(${dx} ${dy})" ${attr}><textPath href="#arc" startOffset="50%" text-anchor="middle">Cirulla</textPath></text>`;
+  const depth = Array.from({ length: 7 }, (_, i) => arc(0, 7 - i, 'fill="#8c2420" stroke="#8c2420" stroke-width="5"')).join('');
+  return h('h1', { class: 'mark', 'aria-label': 'Cirulla' }, svg('0 0 360 176', `
+    <defs><path id="arc" d="M14 118Q180 74 346 118"/><path id="rib" d="M88 158Q180 135 272 158"/>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fff6d6"/><stop offset=".52" stop-color="#f3d385"/><stop offset=".56" stop-color="#e2b04a"/><stop offset="1" stop-color="#f7dd98"/></linearGradient></defs>
+    <g class="word">${arc(0, 12, 'fill="#08201a" stroke="#08201a" stroke-width="9" opacity=".55"')}${depth}${arc(0, 0, 'fill="none" stroke="#5e1512" stroke-width="7"')}${arc(0, 0, 'fill="url(#gold)"')}</g>
+    <g stroke="#3a2408" stroke-width="1.600" stroke-linejoin="round"><path d="M80 146L48 158L60 164L52 176L92 166zM280 146L312 158L300 164L308 176L268 166z" fill="#c08f2c"/>
+      <path d="M72 142Q180 116 288 142L284 166Q180 141 76 166z" fill="#f1cd68"/></g>
+    <text class="motto" fill="#3a2408"><textPath href="#rib" startOffset="50%" text-anchor="middle">Il gioco di Genova</textPath></text>`));
+}
 function home() {
   run++; screen = 'home'; app.replaceChildren();
   const fan = h('div', { class: 'fan' });
@@ -41,14 +65,20 @@ function home() {
   const live = game && game.s.phase !== 'gameOver';
   const start = () => { unlock(); game = { s: newMatch(set.n, set.rules, Math.random), opening: true, result: null, level: set.level }; save(); table(true); };
   app.append(h('div', { class: 'home' },
-    h('div', {}, h('h1', { class: 'serif' }, 'Cirulla'), fan),
+    h('div', {}, title(), fan),
     h('div', {},
       seg<2 | 4>('Players', [['1 against 1', 2], ['2 against 2', 4]], set.n, v => { set.n = v; }),
       seg<Level>('Computer', [['Easy', 'easy'], ['Hard', 'hard']], set.level, v => { set.level = v; }),
-      live && h('button', { class: 'big', on: () => { unlock(); table(false); } }, `Continue, ${game!.s.totals[0]} to ${game!.s.totals[1]}`),
-      h('button', { class: live ? 'big alt' : 'big', on: start }, 'New game'),
-      h('div', { class: 'links' }, h('button', { on: decks }, 'Decks'), h('button', { on: options }, 'Options'), h('button', { on: rules }, 'How to play'), h('button', { on: credits }, 'Credits')))));
+      live && plaque('Continue', `${game!.s.totals[0]} to ${game!.s.totals[1]}`, () => { unlock(); table(false); }),
+      plaque('New game', '', start, !!live),
+      h('nav', { class: 'tiles' }, tile('Decks', ICONS.decks, decks), tile('Options', ICONS.options, options), tile('How to play', ICONS.rules, rules), tile('Credits', ICONS.credits, credits)))));
 }
+function plaque(text: string, note: string, on: () => void, quiet = false) {
+  const pip = (d: string) => svg('0 0 24 24', `<path d="${d}" fill="currentColor"/>`, 'pip');
+  const b = h('button', { class: `plaque${quiet ? ' quiet' : ''}`, on });
+  b.append(pip(PIPS.d), h('span', {}, h('b', { class: 'serif' }, text), note ? h('small', {}, note) : null), pip(PIPS.c)); return b;
+}
+const tile = (text: string, icon: string, on: () => void) => { const b = h('button', { on }); b.append(svg('0 0 24 24', `<g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`), text); return b; };
 function seg<T>(label: string, opts: [string, T][], cur: T, pick: (v: T) => void) {
   const box = h('div', { class: 'seg', role: 'group', 'aria-label': label });
   opts.forEach(([t, v]) => box.append(h('button', { 'aria-pressed': v === cur, on: () => { pick(v); apply(); [...box.children].forEach((c, i) => c.setAttribute('aria-pressed', String(opts[i]![1] === v))); } }, t)));
@@ -99,10 +129,13 @@ function rules() {
     li('Most cards (21 or more): 1', 'Most diamonds or coins (6 or more): 1', 'Settebello, the 7 of diamonds or coins: 1', 'Primiera, the best card in each suit, where sevens, sixes and aces are strongest: 1', 'Piccola, the ace, 2 and 3 of diamonds: 3, and 1 more for each of the 4, 5 and 6 that follow', 'Grande, the jack, queen and king of diamonds: 5', 'All ten diamonds: you win the whole game on the spot'));
 }
 function credits() {
-  sheet('Credits', h('p', {}, 'A free game made for fun, with no ads and nothing to buy. The card designs belong to their makers and to the people who scanned them. Thank you to all of them. If something here is yours and you want it changed or removed, open an issue at github.com/Mpenja/cirulla.'),
-    ...DECKS.flatMap(d => [h('h2', { class: 'serif' }, d.name), h('p', {}, d.credit)]),
-    h('h2', { class: 'serif' }, 'Rules'), h('p', {}, 'Based on John McLeod\'s description at pagat.com and the Italian Wikipedia.'),
-    h('h2', { class: 'serif' }, 'Licences'), h('p', {}, 'CC BY-SA: creativecommons.org/licenses/by-sa/4.0 and creativecommons.org/licenses/by-sa/3.0. Cropped and resized versions here are shared under the same licences. Typeface: Bodoni Moda, SIL Open Font License.'));
+  const links = (l: [string, string][]) => h('p', { class: 'src' }, ...l.map(([t, u]) => h('a', { href: u, target: '_blank', rel: 'noopener' }, t)));
+  sheet('Credits', h('p', {}, 'A free game made for fun, with no ads and nothing to buy. The card designs belong to their makers and to the people who scanned them. Thank you to all of them. If something here is yours and you want it changed or removed, please open an issue.'),
+    links([['Report a card or ask for removal', 'https://github.com/Mpenja/cirulla/issues']]),
+    ...DECKS.flatMap(d => [h('h2', { class: 'serif' }, d.name), h('p', {}, d.credit), links(d.links)]),
+    h('h2', { class: 'serif' }, 'Rules'), h('p', {}, 'Based on John McLeod\'s description of Cirulla and the Italian Wikipedia.'), links([['pagat.com', 'https://www.pagat.com/fishing/cirulla.html'], ['Wikipedia', 'https://it.wikipedia.org/wiki/Cirulla']]),
+    h('h2', { class: 'serif' }, 'Licences'), h('p', {}, 'Images under CC BY-SA were cropped and resized, and these versions are shared under the same licences. Typefaces: Bodoni Moda and Elsie Swash Caps, SIL Open Font License.'),
+    links([['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], ['Open Font License', 'https://openfontlicense.org/']]));
 }
 
 // ───────── table ─────────
