@@ -38,7 +38,7 @@ button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 @keyframes pulse { to { transform: scale(1.06); } }
 .say { position: absolute; left: 0; right: 0; top: 40%; z-index: 80; text-align: center; pointer-events: none; animation: say 1.5s both; }
 .say b { display: block; font-size: clamp(46px, 15vw, 84px); line-height: 1; font-style: italic; font-weight: 700; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 0 34px rgba(0,0,0,.7); }
-.say span { display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 16px; background: rgba(0,0,0,.6); font-size: 16px; }
+.say span { white-space: pre-line; display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 16px; background: rgba(0,0,0,.6); font-size: 16px; }
 @keyframes say { 0% { opacity: 0; transform: scale(.7); } 14% { opacity: 1; transform: scale(1.05); } 22%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
 /* choice of captures */

@@ -240,7 +240,10 @@ async function doKnock(seat: number) {
   const s = game!.s, k = knock(s, seat); if (!k) return;
   knockEl?.remove(); knockEl = null; sfx.knock(); save(); layout();
   const who = seat === 0 ? 'You have' : `${NAMES(s.n)[seat]} has`;
-  await say(k.kind === 'decino' ? 'Da dieci!' : 'Bussa!', `${who} ${k.kind === 'decino' ? 'three of a kind' : '9 or less'}: ${k.points} points`, seat ? 2100 : 1500);
+  const d = deckById(set.deck), v = k.matta ?? 0;
+  const as = v === 1 ? 'an ace' : v === 8 ? 'a jack' : v === 9 ? (d.french ? 'a queen' : 'a knight') : v === 10 ? 'a king' : `a ${v}`;
+  const wild = v ? `\nThe ${cardName(d, 'c7')} is wild, played as ${as}` : '';
+  await say(k.kind === 'decino' ? 'Da dieci!' : 'Bussa!', `${who} ${k.kind === 'decino' ? 'three of a kind' : '9 or less'}: ${k.points} points${wild}`, seat || wild ? 2600 : 1500);
 }
 /** Runs the computer's turns until it is yours. */
 async function loop() {
