@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { DEFAULT_RULES as R, MATTA, card, knockFor, rank } from '../src/engine';
 test('two 2s and a 7 only knock when the 7 is the matta', () => {
   for (const s of ['d7', 's7', 'b7']) expect(knockFor([card('d2'), card('s2'), card(s)], R)).toBeNull();
-  expect(knockFor([card('d2'), card('s2'), card('c7')], R)).toEqual({ kind: 'decino', points: 10, matta: 2 });
+  expect(knockFor([card('d2'), card('s2'), card('c7')], R)).toEqual({ kind: 'decino', points: 10, mattas: [2] });
 });
 test('every possible hand agrees with trying all ten matta values', () => {
   let n = 0;

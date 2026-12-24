@@ -6,6 +6,7 @@ async function playHand(p: Page, on?: (step: number) => Promise<void>) {
     if (await p.locator('.sheet').count()) return;
     const knock = p.locator('.knock');
     if (await knock.count()) { await on?.(-1); await knock.click({ force: true, timeout: 2000 }).catch(() => {}); await p.waitForTimeout(300); continue; }
+    if (await p.locator('[data-matta]').count()) { await p.locator('[data-matta]').first().click(); await p.waitForTimeout(300); continue; }
     if (await p.locator('.opts button').count()) { await on?.(-2); await p.locator('.opts button').first().click(); continue; }
     const c = p.locator('.card.mine:not(.wait)');
     if (await c.count()) { await on?.(i); await c.first().click({ timeout: 2000 }).catch(() => {}); }

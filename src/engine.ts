@@ -18,7 +18,8 @@ export interface Rules {
 }
 export const DEFAULT_RULES: Rules = { target: 51, stackKnocks: false, piccolaTo7: false };
 
-export interface Knock { kind: 'barsega' | 'decino'; points: number; matta?: number }
+/** `mattas` lists the values the matta may be declared as; empty when the hand has no matta. */
+export interface Knock { kind: 'barsega' | 'decino'; points: number; mattas: number[] }
 export interface State {
   n: 2 | 4; rules: Rules;
   dealer: number; turn: number;
@@ -28,6 +29,7 @@ export interface State {
   knocks: number[];        // one per side: how many of those points came from knocking
   shown: boolean[];        // seats whose cards are face up after a knock
   canKnock: boolean[];     // seats still waiting for their first turn of this deal
+  matta: number;           // value declared for the matta when knocking; it keeps it while in play. 0 when undeclared (a plain 7)
   lastTaker: number;       // seat, or -1
   totals: number[];        // match score per side
   handNo: number;
@@ -35,6 +37,8 @@ export interface State {
 }
 export const sideOf = (s: { n: number }, seat: number) => (s.n === 2 ? seat : seat % 2);
 export const nextSeat = (s: { n: number }, seat: number) => (seat + 1) % s.n; // seat 1 sits on your right: play runs anticlockwise
+/** What a card is worth in play: its rank, except for a declared matta. */
+export const value = (c: Card, matta = 0) => (c === MATTA && matta ? matta : rank(c));
 const sum = (cs: Card[]) => cs.reduce((a, c) => a + rank(c), 0);
 
 export function shuffled(rng: () => number): Card[] {
@@ -65,21 +69,23 @@ export function knockFor(hand: Card[], rules: Rules): Knock | null {
   const low = v.reduce((a, b) => a + b, 0) + (wild ? 1 : 0) <= 9;
   if (equal) {
     const both = v[0]! * 3 <= 9;
-    return { kind: 'decino', points: rules.stackKnocks && both ? 13 : 10, ...(wild ? { matta: v[0]! } : {}) };
+    return { kind: 'decino', points: rules.stackKnocks && both ? 13 : 10, mattas: wild ? [v[0]!] : [] };
   }
-  return low ? { kind: 'barsega', points: 3, ...(wild ? { matta: 1 } : {}) } : null;
+  if (!low) return null;
+  const room = 9 - v.reduce((a, b) => a + b, 0);
+  return { kind: 'barsega', points: 3, mattas: wild ? Array.from({ length: room }, (_, i) => i + 1) : [] };
 }
 
 /** Every set of table cards that `c` may take. Sorted with the biggest first. */
-export function captures(table: Card[], c: Card): Card[][] {
+export function captures(table: Card[], c: Card, matta = 0): Card[][] {
   if (!table.length) return [];
-  const v = rank(c);
-  if (v === 1 && !table.some(t => rank(t) === 1)) return [table.slice()];
+  const v = value(c, matta);
+  if (v === 1 && !table.some(t => value(t, matta) === 1)) return [table.slice()];
   const out: Card[][] = [];
   const n = table.length;
   for (let m = 1; m < 1 << n; m++) {
     let t = 0;
-    for (let i = 0; i < n; i++) if (m >> i & 1) t += rank(table[i]!);
+    for (let i = 0; i < n; i++) if (m >> i & 1) t += value(table[i]!, matta);
     if (t === v || t + v === 15) out.push(table.filter((_, i) => m >> i & 1));
   }
   return out.sort((a, b) => b.length - a.length);
@@ -88,7 +94,7 @@ export function captures(table: Card[], c: Card): Card[][] {
 export function newMatch(n: 2 | 4, rules: Rules, rng: () => number, dealer = Math.floor(rng() * n)): State {
   const s: State = {
     n, rules: { ...rules }, dealer, turn: 0, stock: [], hands: [], table: [], piles: [[], []], scope: [0, 0], knocks: [0, 0],
-    shown: [], canKnock: [], lastTaker: -1, totals: [0, 0], handNo: 0, phase: 'play',
+    shown: [], canKnock: [], matta: 0, lastTaker: -1, totals: [0, 0], handNo: 0, phase: 'play',
   };
   startHand(s, rng);
   return s;
@@ -97,7 +103,7 @@ export function newMatch(n: 2 | 4, rules: Rules, rng: () => number, dealer = Mat
 /** Shuffles and deals. Returns how many times the cards were thrown in for two or more aces on the table. */
 export function startHand(s: State, rng: () => number): number {
   let redeals = 0;
-  s.handNo++; s.piles = [[], []]; s.scope = [0, 0]; s.knocks = [0, 0]; s.lastTaker = -1; s.phase = 'play';
+  s.handNo++; s.piles = [[], []]; s.scope = [0, 0]; s.knocks = [0, 0]; s.matta = 0; s.lastTaker = -1; s.phase = 'play';
   for (;;) {
     s.stock = shuffled(rng);
     dealThree(s);
@@ -125,10 +131,15 @@ export function takeOpening(s: State): 0 | 1 | 2 {
   return b;
 }
 
-export function knock(s: State, seat: number): Knock | null {
+/** `matta` is the value declared for the matta; without one, the lowest allowed. */
+export function knock(s: State, seat: number, matta?: number): Knock | null {
   if (seat !== s.turn || !s.canKnock[seat]) return null;
   const k = knockFor(s.hands[seat]!, s.rules);
   if (!k) return null;
+  if (k.mattas.length) {
+    if (matta !== undefined && !k.mattas.includes(matta)) throw new Error('illegal matta value');
+    s.matta = matta ?? k.mattas[0]!;
+  }
   s.scope[sideOf(s, seat)]! += k.points; s.knocks[sideOf(s, seat)]! += k.points; s.shown[seat] = true; s.canKnock[seat] = false;
   return k;
 }
@@ -138,7 +149,7 @@ export interface Played { seat: number; card: Card; taken: Card[]; scopa: boolea
 export function play(s: State, c: Card, take: Card[] = []): Played {
   const seat = s.turn, side = sideOf(s, seat), hand = s.hands[seat]!;
   if (s.phase !== 'play' || !hand.includes(c)) throw new Error('not your card');
-  const opts = captures(s.table, c);
+  const opts = captures(s.table, c, s.matta);
   const key = (x: Card[]) => x.slice().sort((a, b) => a - b).join();
   if (opts.length ? !opts.some(o => key(o) === key(take)) : take.length) throw new Error('illegal capture');
   hand.splice(hand.indexOf(c), 1); s.canKnock[seat] = false;

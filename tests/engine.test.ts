@@ -28,13 +28,27 @@ describe('knocking', () => {
     expect(knockFor(cs('d3 c3 s3'), { ...R, stackKnocks: true })?.points).toBe(13);
   });
   test('the matta is wild', () => {
-    expect(knockFor(cs('c7 d4 s4'), R)).toEqual({ kind: 'decino', points: 10, matta: 4 });
-    expect(knockFor(cs('c7 d6 s2'), R)).toEqual({ kind: 'barsega', points: 3, matta: 1 }); expect(knockFor(cs('c7 d6 s3'), R)).toBeNull();
+    expect(knockFor(cs('c7 d4 s4'), R)).toEqual({ kind: 'decino', points: 10, mattas: [4] });
+    expect(knockFor(cs('c7 d6 s2'), R)).toEqual({ kind: 'barsega', points: 3, mattas: [1] }); expect(knockFor(cs('c7 d6 s3'), R)).toBeNull();
   });
   test('only before your first card of the deal', () => {
     const s = at({ hands: [cs('d1 c2 s3'), cs('b8 b9 b10')], table: cs('s10') });
     play(s, card('c2')); play(s, card('b8')); expect(knock(s, 0)).toBeNull();
   });
+});
+describe('a declared matta', () => {
+  const s0 = (table: string) => at({ hands: [cs('c7 d2 s3'), cs('b8 b9 b10')], table: cs(table) });
+  test('may be any value that keeps the hand at 9 or less', () => expect(knockFor(cs('c7 d2 s3'), R)?.mattas).toEqual([1, 2, 3, 4]));
+  test('declared an ace, it sweeps the table', () => { const s = s0('d10 s4'); knock(s, 0, 1); expect(play(s, card('c7'), cs('d10 s4')).scopa).toBe(true); });
+  test('declared a 4, it takes a 4 or makes 15, not a 7', () => { const s = s0('d4 s7 b10 c1'); knock(s, 0, 4); expect(ids(captures(s.table, card('c7'), s.matta))).toEqual(['b10+c1', 'd4', 'd4+s7']); });
+  test('keeps its value on the table for everyone', () => {
+    const s = s0('d10'); knock(s, 0, 4); play(s, card('c7')); s.hands[1] = cs('b4 b9 b10');
+    expect(ids(captures(s.table, card('b4'), s.matta))).toContain('c7');
+  });
+  test('is a 7 again when counting primiera, and a plain 7 if you do not knock', () => {
+    expect(primiera(cs('c7 d7 s7 b7'))).toBe(84); expect(ids(captures(cs('d7'), card('c7'), 0))).toEqual(['d7']);
+  });
+  test('cannot be declared too high', () => expect(() => knock(s0('d10'), 0, 5)).toThrow());
 });
 describe('play', () => {
   test('clearing the table is a scopa', () => { const s = at({ hands: [cs('s5 s9 s10'), cs('b8 b9 b10')], table: cs('d10') }); expect(play(s, card('s5'), cs('d10')).scopa).toBe(true); expect(s.scope[0]).toBe(1); });

@@ -2,20 +2,20 @@ import '@fontsource/bodoni-moda/600.css'; import '@fontsource/bodoni-moda/600-it
 import '@fontsource/cinzel-decorative/latin-900.css';
 import '@fontsource/molle/latin-400-italic.css';
 import './style.css';
-import { choose, type Level } from './ai';
-import { DEFAULT_RULES, PRIMIERA, bestFour, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, type Card, type Rules, type SideScore, type State } from './engine';
+import { choose, declareMatta, type Level } from './ai';
+import { DEFAULT_RULES, MATTA, PRIMIERA, bestFour, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, value, type Card, type Knock, type Rules, type SideScore, type State } from './engine';
 import { DECKS, cardName, cardUrl, deckById } from './decks';
 import { setSound, sfx, unlock } from './sound';
 
-interface Settings { deck: string; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: 'verde' | 'ardesia' | 'vino'; autoKnock: boolean; fast: boolean }
+interface Settings { deck: string; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: 'verde' | 'ardesia' | 'vino'; fast: boolean }
 interface Saved { s: State; opening: boolean; result: { sc: [SideScore, SideScore]; winner: number } | null; level: Level }
 const load = <T,>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? 'null') as T; } catch { return null; } };
 const store = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: play on without saving */ } };
 const got = load<Partial<Settings>>('cirulla:settings') ?? {};
-const set: Settings = { deck: 'genovesi', level: 'hard', n: 2, sound: true, table: 'verde', autoKnock: false, fast: false, ...got, rules: { ...DEFAULT_RULES, ...got.rules } };
+const set: Settings = { deck: 'genovesi', level: 'hard', n: 2, sound: true, table: 'verde', fast: false, ...got, rules: { ...DEFAULT_RULES, ...got.rules } };
 const app = document.getElementById('app')!;
 let game: Saved | null = load<Saved>('cirulla:game');
-if (game) { game.s.knocks ??= [0, 0]; game.result?.sc.forEach(x => { x.knocks ??= 0; }); } // games saved by older versions
+if (game) { game.s.matta ??= 0; game.s.knocks ??= [0, 0]; game.result?.sc.forEach(x => { x.knocks ??= 0; }); } // games saved by older versions
 let run = 0;            // changes whenever the table is left, so old animations stop
 let screen: 'home' | 'table' = 'home';
 const apply = () => { document.documentElement.dataset.table = set.table; setSound(set.sound); store('cirulla:settings', set); };
@@ -107,7 +107,6 @@ function options() {
     seg('Table', [['Green felt', 'verde'], ['Slate', 'ardesia'], ['Wine', 'vino']] as [string, Settings['table']][], set.table, v => { set.table = v; }),
     toggle('Sound', 'Cards, knocks and scope', set.sound, v => { set.sound = v; unlock(); }),
     toggle('Faster play', 'Shorter pauses between turns', set.fast, v => { set.fast = v; }),
-    toggle('Knock for me', 'Never miss a knock. Off means you have to spot it and tap.', set.autoKnock, v => { set.autoKnock = v; }),
     h('h2', { class: 'serif' }, 'House rules'), h('p', {}, 'These apply from your next new game.'),
     seg('Points to win', [['26', 26], ['51', 51], ['101', 101]], set.rules.target, v => { set.rules.target = v; }),
     toggle('Low three of a kind scores 13', '3-3-3 counts as both knocks. Off, it scores 10.', set.rules.stackKnocks, v => { set.rules.stackKnocks = v; }),
@@ -123,7 +122,7 @@ function rules() {
     h('p', {}, 'If a card can take something, it has to. If it can do so in more than one way, you choose. If it can\'t, it stays on the table. Clearing the table is a scopa, worth 1 point, except with the very last card of the hand.'),
     H('Knocking (bussare)'), h('p', {}, 'Before your first card of each deal, look at your three cards. Tap Bussa! if you have:'),
     li('9 or less in total: 3 points', 'three of a kind: 10 points'),
-    h('p', {}, 'You then play that deal with your cards face up. The 7 of hearts or cups, la matta, can stand for any value when you knock. If you forget to knock, you lose the points.'),
+    h('p', {}, 'You then play that deal with your cards face up. The 7 of hearts or cups, la matta, can stand for any value when you knock. You choose the value, and it plays as that until someone takes it. For the final count it is a 7 again. If you forget to knock, you lose the points.'),
     H('The dealer\'s luck'), h('p', {}, 'If the first four cards on the table add up to 15, the dealer takes them for 1 point. If they make 30, it\'s 2 points. The matta is wild here too.'),
     H('Counting up'), h('p', {}, 'The score card is in Italian. Tap any row on it for an explanation in English.'),
     li('Most cards (21 or more): 1', 'Most diamonds or coins (6 or more): 1', 'Settebello, the 7 of diamonds or coins: 1', 'Primiera, the best card in each suit, where sevens, sixes and aces are strongest: 1', 'Piccola, the ace, 2 and 3 of diamonds: 3, and 1 more for each of the 4, 5 and 6 that follow', 'Grande, the jack, queen and king of diamonds: 5', 'All ten diamonds: you win the whole game on the spot'));
@@ -156,7 +155,7 @@ function buildCards() {
   board.querySelectorAll('.card,.tag').forEach(e => e.remove());
   const d = deckById(set.deck); board.style.setProperty('--back', d.back);
   els = Array.from({ length: 40 }, (_, c) => {
-    const e = h('div', { class: 'card', 'data-card': cardId(c), on: () => tap(c) }, h('div', { class: 'bk' }), img(cardId(c))); board.append(e); return e;
+    const e = h('div', { class: 'card', 'data-card': cardId(c), on: () => tap(c) }, h('div', { class: 'bk' }), img(cardId(c)), c === MATTA ? h('i', { class: 'val' }) : null); board.append(e); return e;
   });
   tags = NAMES(game!.s.n).map(() => { const t = h('div', { class: 'tag' }); board.append(t); return t; });
 }
@@ -204,6 +203,8 @@ function layout(delay?: (c: Card) => number) {
   }
   const ph = [54, Math.min(g.top, 84)], px = [g.W - 14 - 54 * g.a, g.W - 14 - ph[1]! * g.a], py = [g.bandY + 4, 8];
   s.piles.forEach((p, side) => p.forEach((c, i) => put(c, px[side]! - Math.min(i, 20) * 0.3, py[side]! - Math.min(i, 20) * 0.25, ph[side]!, false, i)));
+  const val = els[MATTA]!.querySelector<HTMLElement>('.val')!, showVal = s.matta > 0 && !s.piles.some(p => p.includes(MATTA));
+  val.hidden = !showVal; val.textContent = showVal ? `= ${['', 'A'][s.matta] ?? (s.matta < 8 ? s.matta : ['J', deckById(set.deck).french ? 'Q' : 'Kn', 'K'][s.matta - 8])}` : '';
   if (floating) { put(floating.c, floating.x, floating.y, floating.k, true, 75); }
   const nm = NAMES(s.n), at: [number, number][] = s.n === 2 ? [[g.W / 2, g.bandY + 20], [g.W / 2, g.top + 12]] : [[g.W / 2, g.bandY + 20], [g.W - 34, g.ty + g.th / 2 - 96], [g.W / 2, g.top + 12], [30, g.ty + g.th / 2 - 96]];
   tags.forEach((t, i) => { const on = s.turn === i && s.phase === 'play'; t.className = `tag${on ? ' on' : ''}`; t.textContent = i === 0 ? (on && !busy ? 'Your turn' : 'You') : nm[i]!; if (s.dealer === i) t.textContent += s.n === 4 && i % 2 ? '\ndeals' : ' (dealer)'; t.style.left = `${at[i]![0]}px`; t.style.top = `${at[i]![1]}px`; });
@@ -236,14 +237,31 @@ async function dealIn() {
   game!.opening = false; save(); layout(); await wait(400); if (me !== run) return;
   void loop();
 }
-async function doKnock(seat: number) {
-  const s = game!.s, k = knock(s, seat); if (!k) return;
+const valueName = (v: number) => (v === 1 ? 'ace' : v === 8 ? 'jack' : v === 9 ? (deckById(set.deck).french ? 'queen' : 'knight') : v === 10 ? 'king' : String(v));
+async function doKnock(seat: number, matta?: number) {
+  const s = game!.s, k = knock(s, seat, matta); if (!k) return;
   knockEl?.remove(); knockEl = null; sfx.knock(); save(); layout();
   const who = seat === 0 ? 'You have' : `${NAMES(s.n)[seat]} has`;
-  const d = deckById(set.deck), v = k.matta ?? 0;
-  const as = v === 1 ? 'an ace' : v === 8 ? 'a jack' : v === 9 ? (d.french ? 'a queen' : 'a knight') : v === 10 ? 'a king' : `a ${v}`;
-  const wild = v ? `\nThe ${cardName(d, 'c7')} is wild, played as ${as}` : '';
+  const d = deckById(set.deck), v = k.mattas.length ? s.matta : 0;
+  const wild = v ? `\nThe ${cardName(d, 'c7')} is wild and plays as ${v === 1 ? 'an' : 'a'} ${valueName(v)}` : '';
   await say(k.kind === 'decino' ? 'Da dieci!' : 'Bussa!', `${who} ${k.kind === 'decino' ? 'three of a kind' : '9 or less'}: ${k.points} points${wild}`, seat || wild ? 2600 : 1500);
+}
+/** The knock always waits for your tap. With the matta in a hand of 9 or less you also say what it is worth. */
+function offerKnock(k: Knock) {
+  const me = run, shown = performance.now();
+  const claim = async (matta?: number) => { if (busy) return; busy = true; closeTray(); await doKnock(0, matta); if (me === run) { busy = false; layout(); } };
+  knockEl = h('button', { class: 'knock', on: () => {
+    if (busy || performance.now() - shown < 350) return; // a quick tap meant for a card is not a knock
+    if (k.mattas.length < 2) { void claim(k.mattas[0]); return; }
+    closeTray(); layout();
+    trayEl = h('div', { class: 'tray', role: 'dialog', 'aria-label': 'Choose the value of the matta' },
+      h('header', {}, h('span', {}, 'What is your matta worth?'), h('button', { on: () => { closeTray(); layout(); } }, 'Cancel')),
+      h('div', { class: 'minis' }, ...game!.s.hands[0]!.map(c => img(cardId(c)))),
+      h('p', {}, `The ${cardName(deckById(set.deck), 'c7')} will play as this value.`),
+      h('div', { class: 'opts vals' }, ...k.mattas.map(v => h('button', { 'data-matta': v, on: () => void claim(v) }, v === 1 ? 'Ace' : String(v)))));
+    board.append(trayEl);
+  } }, `Bussa! +${k.points}`);
+  knockEl.style.top = `${geo().bandY + 8}px`; board.append(knockEl);
 }
 /** Runs the computer's turns until it is yours. */
 async function loop() {
@@ -253,13 +271,12 @@ async function loop() {
     if (s.phase !== 'play') return endHand();
     if (s.turn === 0) {
       const k = s.canKnock[0] ? knockFor(s.hands[0]!, s.rules) : null;
-      if (k && set.autoKnock) { await doKnock(0); if (me !== run) return; }
       busy = false; layout();
-      if (k && !set.autoKnock) { const g = geo(); knockEl = h('button', { class: 'knock', on: async () => { if (busy) return; busy = true; closeTray(); await doKnock(0); if (me === run) { busy = false; layout(); } } }, 'Bussa!'); knockEl.style.top = `${g.bandY + 8}px`; board.append(knockEl); }
+      if (k) offerKnock(k);
       return;
     }
     busy = true; layout(); await wait(520); if (me !== run) return;
-    if (s.canKnock[s.turn] && knockFor(s.hands[s.turn]!, s.rules)) { await doKnock(s.turn); if (me !== run) return; }
+    if (s.canKnock[s.turn] && knockFor(s.hands[s.turn]!, s.rules)) { await doKnock(s.turn, declareMatta(s)); if (me !== run) return; }
     const m = choose(s, game!.level); await wait(120); if (me !== run) return;
     await move(m.card, m.take); if (me !== run) return;
   }
@@ -296,13 +313,13 @@ function tap(c: Card) {
   if (!s.hands[0]!.includes(c)) return;
   if (pick?.c === c) { closeTray(); layout(); return; }
   closeTray();
-  const opts = captures(s.table, c);
+  const opts = captures(s.table, c, s.matta);
   if (opts.length < 2) { void go(c, opts[0] ?? []); return; }
   pick = { c, opts }; layout();
-  const d = deckById(set.deck), v = rank(c);
+  const d = deckById(set.deck), v = value(c, s.matta);
   trayEl = h('div', { class: 'tray', role: 'dialog', 'aria-label': 'Choose what to take' },
     h('header', {}, h('span', {}, `Take what with the ${cardName(d, cardId(c)).toLowerCase()}?`), h('button', { on: () => { closeTray(); layout(); } }, 'Cancel')),
-    h('div', { class: 'opts' }, ...opts.map(o => { const t = o.reduce((a, x) => a + rank(x), 0);
+    h('div', { class: 'opts' }, ...opts.map(o => { const t = o.reduce((a, x) => a + value(x, s.matta), 0);
       return h('button', { 'data-take': o.map(cardId).join('+'), on: () => void go(c, o) }, h('div', {}, ...o.map(x => img(cardId(x)))), o.length === s.table.length ? 'Scopa!' : t === v ? (o.length === 1 ? 'Same value' : `Adds up to ${v}`) : 'Makes 15'); })));
   board.append(trayEl);
 }
@@ -331,7 +348,7 @@ function results() {
       a.cappotto || b.cappotto ? row('Cappotto', 'A clean sweep of the suit. In Genoese, cappòtto', 0, 0, () => [h('p', {}, `One side took all ten ${suit}. That wins the whole game on the spot, whatever the score.`)], a.cappotto ? '★' : '', b.cappotto ? '★' : '') : null,
       row('Scope', 'Sweeps. In Genoese, sgobbe', a.scope, b.scope, () => [h('p', {}, 'One point each time you clear the table with a capture. The very last card of the hand doesn\'t count.'), h('p', {}, 'The dealer\'s luck goes here too: 1 point if the four opening cards make 15, or 2 if they make 30.')]),
       row('Bussate', 'Knocks. In Genoese, boñe', a.knocks, b.knocks, () => [h('p', {}, 'Points for a lucky deal, claimed with Bussa! before your first card.'),
-        h('ul', {}, h('li', {}, 'Three cards worth 9 or less in total: 3 points. In Genoese, barsega'), h('li', {}, `Three of a kind: 10 points${s.rules.stackKnocks ? ', or 13 if they also total 9 or less' : ''}. In Genoese, barsegon`)), h('p', {}, `The ${seven}, la matta, can stand for any value.`)]),
+        h('ul', {}, h('li', {}, 'Three cards worth 9 or less in total: 3 points. In Genoese, barsega'), h('li', {}, `Three of a kind: 10 points${s.rules.stackKnocks ? ', or 13 if they also total 9 or less' : ''}. In Genoese, barsegon`)), h('p', {}, `The ${seven}, la matta, can stand for any value. It keeps the value you give it while it is in play, then counts as a 7 again here.`)]),
       row('Carte', 'Cards', a.cardsPt, b.cardsPt, () => [h('p', {}, 'One point for taking more than half the deck: 21 cards or more. At 20 each, nobody scores.'), ...both(i => [text(`${sc[i].cards} cards`)])], String(a.cards), String(b.cards)),
       row('Denari', `${d.french ? 'Diamonds' : 'Coins'}. In Genoese, dinæ`, a.diamondsPt, b.diamondsPt, () => [h('p', {}, `One point for taking 6 or more of the ten ${suit}. At 5 each, nobody scores.`), ...both(i => [dia[i]!.length ? minis(dia[i]!) : text('None')])], String(a.diamonds), String(b.diamonds)),
       row('Settebello', 'The beautiful seven', a.settebello, b.settebello, () => [h('p', {}, `One point for taking the 7 of ${suit}, the most wanted card in the deck.`), minis([6]), h('p', {}, a.settebello ? `${en[0]} took it this hand.` : `${en[1]} took it this hand.`)]),
