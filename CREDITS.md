@@ -17,4 +17,6 @@ The card designs belong to their makers and to the people who scanned them. Imag
 - **Siciliane:** Scans by Matsoftware, Wikimedia Commons, CC BY-SA 3.0. Cut into cards by the bestia-carrapipana project, resized by MLTavolo. [Original scans](https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_coppe.jpg) · [bestia-carrapipana](https://github.com/fragreco04/bestia-carrapipana) · [MLTavolo](https://github.com/marco90-cyber/mltavolo)
 - **Sarde:** By GattoFigaro, Wikimedia Commons, CC BY-SA 4.0. Cut and sharpened by the briscola-godot project (mvisosky). [Original scan](https://commons.wikimedia.org/wiki/File:Carte_sarde.jpg) · [briscola-godot](https://github.com/mvisosky/briscola-godot)
 
+Card backs: drawn for this game.
+
 Typefaces: Bodoni Moda, Cinzel Decorative and Molle, SIL Open Font License.

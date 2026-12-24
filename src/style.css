@@ -24,7 +24,7 @@ button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 .card { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); transition: transform .42s cubic-bezier(.22,.8,.3,1); transform-origin: 0 0; border-radius: 6%/4%; will-change: transform; }
 .card > * { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 7px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .34s; pointer-events: none; }
 .card img { background: #fbf8f0; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
-.card .bk { box-shadow: 0 1px 3px rgba(0,0,0,.45); border: 5px solid #fbf8f0; background: repeating-linear-gradient(45deg, transparent 0 7px, rgba(255,255,255,.28) 7px 8.5px), repeating-linear-gradient(-45deg, transparent 0 7px, rgba(255,255,255,.28) 7px 8.5px), var(--back); transform: rotateY(0); }
+.card .bk { box-shadow: 0 1px 3px rgba(0,0,0,.45); border: 5px solid #fbf7ec; background: #fbf7ec var(--back) center / cover padding-box; transform: rotateY(0); }
 .card img { transform: rotateY(180deg); }
 .card.up img { transform: rotateY(0); } .card.up .bk { transform: rotateY(-180deg); }
 .card.mine { cursor: pointer; }
@@ -70,6 +70,11 @@ button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 .deck[aria-pressed=true] { background: #efe2bd; border-radius: 12px; }
 .deck .n { flex: 1; min-width: 0; } .deck b { font-size: 20px; font-weight: 600; display: block; } .deck small { font-size: 14px; opacity: .75; }
 .deck .p { display: flex; gap: 4px; } .deck img { height: 74px; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); background: #fff; }
+
+.backs { position: relative; display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px; padding: 3px 18px 10px; -webkit-overflow-scrolling: touch; }
+.backs button { flex: none; width: 112px; display: flex; flex-direction: column; align-items: center; padding: 10px 4px 8px; border-radius: 12px; text-align: center; } .backs button[aria-pressed=true] { background: #efe2bd; box-shadow: inset 0 0 0 2px var(--red); }
+.backs b { font-size: 15px; font-weight: 600; margin-top: 7px; line-height: 1.200; } .backs small { font-size: 12.500px; line-height: 1.250; opacity: .75; }
+.bkimg { object-fit: cover; border: 3px solid #fbf7ec; box-shadow: 0 0 0 1px var(--line), 0 1px 4px rgba(0,0,0,.25) !important; } .backs .bkimg { width: 74px; border-radius: 7px; }
 
 /* home */
 .home { --tile: rgba(8,32,26,.55); flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 6px 20px 16px; min-height: 0; overflow: hidden auto; }
