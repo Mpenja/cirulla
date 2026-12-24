@@ -1,0 +1,35 @@
+import { expect, test, type Page } from '@playwright/test';
+const shot = (p: Page, n: string) => p.screenshot({ path: `test-results/${n}.png` });
+/** Plays whole hands by tapping, the way a person would, until the score sheet appears. */
+async function playHand(p: Page, on?: (step: number) => Promise<void>) {
+  for (let i = 0; i < 3000; i++) {
+    if (await p.locator('.sheet').count()) return;
+    const knock = p.locator('.knock');
+    if (await knock.count()) { await on?.(-1); await knock.click({ force: true, timeout: 2000 }).catch(() => {}); await p.waitForTimeout(300); continue; }
+    if (await p.locator('.opts button').count()) { await on?.(-2); await p.locator('.opts button').first().click(); continue; }
+    const c = p.locator('.card.mine:not(.wait)');
+    if (await c.count()) { await on?.(i); await c.first().click({ timeout: 2000 }).catch(() => {}); }
+    await p.waitForTimeout(80);
+  }
+  throw new Error('hand never ended');
+}
+for (const n of [2, 4]) test(`play a hand, ${n} players`, async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', e => errors.push(String(e)));
+  await page.goto('/'); await expect(page.getByRole('heading', { name: 'Cirulla' })).toBeVisible(); await page.waitForTimeout(500); await shot(page, `home${n}`);
+  if (n === 4) await page.getByRole('button', { name: '2 against 2' }).click();
+  await page.getByRole('button', { name: 'New game' }).click();
+  let first = true, tray = true, kn = true;
+  await playHand(page, async i => { if (first && i >= 0) { first = false; await shot(page, `table${n}`); } if (tray && i === -2) { tray = false; await page.waitForTimeout(450); await shot(page, `tray${n}`); } if (kn && i === -1) { kn = false; await shot(page, `knock${n}`); } if (i > 260 && i < 300) await shot(page, `mid${n}`); });
+  await page.waitForTimeout(300); await shot(page, `score${n}`);
+  expect(errors).toEqual([]);
+  await page.reload(); await page.getByRole('button', { name: /Continue|New game/ }).first().click();
+});
+test('sheets, decks and offline', async ({ page, context }) => {
+  await page.goto('/'); await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.getByRole('button', { name: 'Decks' }).click(); await page.waitForTimeout(700); await shot(page, 'decks');
+  await page.locator('[data-deck=trevisane]').click(); await page.waitForTimeout(400); await shot(page, 'home-trevisane');
+  for (const s of ['How to play', 'Options', 'Credits']) { await page.getByRole('button', { name: s }).click(); await shot(page, s.replace(/ /g, '')); await page.getByRole('button', { name: 'Done' }).click(); }
+  await context.setOffline(true); await page.reload();
+  await page.getByRole('button', { name: 'New game' }).click(); await page.waitForSelector('.card.mine:not(.wait)', { timeout: 30_000 }); await page.waitForTimeout(600); await shot(page, 'table-trevisane');
+  expect(await page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>('.card img')].every(i => i.naturalWidth > 0))).toBe(true);
+});
