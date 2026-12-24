@@ -67,7 +67,7 @@ crBacks: Tecknade för det här spelet, var och en inspirerad av sin del av Ital
 hRules: Regler
 crRules: Bygger på John McLeods beskrivning av Cirulla och italienska Wikipedia. De genuesiska namnen på poängen kommer från sbiro.eu, en webbplats om traditionella liguriska kortspel.
 hLic: Licenser
-crLic: Bilder under CC BY-SA har beskurits och storleksändrats, och de här versionerna delas under samma licenser. Typsnitt: Bodoni Moda, Playfair Display, Cinzel Decorative och Molle, SIL Open Font License.
+crLic: Bilder under CC BY-SA har beskurits och storleksändrats, och de här versionerna delas under samma licenser. Typsnitt: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative och Molle, SIL Open Font License.
 back: Tillbaka till menyn
 changeDeck: Byt kortlek
 playCard: Spela {card}

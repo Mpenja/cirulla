@@ -8,6 +8,7 @@ const read = (id: string) => parse(readFileSync(`src/lang/${id}.txt`, 'utf8'));
 const en = read('en-US'), keys = Object.keys(en), items = (s: string) => s.split(' ; ');
 // the only values a language may leave out: points that never change, or a verb it does not need
 const mayOmit = (k: string) => /^(low9|three|dealer|card$)/.test(k);
+const OPTIONAL = ['dealerYou', 'cardQueen'];
 test('every language file is offered, and every offered language has a file', () => {
   expect(readdirSync('src/lang').map(f => f.replace('.txt', '')).sort()).toEqual(LANGS.map(l => l[0]).sort());
   for (const [id, name] of LANGS) expect(read(id).name).toBe(name);
@@ -18,9 +19,9 @@ test('English covers every deck, back and table', () => {
 });
 for (const [id] of LANGS) test(`${id} is complete`, () => {
   const w = read(id);
-  if (id !== 'en-GB') expect(Object.keys(w).filter(k => k !== 'dealerYou').sort()).toEqual([...keys].sort());
+  if (id !== 'en-GB') expect(Object.keys(w).filter(k => !OPTIONAL.includes(k)).sort()).toEqual([...keys].sort());
   for (const [k, v] of Object.entries(w)) {
-    if (k === 'dealerYou') { expect(v).toContain('{who}'); continue; }
+    if (OPTIONAL.includes(k)) { expect(v).toContain(k === 'dealerYou' ? '{who}' : '{r}'); continue; }
     expect(en[k], k).toBeDefined(); expect(v.trim(), k).not.toBe('');
     expect(items(v).length, `${k}: list length`).toBe(items(en[k]!).length); for (const x of items(v)) expect(x.trim(), k).not.toBe('');
     const vars = (s: string) => [...new Set(s.match(/\{\w+\}/g) ?? [])].sort(); if (!mayOmit(k)) expect(vars(v), k).toEqual(vars(en[k]!));
@@ -32,7 +33,8 @@ for (const [id] of LANGS) test(`${id} is complete`, () => {
 });
 test('card names join up the way each language writes them', async () => {
   const { cardText, loadLang } = await import('../src/i18n'); (globalThis as any).document = { documentElement: {} };
-  for (const [id, seven, king, sword] of [['en-US', '7 of diamonds', 'king of diamonds', 'knight of swords'], ['fi', 'ruutu-7', 'ruutukuningas', 'miekkaritari'], ['nl', 'ruiten 7', 'ruitenheer', 'zwaardenruiter'], ['de', 'Karo-7', 'Karo-König', 'Schwert-Reiter'], ['fr', '7 de carreau', 'roi de carreau', "cavalier d'épées"], ['ca', '7 de diamants', 'rei de diamants', "cavall d'espases"], ['ar', '7 الديناري', 'ملك الديناري', 'فارس السيوف'], ['ja', 'ダイヤの7', 'ダイヤのキング', '剣の騎士']] as const) {
+  for (const [id, seven, king, sword] of [['en-US', '7 of diamonds', 'king of diamonds', 'knight of swords'], ['fi', 'ruutu-7', 'ruutukuningas', 'miekkaritari'], ['nl', 'ruiten 7', 'ruitenheer', 'zwaardenruiter'], ['de', 'Karo-7', 'Karo-König', 'Schwert-Reiter'], ['fr', '7 de carreau', 'roi de carreau', "cavalier d'épées"], ['ca', '7 de diamants', 'rei de diamants', "cavall d'espases"], ['ar', '7 الديناري', 'ملك الديناري', 'فارس السيوف'], ['hi', 'ईंट का 7', 'ईंट का बादशाह', 'तलवारों का घुड़सवार'], ['ur', 'اینٹ کا 7', 'اینٹ کا بادشاہ', 'تلواروں کا گھڑسوار'], ['ja', 'ダイヤの7', 'ダイヤのキング', '剣の騎士']] as const) {
     expect(await loadLang(id)).toBe(id); expect([cardText('d7', true), cardText('d10', true), cardText('s9', false)]).toEqual([seven, king, sword]);
+    if (id === 'hi') expect(cardText('s9', true)).toBe('हुकुम की बेगम');
   }
 });

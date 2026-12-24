@@ -67,7 +67,7 @@ crBacks: このゲームのために、イタリア各地をテーマに描い�
 hRules: ルール
 crRules: John McLeod氏によるチルッラの解説と、イタリア語版ウィキペディアに基づいています。得点のジェノヴァ語名は、リグーリアの伝統的なカードゲームを扱うサイト sbiro.eu によります。
 hLic: ライセンス
-crLic: CC BY-SAの画像は切り抜きとサイズ変更を行い、同じライセンスで公開しています。書体：Bodoni Moda、Playfair Display、Cinzel Decorative、Molle（SIL Open Font License）。
+crLic: CC BY-SAの画像は切り抜きとサイズ変更を行い、同じライセンスで公開しています。書体：Bodoni Moda、Playfair Display、Noto Nastaliq Urdu、Cinzel Decorative、Molle（SIL Open Font License）。
 back: メニューに戻る
 changeDeck: デッキを変える
 playCard: {card}を出す

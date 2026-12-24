@@ -67,7 +67,7 @@ crBacks: Dessinés pour ce jeu, chacun inspiré de sa région d'Italie. Les tabl
 hRules: Règles
 crRules: D'après la description de la Cirulla par John McLeod et la page Wikipédia en italien. Les noms génois des points viennent de sbiro.eu, un site sur les jeux de cartes traditionnels de Ligurie.
 hLic: Licences
-crLic: Les images sous licence CC BY-SA ont été recadrées et redimensionnées, et ces versions sont partagées sous les mêmes licences. Polices : Bodoni Moda, Playfair Display, Cinzel Decorative et Molle, SIL Open Font License.
+crLic: Les images sous licence CC BY-SA ont été recadrées et redimensionnées, et ces versions sont partagées sous les mêmes licences. Polices : Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative et Molle, SIL Open Font License.
 back: Retour au menu
 changeDeck: Changer de jeu de cartes
 playCard: Jouer : {card}

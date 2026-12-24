@@ -67,7 +67,7 @@ crBacks: Disegnati per questo gioco, ognuno ispirato alla sua zona d'Italia. Anc
 hRules: Regole
 crRules: Basate sulla descrizione della Cirulla di John McLeod e su Wikipedia in italiano. I nomi genovesi dei punti vengono da sbiro.eu, un sito sui giochi di carte tradizionali liguri.
 hLic: Licenze
-crLic: Le immagini con licenza CC BY-SA sono state ritagliate e ridimensionate, e queste versioni sono condivise con le stesse licenze. Caratteri: Bodoni Moda, Playfair Display, Cinzel Decorative e Molle, SIL Open Font License.
+crLic: Le immagini con licenza CC BY-SA sono state ritagliate e ridimensionate, e queste versioni sono condivise con le stesse licenze. Caratteri: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative e Molle, SIL Open Font License.
 back: Torna al menu
 changeDeck: Cambia mazzo
 playCard: Gioca {card}

@@ -68,7 +68,7 @@ crBacks: Für dieses Spiel gezeichnet, jeder inspiriert von seiner Gegend Italie
 hRules: Regeln
 crRules: Nach John McLeods Beschreibung der Cirulla und der italienischen Wikipedia. Die genuesischen Namen der Wertungen stammen von sbiro.eu, einer Website über traditionelle ligurische Kartenspiele.
 hLic: Lizenzen
-crLic: Bilder unter CC BY-SA wurden zugeschnitten und skaliert, und diese Fassungen stehen unter denselben Lizenzen. Schriften: Bodoni Moda, Playfair Display, Cinzel Decorative und Molle, SIL Open Font License.
+crLic: Bilder unter CC BY-SA wurden zugeschnitten und skaliert, und diese Fassungen stehen unter denselben Lizenzen. Schriften: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative und Molle, SIL Open Font License.
 back: Zurück zum Menü
 changeDeck: Anderes Blatt wählen
 playCard: {card} spielen

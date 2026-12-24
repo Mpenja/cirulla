@@ -67,7 +67,7 @@ crBacks: 专为本游戏绘制，每一款都取材自意大利的一个地方�
 hRules: 规则
 crRules: 依据 John McLeod 对 Cirulla 的介绍以及意大利语维基百科。计分项目的热那亚语名称来自 sbiro.eu，一个介绍利古里亚传统纸牌游戏的网站。
 hLic: 许可
-crLic: 采用 CC BY-SA 许可的图片经过裁剪和缩放，这些版本以相同的许可共享。字体：Bodoni Moda、Playfair Display、Cinzel Decorative 和 Molle（SIL Open Font License）。
+crLic: 采用 CC BY-SA 许可的图片经过裁剪和缩放，这些版本以相同的许可共享。字体：Bodoni Moda、Playfair Display、Noto Nastaliq Urdu、Cinzel Decorative 和 Molle（SIL Open Font License）。
 back: 返回菜单
 changeDeck: 更换牌组
 playCard: 打出{card}

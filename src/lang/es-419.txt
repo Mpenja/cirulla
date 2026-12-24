@@ -68,7 +68,7 @@ crBacks: Dibujados para este juego, cada uno inspirado en su región de Italia. 
 hRules: Reglas
 crRules: Basadas en la descripción de la Cirulla de John McLeod y en la Wikipedia en italiano. Los nombres genoveses de los puntos vienen de sbiro.eu, un sitio sobre juegos de cartas tradicionales de Liguria.
 hLic: Licencias
-crLic: Las imágenes con licencia CC BY-SA se recortaron y cambiaron de tamaño, y estas versiones se comparten con las mismas licencias. Tipografías: Bodoni Moda, Playfair Display, Cinzel Decorative y Molle, SIL Open Font License.
+crLic: Las imágenes con licencia CC BY-SA se recortaron y cambiaron de tamaño, y estas versiones se comparten con las mismas licencias. Tipografías: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative y Molle, SIL Open Font License.
 back: Volver al menú
 changeDeck: Cambiar de baraja
 playCard: Jugar {card}

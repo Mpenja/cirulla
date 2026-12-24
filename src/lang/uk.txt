@@ -68,7 +68,7 @@ crBacks: Намальовані для цієї гри, і кожна натхн
 hRules: Правила
 crRules: За описом Чірулли Джона Маклеода та статтею в італійській Вікіпедії. Генуезькі назви очок узято із сайту sbiro.eu про традиційні карткові ігри Лігурії.
 hLic: Ліцензії
-crLic: Зображення за ліцензією CC BY-SA було обрізано та змінено за розміром, і ці версії поширюються за тими самими ліцензіями. Шрифти: Bodoni Moda, Playfair Display, Cinzel Decorative і Molle, SIL Open Font License.
+crLic: Зображення за ліцензією CC BY-SA було обрізано та змінено за розміром, і ці версії поширюються за тими самими ліцензіями. Шрифти: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative і Molle, SIL Open Font License.
 back: Назад до меню
 changeDeck: Змінити колоду
 playCard: Зіграти: {card}

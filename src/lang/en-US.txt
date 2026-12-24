@@ -67,7 +67,7 @@ crBacks: Drawn for this game, each inspired by its part of Italy. The tables wer
 hRules: Rules
 crRules: Based on John McLeod's description of Cirulla and the Italian Wikipedia. Genoese scoring names from sbiro.eu, a site on traditional Ligurian card games.
 hLic: Licenses
-crLic: Images under CC BY-SA were cropped and resized, and these versions are shared under the same licenses. Typefaces: Bodoni Moda, Playfair Display, Cinzel Decorative and Molle, SIL Open Font License.
+crLic: Images under CC BY-SA were cropped and resized, and these versions are shared under the same licenses. Typefaces: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative and Molle, SIL Open Font License.
 back: Back to menu
 changeDeck: Change deck
 playCard: Play {card}

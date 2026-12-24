@@ -68,7 +68,7 @@ crBacks: Narysowane do tej gry, każdy inspirowany swoim zakątkiem Włoch. Sto�
 hRules: Zasady
 crRules: Na podstawie opisu Cirulli autorstwa Johna McLeoda oraz włoskiej Wikipedii. Genueńskie nazwy punktów pochodzą z sbiro.eu, strony o tradycyjnych liguryjskich grach karcianych.
 hLic: Licencje
-crLic: Obrazy na licencji CC BY-SA zostały przycięte i przeskalowane, a te wersje są udostępniane na tych samych licencjach. Kroje pisma: Bodoni Moda, Playfair Display, Cinzel Decorative i Molle, SIL Open Font License.
+crLic: Obrazy na licencji CC BY-SA zostały przycięte i przeskalowane, a te wersje są udostępniane na tych samych licencjach. Kroje pisma: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative i Molle, SIL Open Font License.
 back: Powrót do menu
 changeDeck: Zmień talię
 playCard: Zagraj: {card}

@@ -67,7 +67,7 @@ crBacks: Tegnet til dette spil, hver inspireret af sin egn af Italien. Bordene e
 hRules: Regler
 crRules: Bygger på John McLeods beskrivelse af Cirulla og den italienske Wikipedia. De genovesiske navne på pointene kommer fra sbiro.eu, et websted om traditionelle liguriske kortspil.
 hLic: Licenser
-crLic: Billeder under CC BY-SA er beskåret og skaleret, og disse versioner deles under de samme licenser. Skrifttyper: Bodoni Moda, Playfair Display, Cinzel Decorative og Molle, SIL Open Font License.
+crLic: Billeder under CC BY-SA er beskåret og skaleret, og disse versioner deles under de samme licenser. Skrifttyper: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative og Molle, SIL Open Font License.
 back: Tilbage til menuen
 changeDeck: Skift kortspil
 playCard: Spil {card}

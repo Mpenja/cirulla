@@ -67,7 +67,7 @@ crBacks: رُسمت خصيصًا لهذه اللعبة، وكل منها مست�
 hRules: القواعد
 crRules: تستند إلى وصف جون ماكلويد للعبة تشيرولا وإلى ويكيبيديا الإيطالية. أسماء النقاط بلهجة جنوة مأخوذة من sbiro.eu، وهو موقع عن ألعاب الورق التقليدية في ليغوريا.
 hLic: التراخيص
-crLic: الصور المرخّصة برخصة CC BY-SA جرى قصّها وتغيير حجمها، وهذه النسخ متاحة بالتراخيص نفسها. الخطوط: Bodoni Moda وPlayfair Display وCinzel Decorative وMolle، برخصة SIL Open Font License.
+crLic: الصور المرخّصة برخصة CC BY-SA جرى قصّها وتغيير حجمها، وهذه النسخ متاحة بالتراخيص نفسها. الخطوط: Bodoni Moda وPlayfair Display وNoto Nastaliq Urdu وCinzel Decorative وMolle، برخصة SIL Open Font License.
 back: العودة إلى القائمة
 changeDeck: تغيير الورق
 playCard: العب {card}

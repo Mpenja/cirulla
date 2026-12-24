@@ -68,7 +68,7 @@ crBacks: Σχεδιάστηκαν για αυτό το παιχνίδι, καθ�
 hRules: Κανόνες
 crRules: Με βάση την περιγραφή της Τσιρούλα από τον John McLeod και την ιταλική Βικιπαίδεια. Τα γενοβέζικα ονόματα των πόντων προέρχονται από το sbiro.eu, έναν ιστότοπο για παραδοσιακά χαρτοπαίγνια της Λιγουρίας.
 hLic: Άδειες
-crLic: Οι εικόνες με άδεια CC BY-SA περικόπηκαν και άλλαξαν μέγεθος, και αυτές οι εκδοχές διατίθενται με τις ίδιες άδειες. Γραμματοσειρές: Bodoni Moda, Playfair Display, Cinzel Decorative και Molle, SIL Open Font License.
+crLic: Οι εικόνες με άδεια CC BY-SA περικόπηκαν και άλλαξαν μέγεθος, και αυτές οι εκδοχές διατίθενται με τις ίδιες άδειες. Γραμματοσειρές: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative και Molle, SIL Open Font License.
 back: Πίσω στο μενού
 changeDeck: Αλλαγή τράπουλας
 playCard: Παίξε: {card}

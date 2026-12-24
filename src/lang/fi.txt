@@ -67,7 +67,7 @@ crBacks: Piirretty tätä peliä varten, kukin oman seutunsa innoittamana. Myös
 hRules: Säännöt
 crRules: Perustuvat John McLeodin kuvaukseen Cirullasta ja italiankieliseen Wikipediaan. Pisteiden genovalaiset nimet ovat peräisin perinteisistä ligurialaisista korttipeleistä kertovalta sivustolta sbiro.eu.
 hLic: Lisenssit
-crLic: CC BY-SA -lisensoituja kuvia on rajattu ja niiden kokoa on muutettu, ja nämä versiot jaetaan samoilla lisensseillä. Kirjasintyypit: Bodoni Moda, Playfair Display, Cinzel Decorative ja Molle, SIL Open Font License.
+crLic: CC BY-SA -lisensoituja kuvia on rajattu ja niiden kokoa on muutettu, ja nämä versiot jaetaan samoilla lisensseillä. Kirjasintyypit: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative ja Molle, SIL Open Font License.
 back: Takaisin valikkoon
 changeDeck: Vaihda pakkaa
 playCard: Pelaa {card}

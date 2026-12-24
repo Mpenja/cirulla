@@ -19,4 +19,4 @@ The card designs belong to their makers and to the people who scanned them. Imag
 
 Card backs: drawn for this game.
 
-Typefaces: Bodoni Moda, Playfair Display, Cinzel Decorative and Molle, SIL Open Font License.
+Typefaces: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative and Molle, SIL Open Font License.

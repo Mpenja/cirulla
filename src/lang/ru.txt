@@ -68,7 +68,7 @@ crBacks: Нарисованы для этой игры, и каждая вдох
 hRules: Правила
 crRules: По описанию Чируллы Джона Маклеода и статье в итальянской Википедии. Генуэзские названия очков взяты с сайта sbiro.eu о традиционных карточных играх Лигурии.
 hLic: Лицензии
-crLic: Изображения под лицензией CC BY-SA были обрезаны и изменены в размере, и эти версии распространяются на тех же условиях. Шрифты: Bodoni Moda, Playfair Display, Cinzel Decorative и Molle, SIL Open Font License.
+crLic: Изображения под лицензией CC BY-SA были обрезаны и изменены в размере, и эти версии распространяются на тех же условиях. Шрифты: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative и Molle, SIL Open Font License.
 back: Назад в меню
 changeDeck: Сменить колоду
 playCard: Сыграть: {card}

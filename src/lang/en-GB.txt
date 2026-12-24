@@ -7,7 +7,7 @@ intro: Capture cards from the table to score. First to 51 wins. In Genoa it is a
 xCarte1: One point for taking more than half the pack: 21 cards or more. At 20 each, nobody scores.
 xSet1: One point for taking the 7 of [diamonds|coins], the most wanted card in the pack.
 hLic: Licences
-crLic: Images under CC BY-SA were cropped and resized, and these versions are shared under the same licences. Typefaces: Bodoni Moda, Playfair Display, Cinzel Decorative and Molle, SIL Open Font License.
+crLic: Images under CC BY-SA were cropped and resized, and these versions are shared under the same licences. Typefaces: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative and Molle, SIL Open Font License.
 b.genovesi: Genoa's lighthouse ; Genoese painted tiles ; Ligurian pebble mosaic ; Genoese velvet ; Cross of St George ; Basil, for pesto
 b.bresciane: Val Camonica carvings ; Racing cars of the 1920s ; Lake sails and lemon houses ; Laurels for the Winged Victory ; Franciacorta bubbles ; Renaissance arches
 b.romagnole: Rust-printed linen ; Ravenna's starry vault ; Beach parasols ; Painted ceramics ; Painted sails of the Adriatic ; The ox-cart pin of Romagna

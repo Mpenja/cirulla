@@ -1,6 +1,7 @@
 import { TABLES, tableById, tableUrl, type TableId } from './tables';
 import '@fontsource/bodoni-moda/600.css'; import '@fontsource/bodoni-moda/600-italic.css'; import '@fontsource/bodoni-moda/700-italic.css';
 import '@fontsource/playfair-display/cyrillic-600.css'; import '@fontsource/playfair-display/cyrillic-700-italic.css';
+import '@fontsource/noto-nastaliq-urdu/arabic-400.css'; import '@fontsource/noto-nastaliq-urdu/arabic-700.css';
 import '@fontsource/cinzel-decorative/latin-900.css';
 import '@fontsource/molle/latin-400-italic.css';
 import './style.css';
@@ -8,7 +9,7 @@ import { choose, declareMatta, type Level } from './ai';
 import { DEFAULT_RULES, MATTA, PRIMIERA, bestFour, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, value, type Card, type Knock, type Rules, type SideScore, type State } from './engine';
 import { BACKS, backFor, backUrl } from './backs';
 import { DECKS, cardUrl, deckById, type Deck } from './decks';
-import { LANGS, cardText, first, list, loadLang, rankName, setSuits, t } from './i18n';
+import { LANGS, RTL, cardText, first, list, loadLang, rankName, setSuits, t } from './i18n';
 import { setSound, sfx, unlock } from './sound';
 
 interface Settings { lang: string; deck: string; backs: Record<string, string>; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: TableId; fast: boolean }
@@ -139,7 +140,7 @@ function tablePicker() {
 const H = (text: string) => h('h2', { class: 'serif' }, text);
 const P = (key: string) => h('p', {}, t(key));
 function languages() {
-  sheet(t('language'), h('div', { class: 'langs' }, ...LANGS.map(([id, name]) => h('button', { class: 'row', lang: id, dir: id === 'ar' ? 'rtl' : 'ltr', 'aria-pressed': set.lang === id, 'data-lang': id, on: async () => {
+  sheet(t('language'), h('div', { class: 'langs' }, ...LANGS.map(([id, name]) => h('button', { class: 'row', lang: id, dir: RTL.has(id) ? 'rtl' : 'ltr', 'aria-pressed': set.lang === id, 'data-lang': id, on: async () => {
     set.lang = await loadLang(id); document.getElementById('rotate')!.textContent = t('rotate'); apply(); home(); options();
   } }, h('span', {}, name)))));
 }
