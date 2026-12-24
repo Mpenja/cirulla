@@ -1,0 +1,140 @@
+name: Nederlands
+you: Jij
+names: Baciccia ; Giggia ; Steva
+sides: Jouw kant ; De andere kant
+usThem: Wij ; Zij
+to: tot {n}
+yourTurn: Jij bent aan zet
+dealer: {who} (geeft)
+deals: geeft
+ranks: aas ; boer ; [vrouw|ruiter] ; heer
+short: A ; B ; [V|R] ; H
+suits: ruiten ; harten ; schoppen ; klaveren ; munten ; bekers ; zwaarden ; stokken
+card: {s}{_}{r}
+players: Spelers
+v1: 1 tegen 1
+v2: 2 tegen 2
+computer: Computer
+easy: Makkelijk
+hard: Moeilijk
+continue: Verder spelen
+score: {a} tegen {b}
+newGame: Nieuw spel
+decks: Kaarten
+options: Opties
+howTo: Spelregels
+credits: Credits
+done: Klaar
+cancel: Annuleren
+gotIt: Begrepen
+rotate: Houd je telefoon rechtop om te spelen.
+language: Taal
+table: Tafel
+backs: Achterkanten
+backsOf: Achterkanten: {deck}
+allBacks: Achterkanten voor elk kaartspel
+allBacksNote: Zes per spel, uit heel Italië
+backsIntro: Zes per kaartspel, elk uit zijn eigen streek van Italië. Elk kaartspel onthoudt je keuze.
+play: Spel
+sound: Geluid
+soundNote: Kaarten, kloppen en scope
+fast: Sneller spelen
+fastNote: Kortere pauzes tussen de beurten
+house: Huisregels
+houseNote: Ze gelten vanaf je volgende nieuwe spel.
+target: Punten om te winnen
+low13: Drie lage gelijke zijn 13 waard
+low13Note: 3-3-3 telt voor beide meldingen. Uitgeschakeld levert het 10 op.
+pic7: Piccola loopt door tot de 7
+pic7Note: Maximaal 7 punten. Uitgeschakeld stopt hij bij de 6, met 6 punten.
+intro: Pak kaarten van tafel om punten te scoren. Wie het eerst 51 haalt, wint. In Genua heet het spel ook ciapachinze, 'grijp vijftien', naar de bekendste zet. De aas telt voor 1, de 2 tot en met 7 voor hun eigen waarde, de boer voor 8, de ruiter of vrouw voor 9 en de heer voor 10. In spellen met munten en bekers zijn de munten de ruiten en de bekers de harten.
+hTake: Kaarten pakken
+take1: Tik op een kaart om die te spelen. Je kunt ermee pakken:
+takeList: één kaart met dezelfde waarde ; meerdere kaarten die samen die waarde hebben ; kaarten die er samen met jouw kaart 15 van maken ; de hele tafel, als je een aas speelt en er nog geen aas ligt
+take2: Als een kaart iets kan pakken, moet dat ook. Kan het op meer manieren, dan kies jij. Kan het niet, dan blijft de kaart op tafel liggen. De tafel leegmaken is een scopa en levert 1 punt op, behalve met de allerlaatste kaart van de ronde.
+hKnock: Kloppen (bussare)
+knock1: Bekijk je drie kaarten voordat je na elke keer delen je eerste kaart speelt. Tik op Bussa! als je dit hebt:
+knockList: samen 9 of minder: 3 punten ; drie gelijke: 10 punten
+knock2: Daarna speel je die drie kaarten open. Harten 7 of bekers 7, la matta, kan bij het kloppen elke waarde hebben. Jij kiest de waarde, en die houdt de kaart tot iemand hem pakt. Bij de eindtelling is het weer een 7. Vergeet je te kloppen, dan ben je de punten kwijt.
+hLuck: Geluk van de gever
+luck: Zijn de eerste vier kaarten op tafel samen 15, dan pakt de gever ze en krijgt hij 1 punt. Zijn ze samen 30, dan zijn het 2 punten. Ook hier is de matta een joker.
+hCount: De telling
+count1: Het scoreblad is in het Italiaans. Tik op een regel voor uitleg in het Nederlands.
+countList: Carte, de meeste kaarten (21 of meer): 1 ; Denari, de meeste ruiten of munten (6 of meer): 1 ; Settebello, ruiten 7 of munten 7: 1 ; Primiera, de beste kaart van elke kleur, waarbij zevens, zessen en azen het sterkst zijn: 1 ; Piccola, aas, 2 en 3 van ruiten of munten: 3, plus 1 voor elke kaart die er zonder gat op volgt ; Grande, boer, vrouw of ruiter, en heer van ruiten of munten: 5 ; Cappotto, alle tien ruiten of munten: je wint meteen het hele spel
+crIntro: Een gratis spel, voor het plezier gemaakt, zonder reclame en zonder iets te koop. De kaartontwerpen zijn van hun makers en van de mensen die ze hebben gescand. Dank aan hen allemaal. Is iets hier van jou en wil je dat het wordt aangepast of weggehaald, maak dan een melding aan.
+crReport: Een kaart melden of laten weghalen
+crBacks: Getekend voor dit spel, elk geïnspireerd op zijn eigen streek van Italië. Ook de tafels zijn er speciaal voor gemaakt.
+hRules: Regels
+crRules: Gebaseerd op John McLeods beschrijving van Cirulla en de Italiaanse Wikipedia. De Genuese namen van de punten komen van sbiro.eu, een site over traditionele Ligurische kaartspellen.
+hLic: Licenties
+crLic: Afbeeldingen onder CC BY-SA zijn bijgesneden en verkleind of vergroot, en deze versies worden onder dezelfde licenties gedeeld. Lettertypen: Bodoni Moda, Playfair Display, Cinzel Decorative en Molle, SIL Open Font License.
+back: Terug naar het menu
+changeDeck: Ander kaartspel kiezen
+playCard: Speel {card}
+bonus: Punten uit scope en kloppen in deze ronde
+clearYou: Jij maakt de tafel leeg
+clear: {who} maakt de tafel leeg
+deal15You: 15 op tafel, en jij geeft: 1 punt
+deal15: 15 op tafel, en {who} geeft: 1 punt
+deal30You: 30 op tafel, en jij geeft: 2 punten
+deal30: 30 op tafel, en {who} geeft: 2 punten
+low9You: Je hebt 9 of minder: {p} punten
+low9: {who} heeft 9 of minder: {p} punten
+threeYou: Je hebt drie gelijke: {p} punten
+three: {who} heeft drie gelijke: {p} punten
+wild: [Harten|Bekers] 7 is de joker. De waarde is nu: {v}
+cappotto: Alle tien [ruiten|munten]: het spel is uit
+mattaAsk: Hoeveel is je matta waard?
+mattaNote: [Harten|Bekers] 7 krijgt deze waarde.
+takeAsk: Wat pak je met {card}?
+same: Zelfde waarde
+adds: Samen {n}
+makes15: Maakt 15
+scoreCard: Scoreblad
+explain: {name}: uitleg
+xCap: De hele kleur binnen
+xCap1: Eén kant heeft alle tien [ruiten|munten]. Die wint meteen het hele spel, wat de stand ook is.
+xScope: Tafel leeg
+xScope1: Eén punt voor elke keer dat je de tafel leegmaakt door kaarten te pakken. De allerlaatste kaart van de ronde telt niet mee.
+xScope2: Ook het geluk van de gever telt hier: 1 punt als de vier beginkaarten samen 15 zijn, of 2 als ze samen 30 zijn.
+xBus: Kloppen
+xBus1: Punten voor gelukkige kaarten, die je met Bussa! meldt vóór je eerste kaart.
+xBus9: Drie kaarten van samen 9 of minder: 3 punten
+xBus10: Drie gelijke: 10 punten
+xBus13: Drie gelijke: 10 punten, of 13 als ze samen ook 9 of minder zijn
+xBus2: [Harten|Bekers] 7, la matta, kan elke waarde hebben. De kaart houdt de waarde die jij kiest zolang hij in het spel is, en telt hier weer als 7.
+xCarte: De meeste kaarten
+xCarte1: Eén punt als je meer dan de helft van de kaarten hebt: 21 of meer. Bij 20 om 20 krijgt niemand iets.
+cardsN: Kaarten: {n}
+xDen: De meeste [ruiten|munten]
+xDen1: Eén punt voor 6 of meer van de tien [ruiten|munten]. Bij 5 om 5 krijgt niemand iets.
+none: Geen
+xSet: De mooie zeven
+xSet1: Eén punt voor [ruiten|munten] 7, de meest gewilde kaart van het spel.
+took: In deze ronde: {who}
+xPri: De beste vier
+xPri1: Eén punt voor de beste vier kaarten, één van elke kleur. Hier hebben de kaarten hun eigen waarden:
+xPri2: Zevens zijn dus het belangrijkst. Mis je een kleur, dan kun je de primiera niet winnen, en bij gelijkspel krijgt niemand iets.
+missing: Eén kleur ontbreekt
+totalN: Totaal: {n}
+xPic: De lage reeks
+xPic1: Pak aas, 2 en 3 van [ruiten|munten] voor 3 punten. Elke volgende kaart in de reeks levert er 1 extra op, tot en met de {n} voor {n} punten. Bij een gat stopt de reeks.
+noRun: Geen reeks
+xGra: De hoge reeks
+xGra1: Pak boer, [vrouw|ruiter] en heer van [ruiten|munten], alle drie, voor 5 punten.
+where: Ligurië ; Piëmont ; Lombardije ; Toscane ; Veneto en Friuli ; Triëst ; Trentino ; Brescia ; Bergamo ; Emilia en Midden-Italië ; Romagna ; Napels en het zuiden ; Sicilië ; Sardinië
+tables: Groen vilt ; Ligurische leisteen ; Wijnrood fluweel ; Oud kroeghout ; Groen marmer uit Genua ; De Ligurische Zee ; Terracottategels ; Tafelkleed uit de trattoria
+b.genovesi: De vuurtoren van Genua ; Beschilderde tegels uit Genua ; Ligurisch kiezelmozaïek ; Fluweel uit Genua ; Het Sint-Joriskruis ; Basilicum voor de pesto
+b.piemontesi: Knopen van Savoye ; De Stenen Koning van de Alpen ; Mole Antonelliana, Turijn ; Hazelnoten voor gianduja ; Koepel van San Lorenzo, Turijn ; De laagjeskoffie van Turijn
+b.milanesi: De dom ; De glazen koepel ; Grachten en ijzeren bruggen ; Het kerstbrood van Milaan ; Jugendstilbloemen ; De oude gele trams
+b.toscane: De lelie van Florence ; Cipressen in de heuvels ; Groen en wit marmer ; De scheve toren van Pisa ; Vlaggen van de Palio van Siena ; Zonnebloemvelden
+b.trevisane: Venetiaans-gotische vensters ; Venetië bij maanlicht ; Glas uit Murano ; De rode radicchio van Treviso ; Kant uit Burano ; Carnavalsmaskers
+b.triestine: De hellebaard van de stad ; Golven in de wind ; Het witte kasteel ; Triëst, stad van de koffie ; De herfstregatta ; Rode sumak op de Karst
+b.trentine: Dolomieten en edelweiss ; Edelweiss ; Appels uit de dalen ; Houtgesneden panelen ; Breiwerk uit de bergen ; Sparrenbos bij nacht
+b.bresciane: Rotstekeningen uit Val Camonica ; Raceauto's uit de jaren twintig ; Zeilen en citroenkassen aan het meer ; Lauweren voor de Gevleugelde Victoria ; Bubbels uit Franciacorta ; Renaissancebogen
+b.bergamasche: Harlekijn, uit Bergamo ; De bovenstad ; Marmer uit de kapel ; Het beroemde taartje ; De stervormige muren ; Ingelegd hout
+b.piacentine: Het roosvenster ; De blauwe lelies van de hertogen ; Tarwe van de vlakte ; De grote rivier ; Het witte vierkant van het stadswapen ; Palazzo Gotico
+b.romagnole: Met roest bedrukt linnen ; De sterrenhemel van Ravenna ; Strandparasols ; Beschilderd aardewerk ; Beschilderde zeilen van de Adriatische Zee ; De ossenwagenpen van Romagna
+b.napoletane: De Vesuvius en de baai ; Rode gelukshoorntjes ; Margherita, natuurlijk ; Kloostergang van Santa Chiara ; Het Napolitaanse masker ; Ansjovis uit de golf
+b.siciliane: Beschilderd karrenwiel ; Citroengaarden ; Sneeuw, vuur en cactusvijgen ; Cactusvijgen ; De trap van keramiek ; Griekse tempels van Agrigento
+b.sarde: Geweven vogels ; Torens uit de bronstijd ; Rood koraal ; Flamingo's van de lagunes ; Knopen van goudfiligraan ; Mirtebessen

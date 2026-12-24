@@ -1,0 +1,140 @@
+name: Italiano
+you: Tu
+names: Baciccia ; Giggia ; Steva
+sides: Voi ; Loro
+usThem: Noi ; Loro
+to: ai {n}
+yourTurn: Tocca a te
+dealer: {who} (mazziere)
+deals: mazziere
+ranks: asso ; fante ; [donna|cavallo] ; re
+short: A ; F ; [D|C] ; R
+suits: quadri ; cuori ; picche ; fiori ; denari ; coppe ; spade ; bastoni
+card: {r} di {s}
+players: Giocatori
+v1: 1 contro 1
+v2: 2 contro 2
+computer: Computer
+easy: Facile
+hard: Difficile
+continue: Continua
+score: {a} a {b}
+newGame: Nuova partita
+decks: Mazzi
+options: Opzioni
+howTo: Regole
+credits: Crediti
+done: Fine
+cancel: Annulla
+gotIt: Ho capito
+rotate: Gira il telefono in verticale per giocare.
+language: Lingua
+table: Tavolo
+backs: Dorsi
+backsOf: Dorsi: {deck}
+allBacks: I dorsi di tutti i mazzi
+allBacksNote: Sei per mazzo, da tutta Italia
+backsIntro: Sei per ogni mazzo, ispirati alla sua terra. Ogni mazzo ricorda quello che scegli.
+play: Gioco
+sound: Suoni
+soundNote: Carte, bussate e scope
+fast: Gioco veloce
+fastNote: Pause più brevi tra un turno e l'altro
+house: Regole della casa
+houseNote: Valgono dalla prossima partita nuova.
+target: Punti per vincere
+low13: Il tris basso vale 13
+low13Note: 3-3-3 conta per entrambe le bussate. Se disattivato, vale 10.
+pic7: La piccola arriva al 7
+pic7Note: Fino a 7 punti. Se disattivato, si ferma al 6 e a 6 punti.
+intro: Prendi le carte dal tavolo per fare punti. Vince chi arriva per primo a 51. A Genova si chiama anche ciapachinze, "acchiappa quindici", dalla sua presa più tipica. L'asso vale 1, le carte dal 2 al 7 il loro numero, il fante 8, il cavallo o la donna 9, il re 10. Nei mazzi con denari e coppe, i denari fanno da quadri e le coppe da cuori.
+hTake: Le prese
+take1: Tocca una carta per giocarla. Può prendere:
+takeList: una carta dello stesso valore ; più carte che sommate danno il suo valore ; le carte che insieme a lei fanno 15 ; tutto il tavolo, se giochi un asso e in tavola non c'è già un asso
+take2: Se una carta può prendere, deve prendere. Se può farlo in più modi, scegli tu. Se non può, resta in tavola. Chi svuota il tavolo fa scopa e guadagna 1 punto, tranne che con l'ultimissima carta della mano.
+hKnock: Bussare
+knock1: Prima di giocare la prima carta di ogni distribuzione, guarda le tue tre carte. Tocca Bussa! se hai:
+knockList: 9 o meno in totale: 3 punti ; un tris: 10 punti
+knock2: Giocherai poi quelle tre carte scoperte. Il 7 di cuori o di coppe, la matta, può assumere qualsiasi valore quando bussi. Il valore lo scegli tu e resta quello finché qualcuno non la prende. Nel conteggio finale torna a essere un 7. Se ti dimentichi di bussare, perdi i punti.
+hLuck: La fortuna del mazziere
+luck: Se le prime quattro carte in tavola sommano 15, il mazziere le prende e fa 1 punto. Se fanno 30, i punti sono 2. Anche qui la matta vale quello che serve.
+hCount: Il conteggio
+count1: Tocca una riga qualsiasi del segnapunti per leggere la spiegazione.
+countList: Carte, chi ne ha di più (21 o più): 1 ; Denari, la maggioranza di quadri o denari (6 o più): 1 ; Settebello, il 7 di quadri o di denari: 1 ; Primiera, la carta migliore di ogni seme, dove contano soprattutto sette, sei e assi: 1 ; Piccola, asso, 2 e 3 di quadri o denari: 3, più 1 per ogni carta che segue senza interruzioni ; Grande, fante, donna o cavallo e re di quadri o denari: 5 ; Cappotto, tutti e dieci i quadri o i denari: vinci subito la partita
+crIntro: Un gioco gratuito, fatto per divertimento, senza pubblicità e senza acquisti. I disegni delle carte appartengono ai loro autori e a chi le ha scansionate. Grazie a tutti loro. Se qui c'è qualcosa di tuo e vuoi che venga modificato o tolto, apri una segnalazione.
+crReport: Segnala una carta o chiedine la rimozione
+crBacks: Disegnati per questo gioco, ognuno ispirato alla sua zona d'Italia. Anche i tavoli sono stati creati apposta.
+hRules: Regole
+crRules: Basate sulla descrizione della Cirulla di John McLeod e su Wikipedia in italiano. I nomi genovesi dei punti vengono da sbiro.eu, un sito sui giochi di carte tradizionali liguri.
+hLic: Licenze
+crLic: Le immagini con licenza CC BY-SA sono state ritagliate e ridimensionate, e queste versioni sono condivise con le stesse licenze. Caratteri: Bodoni Moda, Playfair Display, Cinzel Decorative e Molle, SIL Open Font License.
+back: Torna al menu
+changeDeck: Cambia mazzo
+playCard: Gioca {card}
+bonus: Punti da scope e bussate in questa mano
+clearYou: Hai svuotato il tavolo
+clear: {who} svuota il tavolo
+deal15You: 15 in tavola e sei tu il mazziere: 1 punto
+deal15: 15 in tavola, il mazziere è {who}: 1 punto
+deal30You: 30 in tavola e sei tu il mazziere: 2 punti
+deal30: 30 in tavola, il mazziere è {who}: 2 punti
+low9You: Hai 9 o meno: {p} punti
+low9: {who} ha 9 o meno: {p} punti
+threeYou: Hai un tris: {p} punti
+three: {who} ha un tris: {p} punti
+wild: Il 7 di [cuori|coppe] è la matta e vale: {v}
+cappotto: Tutti e dieci i [quadri|denari]: la partita è finita
+mattaAsk: Quanto vale la tua matta?
+mattaNote: Il 7 di [cuori|coppe] avrà questo valore.
+takeAsk: Cosa prendi con questa carta: {card}?
+same: Stesso valore
+adds: Somma {n}
+makes15: Fa 15
+scoreCard: Segnapunti
+explain: {name}: spiegazione
+xCap: Tutto il seme in un colpo
+xCap1: Una parte ha preso tutti e dieci i [quadri|denari]. Vince subito l'intera partita, qualunque sia il punteggio.
+xScope: Le prese che svuotano il tavolo
+xScope1: Un punto ogni volta che svuoti il tavolo con una presa. L'ultimissima carta della mano non conta.
+xScope2: Qui entra anche la fortuna del mazziere: 1 punto se le quattro carte iniziali fanno 15, 2 se fanno 30.
+xBus: I punti in mano
+xBus1: Punti per una distribuzione fortunata, dichiarati con Bussa! prima della tua prima carta.
+xBus9: Tre carte per un totale di 9 o meno: 3 punti
+xBus10: Un tris: 10 punti
+xBus13: Un tris: 10 punti, o 13 se il totale è anche 9 o meno
+xBus2: Il 7 di [cuori|coppe], la matta, può assumere qualsiasi valore. Mantiene quello che le dai finché è in gioco, poi qui conta di nuovo come 7.
+xCarte: Chi ha più carte
+xCarte1: Un punto a chi prende più di metà mazzo: 21 carte o più. Se finisce 20 pari, nessuno segna.
+cardsN: Carte: {n}
+xDen: Chi ha più [quadri|denari]
+xDen1: Un punto a chi prende 6 o più dei dieci [quadri|denari]. Se finisce 5 pari, nessuno segna.
+none: Nessuno
+xSet: Il sette più bello
+xSet1: Un punto a chi prende il 7 di [quadri|denari], la carta più ambita del mazzo.
+took: In questa mano: {who}
+xPri: Le quattro migliori
+xPri1: Un punto per la migliore combinazione di quattro carte, una per seme. Qui le carte hanno valori propri:
+xPri2: Per questo i sette contano più di tutto. Se ti manca un seme non puoi vincerla, e in caso di parità nessuno segna.
+missing: Manca un seme
+totalN: Totale: {n}
+xPic: La scala bassa
+xPic1: Prendi asso, 2 e 3 di [quadri|denari] per 3 punti. Ogni carta successiva ne aggiunge 1, fino al {n} per {n} punti. Se ne manca una, la scala si ferma lì.
+noRun: Nessuna scala
+xGra: La scala alta
+xGra1: Prendi fante, [donna|cavallo] e re di [quadri|denari], tutti e tre, per 5 punti.
+where: Liguria ; Piemonte ; Lombardia ; Toscana ; Veneto e Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia e Italia centrale ; Romagna ; Napoli e il Sud ; Sicilia ; Sardegna
+tables: Il classico verde ; Pietra ligure ; Rosso vino ; Legno di vecchia osteria ; Marmo verde genovese ; Il mare della Liguria ; Piastrelle di terracotta ; Tovaglia da trattoria
+b.genovesi: Il faro di Genova ; Piastrelle dipinte genovesi ; Mosaico ligure di ciottoli ; Velluto di Genova ; La croce di San Giorgio ; Per il pesto
+b.piemontesi: I nodi dei Savoia ; Il Re di Pietra ; La Mole Antonelliana ; Per il gianduia ; La cupola di San Lorenzo ; Il caffè a strati di Torino
+b.milanesi: La cattedrale ; La cupola di vetro ; Canali e ponti di ferro ; Il dolce di Natale ; Fiori in stile floreale ; I vecchi tram gialli
+b.toscane: Il giglio di Firenze ; Cipressi sulle colline ; Marmo bianco e verde ; La torre di Pisa ; Le bandiere di Siena ; Campi di girasoli
+b.trevisane: Finestre gotiche veneziane ; Venezia al chiaro di luna ; Vetro di Murano ; Il rosso di Treviso ; Il merletto di Burano ; Maschere di Carnevale
+b.triestine: Il simbolo della città ; Onde sotto il vento ; Il castello bianco ; Trieste, città del caffè ; La regata d'autunno ; Il rosso del Carso
+b.trentine: Dolomiti e stelle alpine ; Il fiore delle vette ; Le mele delle valli ; Pannelli di legno intagliato ; Lana di montagna ; Abeti nella notte
+b.bresciane: Le incisioni della Val Camonica ; Auto da corsa anni Venti ; Vele e limonaie del lago ; Allori per la Vittoria Alata ; Le bollicine di Franciacorta ; Archi rinascimentali
+b.bergamasche: La maschera di Bergamo ; La città sul colle ; I marmi della cappella ; Il celebre dolcetto ; Le mura a stella ; Legno intarsiato
+b.piacentine: Il rosone della cattedrale ; I gigli azzurri dei duchi ; Il grano della pianura ; Il grande fiume ; Il quadrato bianco dello stemma ; Palazzo Gotico
+b.romagnole: Tela stampata a ruggine ; La volta stellata di Ravenna ; La riviera d'estate ; Ceramiche dipinte ; Le vele dipinte dell'Adriatico ; Il simbolo della Romagna
+b.napoletane: Il Vesuvio e il golfo ; Cornetti portafortuna ; Margherita, naturalmente ; Il chiostro di Santa Chiara ; La maschera napoletana ; Le alici del golfo
+b.siciliane: La ruota del carretto siciliano ; Giardini di limoni ; Neve, fuoco e fichi d'India ; I frutti del sole ; La scalinata di ceramica ; I templi greci di Agrigento
+b.sarde: Uccelli tessuti a mano ; Torri dell'età del bronzo ; Il corallo rosso ; I fenicotteri degli stagni ; Bottoni in filigrana d'oro ; Bacche di mirto

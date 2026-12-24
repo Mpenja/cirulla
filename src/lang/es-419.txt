@@ -1,0 +1,141 @@
+name: Español (Latinoamérica)
+you: Tú
+names: Baciccia ; Giggia ; Steva
+sides: Tu equipo ; El otro equipo
+usThem: Nosotros ; Ellos
+to: a {n}
+yourTurn: Te toca
+dealer: {who} (reparte)
+dealerYou: {who} (repartes)
+deals: reparte
+ranks: as ; [jota|sota] ; [reina|caballo] ; rey
+short: A ; [J|S] ; [Q|C] ; [K|R]
+suits: diamantes ; corazones ; picas ; tréboles ; oros ; copas ; espadas ; bastos
+card: {r} de {s}
+players: Jugadores
+v1: 1 contra 1
+v2: 2 contra 2
+computer: Computadora
+easy: Fácil
+hard: Difícil
+continue: Continuar
+score: {a} a {b}
+newGame: Partida nueva
+decks: Barajas
+options: Opciones
+howTo: Reglas
+credits: Créditos
+done: Listo
+cancel: Cancelar
+gotIt: Entendido
+rotate: Pon el teléfono en vertical para jugar.
+language: Idioma
+table: Mesa
+backs: Reversos
+backsOf: Reversos: {deck}
+allBacks: Reversos de todas las barajas
+allBacksNote: Seis por baraja, de toda Italia
+backsIntro: Seis por baraja, cada uno inspirado en su región de Italia. Cada baraja recuerda el que elijas.
+play: Juego
+sound: Sonido
+soundNote: Cartas, cantos y scope
+fast: Juego rápido
+fastNote: Pausas más cortas entre turnos
+house: Reglas de la casa
+houseNote: Se aplican desde tu próxima partida nueva.
+target: Puntos para ganar
+low13: La tercia baja vale 13
+low13Note: 3-3-3 cuenta para los dos cantos. Si lo apagas, vale 10.
+pic7: La piccola llega hasta el 7
+pic7Note: Hasta 7 puntos. Si lo apagas, termina en el 6, con 6 puntos.
+intro: Levanta cartas de la mesa para sumar puntos. Gana quien llegue primero a 51. En Génova también se llama ciapachinze, "agarra quince", por su jugada más típica. El as vale 1, las cartas del 2 al 7 su número, la sota o jota 8, el caballo o la reina 9 y el rey 10. En las barajas con oros y copas, los oros hacen de diamantes y las copas de corazones.
+hTake: Levantar cartas
+take1: Toca una carta para jugarla. Puede levantar:
+takeList: una carta del mismo valor ; varias cartas que sumen su valor ; cartas que junto con ella sumen 15 ; toda la mesa, si juegas un as y no hay ya otro as en la mesa
+take2: Si una carta puede levantar algo, tiene que hacerlo. Si puede de varias maneras, tú eliges. Si no puede, se queda en la mesa. Limpiar la mesa es una scopa (escoba) y vale 1 punto, excepto con la última carta de la mano.
+hKnock: Tocar la mesa (bussare)
+knock1: Antes de jugar la primera carta de cada reparto, mira tus tres cartas. Toca Bussa! si tienes:
+knockList: 9 o menos en total: 3 puntos ; una tercia: 10 puntos
+knock2: Después juegas ese reparto con las cartas a la vista. El 7 de corazones o de copas, la matta, puede tomar cualquier valor cuando cantas. Tú eliges el valor y lo conserva hasta que alguien la levante. En el conteo final vuelve a ser un 7. Si se te olvida cantar, pierdes los puntos.
+hLuck: La suerte de quien reparte
+luck: Si las primeras cuatro cartas de la mesa suman 15, quien reparte se las lleva y gana 1 punto. Si suman 30, son 2 puntos. Aquí la matta también es comodín.
+hCount: El conteo
+count1: La tabla de puntos está en italiano. Toca cualquier fila para leer la explicación en español.
+countList: Carte, más cartas (21 o más): 1 ; Denari, más diamantes u oros (6 o más): 1 ; Settebello, el 7 de diamantes o de oros: 1 ; Primiera, la mejor carta de cada palo, donde los sietes, los seises y los ases son los más fuertes: 1 ; Piccola, el as, el 2 y el 3 de diamantes u oros: 3, y 1 más por cada carta que siga sin saltos ; Grande, la sota o jota, el caballo o la reina, y el rey de diamantes u oros: 5 ; Cappotto, los diez diamantes u oros: ganas la partida completa en el acto
+crIntro: Un juego gratis, hecho por gusto, sin anuncios ni nada que comprar. Los diseños de las cartas pertenecen a sus autores y a quienes las escanearon. Gracias a todos ellos. Si algo de aquí es tuyo y quieres que se cambie o se quite, abre un reporte.
+crReport: Reportar una carta o pedir que se quite
+crBacks: Dibujados para este juego, cada uno inspirado en su región de Italia. Las mesas también se hicieron para él.
+hRules: Reglas
+crRules: Basadas en la descripción de la Cirulla de John McLeod y en la Wikipedia en italiano. Los nombres genoveses de los puntos vienen de sbiro.eu, un sitio sobre juegos de cartas tradicionales de Liguria.
+hLic: Licencias
+crLic: Las imágenes con licencia CC BY-SA se recortaron y cambiaron de tamaño, y estas versiones se comparten con las mismas licencias. Tipografías: Bodoni Moda, Playfair Display, Cinzel Decorative y Molle, SIL Open Font License.
+back: Volver al menú
+changeDeck: Cambiar de baraja
+playCard: Jugar {card}
+bonus: Puntos por scope y cantos en esta mano
+clearYou: Limpiaste la mesa
+clear: {who} limpia la mesa
+deal15You: Repartiste 15 en la mesa: 1 punto
+deal15: {who} repartió 15 en la mesa: 1 punto
+deal30You: Repartiste 30 en la mesa: 2 puntos
+deal30: {who} repartió 30 en la mesa: 2 puntos
+low9You: Tienes 9 o menos: {p} puntos
+low9: {who} tiene 9 o menos: {p} puntos
+threeYou: Tienes una tercia: {p} puntos
+three: {who} tiene una tercia: {p} puntos
+wild: El 7 de [corazones|copas] es el comodín. Vale: {v}
+cappotto: Los diez [diamantes|oros]: se acabó la partida
+mattaAsk: ¿Cuánto vale tu matta?
+mattaNote: El 7 de [corazones|copas] tendrá este valor.
+takeAsk: ¿Qué levantas con esta carta: {card}?
+same: Mismo valor
+adds: Suman {n}
+makes15: Hacen 15
+scoreCard: Tabla de puntos
+explain: {name}: explicación
+xCap: Todo el palo de una vez
+xCap1: Un equipo se llevó los diez [diamantes|oros]. Con eso gana la partida completa en el acto, sin importar el marcador.
+xScope: Escobas
+xScope1: Un punto cada vez que limpias la mesa al levantar cartas. La última carta de la mano no cuenta.
+xScope2: Aquí también entra la suerte de quien reparte: 1 punto si las cuatro cartas iniciales suman 15, o 2 si suman 30.
+xBus: Cantos
+xBus1: Puntos por un reparto con suerte, que se cantan con Bussa! antes de tu primera carta.
+xBus9: Tres cartas que suman 9 o menos: 3 puntos
+xBus10: Una tercia: 10 puntos
+xBus13: Una tercia: 10 puntos, o 13 si además suma 9 o menos
+xBus2: El 7 de [corazones|copas], la matta, puede tomar cualquier valor. Conserva el que le des mientras está en juego y aquí vuelve a contar como 7.
+xCarte: Más cartas
+xCarte1: Un punto por llevarse más de la mitad de la baraja: 21 cartas o más. Con 20 cada uno, nadie anota.
+cardsN: Cartas: {n}
+xDen: Más [diamantes|oros]
+xDen1: Un punto por llevarse 6 o más de los diez [diamantes|oros]. Con 5 cada uno, nadie anota.
+none: Ninguno
+xSet: El siete bello
+xSet1: Un punto por llevarse el 7 de [diamantes|oros], la carta más codiciada de la baraja.
+took: En esta mano: {who}
+xPri: Las cuatro mejores
+xPri1: Un punto por el mejor grupo de cuatro cartas, una de cada palo. Aquí las cartas tienen sus propios valores:
+xPri2: Por eso los sietes son los que más importan. Si te falta un palo, no puedes ganarla, y en caso de empate nadie anota.
+missing: Falta un palo
+totalN: Total: {n}
+xPic: La escalera baja
+xPic1: Llévate el as, el 2 y el 3 de [diamantes|oros] y ganas 3 puntos. Cada carta que sigue suma 1 más, hasta el {n}, que da {n} puntos. Si falta una, la escalera termina ahí.
+noRun: Sin escalera
+xGra: La escalera alta
+xGra1: Llévate [la jota, la reina|la sota, el caballo] y el rey de [diamantes|oros], los tres, y ganas 5 puntos.
+where: Liguria ; Piamonte ; Lombardía ; Toscana ; Véneto y Friuli ; Trieste ; Trentino ; Brescia ; Bérgamo ; Emilia y el centro de Italia ; Romaña ; Nápoles y el sur ; Sicilia ; Cerdeña
+tables: Fieltro verde ; Pizarra de Liguria ; Terciopelo color vino ; Madera de taberna vieja ; Mármol verde de Génova ; El mar de Liguria ; Baldosas de terracota ; Mantel de trattoria
+b.genovesi: El faro de Génova ; Azulejos pintados genoveses ; Mosaico de guijarros de Liguria ; Terciopelo de Génova ; La cruz de San Jorge ; Albahaca para el pesto
+b.piemontesi: Nudos de los Saboya ; El Rey de Piedra de los Alpes ; Mole Antonelliana, Turín ; Avellanas para el gianduja ; Cúpula de San Lorenzo, Turín ; El café en capas de Turín
+b.milanesi: La catedral ; La cúpula de cristal ; Canales y puentes de hierro ; El pan dulce de Navidad ; Flores art nouveau ; Los viejos tranvías amarillos
+b.toscane: El lirio de Florencia ; Cipreses en las colinas ; Mármol verde y blanco ; La torre inclinada de Pisa ; Banderas del Palio de Siena ; Campos de girasoles
+b.trevisane: Ventanas góticas venecianas ; Venecia a la luz de la luna ; Cristal de Murano ; La achicoria roja de Treviso ; Encaje de Burano ; Máscaras de carnaval
+b.triestine: La alabarda de la ciudad ; Olas bajo el viento ; El castillo blanco ; Trieste, ciudad del café ; La regata de otoño ; El zumaque rojo del Carso
+b.trentine: Dolomitas y edelweiss ; La flor de las cumbres ; Manzanas de los valles ; Paneles de madera tallada ; Tejidos de montaña ; Bosque de abetos de noche
+b.bresciane: Grabados de Val Camonica ; Autos de carreras de los años 20 ; Velas y limonares del lago ; Laureles para la Victoria Alada ; Burbujas de Franciacorta ; Arcos renacentistas
+b.bergamasche: Arlequín, el de Bérgamo ; La ciudad alta ; Mármoles de la capilla ; El famoso pastelito ; Las murallas en estrella ; Madera taraceada
+b.piacentine: El rosetón ; Los lirios azules de los duques ; Trigo de la llanura ; El gran río ; El cuadro blanco del escudo ; Palazzo Gotico
+b.romagnole: Lino estampado con óxido ; La bóveda estrellada de Rávena ; Sombrillas de playa ; Cerámica pintada ; Velas pintadas del Adriático ; La clavija de carreta de Romaña
+b.napoletane: El Vesubio y la bahía ; Cuernitos de la suerte ; Margarita, por supuesto ; El claustro de Santa Chiara ; La máscara napolitana ; Anchoas del golfo
+b.siciliane: Rueda de carreta pintada ; Limonares ; Nieve, fuego y tunas ; Tunas ; La escalinata de cerámica ; Templos griegos de Agrigento
+b.sarde: Pájaros tejidos ; Torres de la Edad del Bronce ; Coral rojo ; Flamencos de las lagunas ; Botones de filigrana de oro ; Bayas de mirto

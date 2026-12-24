@@ -1,0 +1,141 @@
+name: Deutsch
+you: Du
+names: Baciccia ; Giggia ; Steva
+sides: Deine Seite ; Die Gegenseite
+usThem: Wir ; Die anderen
+to: bis {n}
+yourTurn: Du bist dran
+dealer: {who} (gibt)
+dealerYou: {who} (gibst)
+deals: gibt
+ranks: Ass ; Bube ; [Dame|Reiter] ; König
+short: A ; B ; [D|R] ; K
+suits: Karo ; Herz ; Pik ; Kreuz ; Münz ; Kelch ; Schwert ; Stab
+card: {s}-{r}
+players: Spieler
+v1: 1 gegen 1
+v2: 2 gegen 2
+computer: Computer
+easy: Leicht
+hard: Schwer
+continue: Weiterspielen
+score: {a} zu {b}
+newGame: Neues Spiel
+decks: Karten
+options: Optionen
+howTo: Regeln
+credits: Credits
+done: Fertig
+cancel: Abbrechen
+gotIt: Alles klar
+rotate: Halte dein Handy hochkant, um zu spielen.
+language: Sprache
+table: Tisch
+backs: Kartenrücken
+backsOf: Kartenrücken: {deck}
+allBacks: Rückseiten für alle Blätter
+allBacksNote: Je sechs, aus ganz Italien
+backsIntro: Sechs für jedes Blatt, jeweils aus seiner Gegend Italiens. Jedes Blatt merkt sich deine Wahl.
+play: Spiel
+sound: Ton
+soundNote: Karten, Klopfen und Scope
+fast: Schnelles Spiel
+fastNote: Kürzere Pausen zwischen den Zügen
+house: Hausregeln
+houseNote: Sie gelten ab dem nächsten neuen Spiel.
+target: Punkte zum Sieg
+low13: Niedriger Drilling zählt 13
+low13Note: 3-3-3 zählt für beide Ansagen. Ausgeschaltet gibt es 10.
+pic7: Piccola reicht bis zur 7
+pic7Note: Bis zu 7 Punkte. Ausgeschaltet endet sie bei der 6 mit 6 Punkten.
+intro: Nimm Karten vom Tisch auf, um Punkte zu machen. Wer zuerst 51 erreicht, gewinnt. In Genua heißt das Spiel auch ciapachinze, „schnapp dir fünfzehn“, nach seinem typischsten Zug. Das Ass zählt 1, die Karten 2 bis 7 ihren Wert, der Bube 8, Reiter oder Dame 9, der König 10. In Blättern mit Münzen und Kelchen stehen die Münzen für Karo und die Kelche für Herz.
+hTake: Karten aufnehmen
+take1: Tippe eine Karte an, um sie zu spielen. Sie kann aufnehmen:
+takeList: eine Karte mit gleichem Wert ; mehrere Karten, die zusammen ihren Wert ergeben ; Karten, die mit ihr zusammen 15 ergeben ; den ganzen Tisch, wenn du ein Ass spielst und noch keines auf dem Tisch liegt
+take2: Kann eine Karte etwas aufnehmen, muss sie es tun. Gibt es mehrere Möglichkeiten, entscheidest du. Geht es nicht, bleibt sie auf dem Tisch liegen. Wer den Tisch leer räumt, macht eine Scopa und bekommt 1 Punkt, außer mit der allerletzten Karte der Runde.
+hKnock: Klopfen (bussare)
+knock1: Sieh dir vor deiner ersten Karte bei jedem Austeilen deine drei Karten an. Tippe auf Bussa!, wenn du Folgendes hast:
+knockList: zusammen höchstens 9: 3 Punkte ; einen Drilling: 10 Punkte
+knock2: Danach spielst du diese drei Karten offen aus. Die Herz-7 oder Kelch-7, la matta, kann beim Klopfen für jeden Wert stehen. Du wählst den Wert, und sie behält ihn, bis jemand sie aufnimmt. Bei der Endabrechnung ist sie wieder eine 7. Vergisst du zu klopfen, sind die Punkte weg.
+hLuck: Geberglück
+luck: Ergeben die ersten vier Karten auf dem Tisch 15, nimmt der Geber sie auf und bekommt 1 Punkt. Ergeben sie 30, sind es 2 Punkte. Auch hier ist die Matta ein Joker.
+hCount: Abrechnung
+count1: Der Punktezettel ist auf Italienisch. Tippe auf eine Zeile, um die Erklärung auf Deutsch zu lesen.
+countList: Carte, die meisten Karten (21 oder mehr): 1 ; Denari, die meisten Karo oder Münzen (6 oder mehr): 1 ; Settebello, die Karo-7 oder Münz-7: 1 ; Primiera, die beste Karte jeder Farbe, wobei Siebenen, Sechsen und Asse am stärksten sind: 1 ; Piccola, Ass, 2 und 3 in Karo oder Münzen: 3, und 1 mehr für jede Karte, die lückenlos folgt ; Grande, Bube, Dame oder Reiter und König in Karo oder Münzen: 5 ; Cappotto, alle zehn Karo oder Münzen: Du gewinnst sofort das ganze Spiel
+crIntro: Ein kostenloses Spiel, aus Freude gemacht, ohne Werbung und ohne Käufe. Die Kartenbilder gehören ihren Gestaltern und den Menschen, die sie eingescannt haben. Danke an alle. Wenn etwas hier dir gehört und du es geändert oder entfernt haben möchtest, eröffne bitte eine Meldung.
+crReport: Karte melden oder Entfernung anfragen
+crBacks: Für dieses Spiel gezeichnet, jeder inspiriert von seiner Gegend Italiens. Auch die Tische wurden eigens dafür gemacht.
+hRules: Regeln
+crRules: Nach John McLeods Beschreibung der Cirulla und der italienischen Wikipedia. Die genuesischen Namen der Wertungen stammen von sbiro.eu, einer Website über traditionelle ligurische Kartenspiele.
+hLic: Lizenzen
+crLic: Bilder unter CC BY-SA wurden zugeschnitten und skaliert, und diese Fassungen stehen unter denselben Lizenzen. Schriften: Bodoni Moda, Playfair Display, Cinzel Decorative und Molle, SIL Open Font License.
+back: Zurück zum Menü
+changeDeck: Anderes Blatt wählen
+playCard: {card} spielen
+bonus: Punkte durch Scope und Klopfen in dieser Runde
+clearYou: Du räumst den Tisch ab
+clear: {who} räumt den Tisch ab
+deal15You: 15 auf dem Tisch, und du gibst: 1 Punkt
+deal15: 15 auf dem Tisch, und {who} gibt: 1 Punkt
+deal30You: 30 auf dem Tisch, und du gibst: 2 Punkte
+deal30: 30 auf dem Tisch, und {who} gibt: 2 Punkte
+low9You: Du hast höchstens 9: {p} Punkte
+low9: {who} hat höchstens 9: {p} Punkte
+threeYou: Du hast einen Drilling: {p} Punkte
+three: {who} hat einen Drilling: {p} Punkte
+wild: Die [Herz|Kelch]-7 ist der Joker. Ihr Wert: {v}
+cappotto: Alle zehn [Karo|Münzen]: Das Spiel ist aus
+mattaAsk: Was zählt deine Matta?
+mattaNote: Die [Herz|Kelch]-7 bekommt diesen Wert.
+takeAsk: {card}: Was nimmst du damit auf?
+same: Gleicher Wert
+adds: Ergibt {n}
+makes15: Macht 15
+scoreCard: Punktezettel
+explain: {name}: Erklärung
+xCap: Die ganze Farbe abgeräumt
+xCap1: Eine Seite hat alle zehn [Karo|Münzen]. Damit gewinnt sie sofort das ganze Spiel, egal wie es steht.
+xScope: Leer geräumte Tische
+xScope1: Ein Punkt, sooft du beim Aufnehmen den Tisch leer räumst. Die allerletzte Karte der Runde zählt nicht.
+xScope2: Auch das Geberglück zählt hier: 1 Punkt, wenn die vier Startkarten 15 ergeben, oder 2, wenn es 30 sind.
+xBus: Klopfen
+xBus1: Punkte für ein glückliches Blatt, die du vor deiner ersten Karte mit Bussa! ansagst.
+xBus9: Drei Karten mit zusammen höchstens 9: 3 Punkte
+xBus10: Ein Drilling: 10 Punkte
+xBus13: Ein Drilling: 10 Punkte, oder 13, wenn er zusammen höchstens 9 ergibt
+xBus2: Die [Herz|Kelch]-7, la matta, kann für jeden Wert stehen. Sie behält deinen Wert, solange sie im Spiel ist, und zählt hier wieder als 7.
+xCarte: Die meisten Karten
+xCarte1: Ein Punkt für mehr als das halbe Blatt: 21 Karten oder mehr. Bei 20 zu 20 bekommt niemand etwas.
+cardsN: Karten: {n}
+xDen: Die meisten [Karo|Münzen]
+xDen1: Ein Punkt für 6 oder mehr der zehn [Karo|Münzen]. Bei 5 zu 5 bekommt niemand etwas.
+none: Keine
+xSet: Die schöne Sieben
+xSet1: Ein Punkt für die [Karo|Münz]-7, die begehrteste Karte im Blatt.
+took: In dieser Runde: {who}
+xPri: Die besten vier
+xPri1: Ein Punkt für die besten vier Karten, eine aus jeder Farbe. Hier haben die Karten eigene Werte:
+xPri2: Deshalb sind Siebenen am wichtigsten. Fehlt dir eine Farbe, kannst du die Primiera nicht gewinnen, und bei Gleichstand gibt es nichts.
+missing: Eine Farbe fehlt
+totalN: Summe: {n}
+xPic: Die niedrige Reihe
+xPic1: Nimm Ass, 2 und 3 in [Karo|Münzen] für 3 Punkte. Jede weitere Karte der Reihe bringt 1 mehr, bis zur {n} mit {n} Punkten. Bei einer Lücke ist Schluss.
+noRun: Keine Reihe
+xGra: Die hohe Reihe
+xGra1: Nimm Bube, [Dame|Reiter] und König in [Karo|Münzen], alle drei, für 5 Punkte.
+where: Ligurien ; Piemont ; Lombardei ; Toskana ; Venetien und Friaul ; Triest ; Trentino ; Brescia ; Bergamo ; Emilia und Mittelitalien ; Romagna ; Neapel und der Süden ; Sizilien ; Sardinien
+tables: Grüner Filz ; Ligurischer Schiefer ; Weinroter Samt ; Altes Wirtshausholz ; Grüner Marmor aus Genua ; Das Ligurische Meer ; Terrakottafliesen ; Trattoria-Tischdecke
+b.genovesi: Genuas Leuchtturm ; Bemalte Fliesen aus Genua ; Ligurisches Kieselmosaik ; Samt aus Genua ; Das Georgskreuz ; Basilikum fürs Pesto
+b.piemontesi: Savoyer Knoten ; Der Steinkönig der Alpen ; Mole Antonelliana, Turin ; Haselnüsse für Gianduja ; Kuppel von San Lorenzo, Turin ; Turins geschichteter Kaffee
+b.milanesi: Der Dom ; Die Glaskuppel ; Kanäle und Eisenbrücken ; Mailands Weihnachtskuchen ; Jugendstilblumen ; Die alten gelben Trams
+b.toscane: Die Lilie von Florenz ; Zypressen auf den Hügeln ; Grün-weißer Marmor ; Der Schiefe Turm von Pisa ; Fahnen des Palio in Siena ; Sonnenblumenfelder
+b.trevisane: Venezianische Gotikfenster ; Venedig im Mondschein ; Glas aus Murano ; Trevisos roter Radicchio ; Spitze aus Burano ; Karnevalsmasken
+b.triestine: Die Hellebarde der Stadt ; Wellen im Sturmwind ; Das weiße Schloss ; Triest, Stadt des Kaffees ; Die Herbstregatta ; Roter Sumach auf dem Karst
+b.trentine: Dolomiten und Edelweiß ; Edelweiß ; Äpfel aus den Tälern ; Geschnitzte Holztäfelung ; Strick aus den Bergen ; Tannenwald bei Nacht
+b.bresciane: Felsbilder aus dem Val Camonica ; Rennwagen der 1920er ; Segel und Limonenhäuser am See ; Lorbeer für die Geflügelte Victoria ; Schaumwein aus der Franciacorta ; Renaissancebögen
+b.bergamasche: Harlekin aus Bergamo ; Die Oberstadt ; Marmor der Kapelle ; Das berühmte Törtchen ; Die sternförmigen Mauern ; Holzintarsien
+b.piacentine: Die Fensterrose ; Die blauen Lilien der Herzöge ; Weizen aus der Ebene ; Der große Fluss ; Das weiße Quadrat im Wappen ; Palazzo Gotico
+b.romagnole: Mit Rost bedrucktes Leinen ; Ravennas Sternengewölbe ; Sonnenschirme am Strand ; Bemalte Keramik ; Bemalte Segel der Adria ; Der Deichselnagel der Romagna
+b.napoletane: Der Vesuv und die Bucht ; Rote Glückshörnchen ; Margherita, was sonst ; Kreuzgang von Santa Chiara ; Die neapolitanische Maske ; Sardellen aus dem Golf
+b.siciliane: Bemaltes Karrenrad ; Zitronenhaine ; Schnee, Feuer und Kaktusfeigen ; Kaktusfeigen ; Die Keramiktreppe ; Griechische Tempel in Agrigent
+b.sarde: Gewebte Vögel ; Türme aus der Bronzezeit ; Rote Koralle ; Flamingos der Lagunen ; Knöpfe aus Goldfiligran ; Myrtenbeeren

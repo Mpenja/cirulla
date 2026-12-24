@@ -1,0 +1,141 @@
+name: Català
+you: Tu
+names: Baciccia ; Giggia ; Steva
+sides: El teu bàndol ; L'altre bàndol
+usThem: Nosaltres ; Ells
+to: a {n}
+yourTurn: Et toca
+dealer: {who} (reparteix)
+dealerYou: {who} (reparteixes)
+deals: reparteix
+ranks: as ; [jota|sota] ; [dama|cavall] ; rei
+short: A ; [J|S] ; [D|C] ; R
+suits: de diamants ; de cors ; de piques ; de trèvols ; d'oros ; de copes ; d'espases ; de bastos
+card: {r} {s}
+players: Jugadors
+v1: 1 contra 1
+v2: 2 contra 2
+computer: Ordinador
+easy: Fàcil
+hard: Difícil
+continue: Continua
+score: {a} a {b}
+newGame: Partida nova
+decks: Baralles
+options: Opcions
+howTo: Regles
+credits: Crèdits
+done: Fet
+cancel: Cancel·la
+gotIt: Entesos
+rotate: Posa el telèfon dret per jugar.
+language: Llengua
+table: Taula
+backs: Dorsos
+backsOf: Dorsos: {deck}
+allBacks: Dorsos de totes les baralles
+allBacksNote: Sis per baralla, d'arreu d'Itàlia
+backsIntro: Sis per baralla, cadascun inspirat en la seva terra d'Itàlia. Cada baralla recorda el que tries.
+play: Joc
+sound: So
+soundNote: Cartes, cants i scope
+fast: Joc ràpid
+fastNote: Pauses més curtes entre torns
+house: Regles de la casa
+houseNote: S'apliquen a partir de la pròxima partida nova.
+target: Punts per guanyar
+low13: El trio baix val 13
+low13Note: 3-3-3 compta per als dos cants. Si ho desactives, val 10.
+pic7: La piccola arriba fins al 7
+pic7Note: Fins a 7 punts. Si ho desactives, s'atura al 6, amb 6 punts.
+intro: Recull cartes de la taula per fer punts. Guanya qui arriba primer a 51. A Gènova també en diuen ciapachinze, «agafa quinze», per la jugada més típica. L'as val 1, les cartes del 2 al 7 el seu número, la sota o jota 8, el cavall o la dama 9 i el rei 10. A les baralles d'oros i copes, els oros fan de diamants i les copes, de cors.
+hTake: Recollir cartes
+take1: Toca una carta per jugar-la. Pot recollir:
+takeList: una carta del mateix valor ; unes quantes cartes que sumin el seu valor ; cartes que juntament amb ella sumin 15 ; tota la taula, si jugues un as i no n'hi ha ja cap a la taula
+take2: Si una carta pot recollir alguna cosa, ho ha de fer. Si pot fer-ho de més d'una manera, tries tu. Si no pot, es queda a la taula. Netejar la taula és una scopa (escombra) i val 1 punt, tret que sigui amb l'última carta de la mà.
+hKnock: Picar a la taula (bussare)
+knock1: Abans de jugar la primera carta de cada repartiment, mira't les tres cartes. Toca Bussa! si tens:
+knockList: 9 o menys en total: 3 punts ; un trio: 10 punts
+knock2: Després jugues aquell repartiment amb les cartes descobertes. El 7 de cors o de copes, la matta, pot tenir qualsevol valor quan cantes. El valor el tries tu i el conserva fins que algú la recull. Al recompte final torna a ser un 7. Si t'oblides de cantar, perds els punts.
+hLuck: La sort de qui reparteix
+luck: Si les quatre primeres cartes de la taula sumen 15, qui reparteix se les endú i fa 1 punt. Si sumen 30, són 2 punts. Aquí la matta també fa de comodí.
+hCount: El recompte
+count1: El full de punts és en italià. Toca qualsevol fila per llegir-ne l'explicació en català.
+countList: Carte, més cartes (21 o més): 1 ; Denari, més diamants o oros (6 o més): 1 ; Settebello, el 7 de diamants o d'oros: 1 ; Primiera, la millor carta de cada coll, on els sets, els sisos i els asos són els més forts: 1 ; Piccola, l'as, el 2 i el 3 de diamants o d'oros: 3, i 1 més per cada carta que segueix sense cap salt ; Grande, la sota o jota, el cavall o la dama, i el rei de diamants o d'oros: 5 ; Cappotto, els deu diamants o oros: guanyes tota la partida a l'instant
+crIntro: Un joc gratuït, fet per gust, sense anuncis ni res per comprar. Els dissenys de les cartes pertanyen als seus autors i a qui les va escanejar. Gràcies a tots ells. Si alguna cosa d'aquí és teva i vols que es canviï o es tregui, obre una incidència.
+crReport: Informa sobre una carta o demana que es tregui
+crBacks: Dibuixats per a aquest joc, cadascun inspirat en la seva terra d'Itàlia. Les taules també s'han fet expressament.
+hRules: Regles
+crRules: Basades en la descripció de la Cirulla de John McLeod i en la Viquipèdia en italià. Els noms genovesos dels punts venen de sbiro.eu, un web sobre jocs de cartes tradicionals de la Ligúria.
+hLic: Llicències
+crLic: Les imatges amb llicència CC BY-SA s'han retallat i redimensionat, i aquestes versions es comparteixen amb les mateixes llicències. Tipus de lletra: Bodoni Moda, Playfair Display, Cinzel Decorative i Molle, SIL Open Font License.
+back: Torna al menú
+changeDeck: Canvia de baralla
+playCard: Juga {card}
+bonus: Punts de scope i cants d'aquesta mà
+clearYou: Has netejat la taula
+clear: {who} neteja la taula
+deal15You: Has repartit 15 a la taula: 1 punt
+deal15: {who} ha repartit 15 a la taula: 1 punt
+deal30You: Has repartit 30 a la taula: 2 punts
+deal30: {who} ha repartit 30 a la taula: 2 punts
+low9You: Tens 9 o menys: {p} punts
+low9: {who} té 9 o menys: {p} punts
+threeYou: Tens un trio: {p} punts
+three: {who} té un trio: {p} punts
+wild: El 7 de [cors|copes] fa de comodí. Val: {v}
+cappotto: Els deu [diamants|oros]: s'ha acabat la partida
+mattaAsk: Quant val la teva matta?
+mattaNote: El 7 de [cors|copes] tindrà aquest valor.
+takeAsk: Què reculls amb aquesta carta: {card}?
+same: Mateix valor
+adds: Sumen {n}
+makes15: Fan 15
+scoreCard: Full de punts
+explain: {name}: explicació
+xCap: Tot el coll d'un cop
+xCap1: Un bàndol s'ha endut els deu [diamants|oros]. Guanya tota la partida a l'instant, sigui quin sigui el marcador.
+xScope: Escombres
+xScope1: Un punt cada vegada que neteges la taula recollint cartes. L'última carta de la mà no compta.
+xScope2: Aquí també hi entra la sort de qui reparteix: 1 punt si les quatre cartes inicials sumen 15, o 2 si sumen 30.
+xBus: Cants
+xBus1: Punts per un repartiment afortunat, que es canten amb Bussa! abans de la teva primera carta.
+xBus9: Tres cartes que sumen 9 o menys: 3 punts
+xBus10: Un trio: 10 punts
+xBus13: Un trio: 10 punts, o 13 si a més suma 9 o menys
+xBus2: El 7 de [cors|copes], la matta, pot tenir qualsevol valor. Conserva el que li dones mentre és en joc i aquí torna a comptar com un 7.
+xCarte: Més cartes
+xCarte1: Un punt per endur-se més de mitja baralla: 21 cartes o més. Amb 20 per banda, ningú no puntua.
+cardsN: Cartes: {n}
+xDen: Més [diamants|oros]
+xDen1: Un punt per endur-se 6 o més dels deu [diamants|oros]. Amb 5 per banda, ningú no puntua.
+none: Cap
+xSet: El set bonic
+xSet1: Un punt per endur-se el 7 [de diamants|d'oros], la carta més cobejada de la baralla.
+took: En aquesta mà: {who}
+xPri: Les quatre millors
+xPri1: Un punt per al millor grup de quatre cartes, una de cada coll. Aquí les cartes tenen valors propis:
+xPri2: Per això els sets són els que més compten. Si et falta un coll, no la pots guanyar, i en cas d'empat ningú no puntua.
+missing: Falta un coll
+totalN: Total: {n}
+xPic: L'escala baixa
+xPic1: Endú-te l'as, el 2 i el 3 [de diamants|d'oros] i fas 3 punts. Cada carta que segueix en suma 1 més, fins al {n}, que en dona {n}. Si en falta una, l'escala s'acaba allà.
+noRun: Sense escala
+xGra: L'escala alta
+xGra1: Endú-te [la jota, la dama i el rei de diamants|la sota, el cavall i el rei d'oros], tots tres, i fas 5 punts.
+where: Ligúria ; Piemont ; Llombardia ; Toscana ; Vèneto i Friül ; Trieste ; Trentino ; Brescia ; Bèrgam ; Emília i Itàlia central ; Romanya ; Nàpols i el sud ; Sicília ; Sardenya
+tables: Feltre verd ; Pissarra de Ligúria ; Vellut de color vi ; Fusta de taverna vella ; Marbre verd de Gènova ; El mar de Ligúria ; Rajoles de terracota ; Estovalles de trattoria
+b.genovesi: El far de Gènova ; Rajoles pintades genoveses ; Mosaic de còdols de Ligúria ; Vellut de Gènova ; La creu de Sant Jordi ; Alfàbrega per al pesto
+b.piemontesi: Els nusos dels Savoia ; El Rei de Pedra dels Alps ; Mole Antonelliana, Torí ; Avellanes per al gianduja ; La cúpula de San Lorenzo, Torí ; El cafè en capes de Torí
+b.milanesi: La catedral ; La cúpula de vidre ; Canals i ponts de ferro ; El pa dolç de Nadal ; Flors modernistes ; Els vells tramvies grocs
+b.toscane: El lliri de Florència ; Xiprers als turons ; Marbre verd i blanc ; La torre inclinada de Pisa ; Banderes del Palio de Siena ; Camps de gira-sols
+b.trevisane: Finestres gòtiques venecianes ; Venècia a la llum de la lluna ; Vidre de Murano ; La xicoira vermella de Treviso ; Punta de Burano ; Màscares de carnaval
+b.triestine: L'alabarda de la ciutat ; Onades sota el vent ; El castell blanc ; Trieste, ciutat del cafè ; La regata de tardor ; El sumac vermell del Carso
+b.trentine: Dolomites i flors de neu ; Flor de neu ; Pomes de les valls ; Plafons de fusta tallada ; Punt de muntanya ; Avetosa de nit
+b.bresciane: Gravats de Val Camonica ; Cotxes de cursa dels anys vint ; Veles i llimoners del llac ; Llorer per a la Victòria Alada ; Les bombolles de Franciacorta ; Arcs renaixentistes
+b.bergamasche: Arlequí, fill de Bèrgam ; La ciutat alta ; Marbres de la capella ; El famós pastisset ; Les muralles en estrella ; Marqueteria
+b.piacentine: La rosassa ; Els lliris blaus dels ducs ; Blat de la plana ; El gran riu ; El quadrat blanc de l'escut ; Palazzo Gotico
+b.romagnole: Lli estampat amb rovell ; La volta estelada de Ravenna ; Para-sols de platja ; Ceràmica pintada ; Veles pintades de l'Adriàtic ; La clavilla de carro de Romanya
+b.napoletane: El Vesuvi i la badia ; Banyetes de la sort ; Margherita, és clar ; El claustre de Santa Chiara ; La màscara napolitana ; Seitons del golf
+b.siciliane: Roda de carro pintada ; Camps de llimoners ; Neu, foc i figues de moro ; Figues de moro ; L'escalinata de ceràmica ; Temples grecs d'Agrigent
+b.sarde: Ocells teixits ; Torres de l'edat del bronze ; Corall vermell ; Flamencs de les llacunes ; Botons de filigrana d'or ; Baies de murta

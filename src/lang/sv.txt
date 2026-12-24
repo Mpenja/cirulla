@@ -1,0 +1,140 @@
+name: Svenska
+you: Du
+names: Baciccia ; Giggia ; Steva
+sides: Er sida ; Motståndarna
+usThem: Vi ; De
+to: till {n}
+yourTurn: Din tur
+dealer: {who} (giv)
+deals: giv
+ranks: ess ; knekt ; [dam|riddare] ; kung
+short: E ; Kn ; [D|R] ; K
+suits: ruter ; hjärter ; spader ; klöver ; mynt ; bägare ; svärd ; stavar
+card: {s} {r}
+players: Spelare
+v1: 1 mot 1
+v2: 2 mot 2
+computer: Dator
+easy: Lätt
+hard: Svår
+continue: Fortsätt
+score: {a} mot {b}
+newGame: Nytt spel
+decks: Kortlekar
+options: Inställningar
+howTo: Regler
+credits: Om spelet
+done: Klar
+cancel: Avbryt
+gotIt: Jag förstår
+rotate: Håll telefonen upprätt för att spela.
+language: Språk
+table: Bord
+backs: Kortbaksidor
+backsOf: Baksidor: {deck}
+allBacks: Baksidor till alla kortlekar
+allBacksNote: Sex till varje, från hela Italien
+backsIntro: Sex till varje kortlek, var och en från sin del av Italien. Varje kortlek minns den du väljer.
+play: Spel
+sound: Ljud
+soundNote: Kort, knackningar och scope
+fast: Snabbare spel
+fastNote: Kortare pauser mellan dragen
+house: Husregler
+houseNote: De gäller från och med nästa nya spel.
+target: Poäng för vinst
+low13: Låg triss ger 13
+low13Note: 3-3-3 räknas som båda knackningarna. Avstängt ger den 10.
+pic7: Piccola går upp till 7:an
+pic7Note: Upp till 7 poäng. Avstängt slutar den vid 6:an, med 6 poäng.
+intro: Ta in kort från bordet för att få poäng. Först till 51 vinner. I Genua kallas spelet också ciapachinze, ”ta femton”, efter sitt mest typiska drag. Ess är 1, 2 till 7 har sitt eget värde, knekt är 8, riddare eller dam 9 och kung 10. I kortlekar med mynt och bägare motsvarar mynt ruter och bägare hjärter.
+hTake: Ta in kort
+take1: Tryck på ett kort för att spela det. Det kan ta in:
+takeList: ett kort med samma värde ; flera kort som tillsammans har dess värde ; kort som blir 15 tillsammans med det ; hela bordet, om du spelar ett ess och det inte redan ligger ett ess där
+take2: Om ett kort kan ta in något måste det göra det. Går det på flera sätt väljer du själv. Annars blir det liggande på bordet. Att tömma bordet kallas scopa och ger 1 poäng, utom med rundans allra sista kort.
+hKnock: Knacka (bussare)
+knock1: Titta på dina tre kort innan du spelar det första kortet i varje giv. Tryck på Bussa! om du har:
+knockList: sammanlagt högst 9: 3 poäng ; triss: 10 poäng
+knock2: Sedan spelar du den given med öppna kort. Hjärter 7 eller bägare 7, la matta, kan ha vilket värde som helst när du knackar. Du väljer värdet, och kortet behåller det tills någon tar in det. I sluträkningen är det en 7:a igen. Glömmer du att knacka går poängen förlorade.
+hLuck: Givarens tur
+luck: Om de fyra första korten på bordet blir 15 tar givaren in dem och får 1 poäng. Blir de 30 ger det 2 poäng. Matta är joker även här.
+hCount: Räkningen
+count1: Poängtavlan är på italienska. Tryck på en rad för att läsa förklaringen på svenska.
+countList: Carte, flest kort (21 eller fler): 1 ; Denari, flest ruter eller mynt (6 eller fler): 1 ; Settebello, ruter 7 eller mynt 7: 1 ; Primiera, det bästa kortet i varje färg, där sjuor, sexor och ess är starkast: 1 ; Piccola, ess, 2 och 3 i ruter eller mynt: 3, och 1 till för varje kort som följer utan lucka ; Grande, knekt, dam eller riddare, och kung i ruter eller mynt: 5 ; Cappotto, alla tio ruter eller mynt: du vinner hela spelet direkt
+crIntro: Ett gratis spel, gjort för nöjes skull, utan reklam och utan något att köpa. Kortens motiv tillhör sina upphovspersoner och dem som har skannat dem. Tack till er alla. Om något här är ditt och du vill få det ändrat eller borttaget kan du öppna ett ärende.
+crReport: Rapportera ett kort eller be om borttagning
+crBacks: Tecknade för det här spelet, var och en inspirerad av sin del av Italien. Borden är också gjorda för det.
+hRules: Regler
+crRules: Bygger på John McLeods beskrivning av Cirulla och italienska Wikipedia. De genuesiska namnen på poängen kommer från sbiro.eu, en webbplats om traditionella liguriska kortspel.
+hLic: Licenser
+crLic: Bilder under CC BY-SA har beskurits och storleksändrats, och de här versionerna delas under samma licenser. Typsnitt: Bodoni Moda, Playfair Display, Cinzel Decorative och Molle, SIL Open Font License.
+back: Tillbaka till menyn
+changeDeck: Byt kortlek
+playCard: Spela {card}
+bonus: Poäng från scope och knackningar i den här rundan
+clearYou: Du tömmer bordet
+clear: {who} tömmer bordet
+deal15You: Du gav 15 på bordet: 1 poäng
+deal15: {who} gav 15 på bordet: 1 poäng
+deal30You: Du gav 30 på bordet: 2 poäng
+deal30: {who} gav 30 på bordet: 2 poäng
+low9You: Du har högst 9: {p} poäng
+low9: {who} har högst 9: {p} poäng
+threeYou: Du har triss: {p} poäng
+three: {who} har triss: {p} poäng
+wild: [Hjärter|Bägare] 7 är joker. Värdet är: {v}
+cappotto: Alla tio [ruter|mynt]: spelet är slut
+mattaAsk: Vad är din matta värd?
+mattaNote: [Hjärter|Bägare] 7 får det här värdet.
+takeAsk: Vad tar du in med {card}?
+same: Samma värde
+adds: Blir {n}
+makes15: Blir 15
+scoreCard: Poängtavla
+explain: {name}: förklaring
+xCap: Hela färgen på en gång
+xCap1: Ena sidan har tagit alla tio [ruter|mynt]. Den vinner hela spelet direkt, oavsett ställning.
+xScope: Tömda bord
+xScope1: Ett poäng varje gång du tömmer bordet genom att ta in kort. Rundans allra sista kort räknas inte.
+xScope2: Givarens tur räknas också här: 1 poäng om de fyra första korten blir 15, eller 2 om de blir 30.
+xBus: Knackningar
+xBus1: Poäng för en lyckad giv, som du begär med Bussa! före ditt första kort.
+xBus9: Tre kort på sammanlagt högst 9: 3 poäng
+xBus10: Triss: 10 poäng
+xBus13: Triss: 10 poäng, eller 13 om den också blir högst 9
+xBus2: [Hjärter|Bägare] 7, la matta, kan ha vilket värde som helst. Kortet behåller det värde du ger det så länge det är i spel och räknas här som en 7:a igen.
+xCarte: Flest kort
+xCarte1: Ett poäng för mer än halva kortleken: 21 kort eller fler. Vid 20 var får ingen poäng.
+cardsN: Kort: {n}
+xDen: Flest [ruter|mynt]
+xDen1: Ett poäng för 6 eller fler av de tio [ruter|mynt]. Vid 5 var får ingen poäng.
+none: Inga
+xSet: Den vackra sjuan
+xSet1: Ett poäng för [ruter|mynt] 7, det mest eftertraktade kortet i leken.
+took: I den här rundan: {who}
+xPri: De fyra bästa
+xPri1: Ett poäng för de bästa fyra korten, ett i varje färg. Här har korten egna värden:
+xPri2: Därför är sjuorna viktigast. Saknar du en färg kan du inte vinna primiera, och vid lika får ingen poäng.
+missing: Saknar en färg
+totalN: Summa: {n}
+xPic: Den låga stegen
+xPic1: Ta ess, 2 och 3 i [ruter|mynt] så får du 3 poäng. Varje kort som följer ger 1 till, upp till {n}:an för {n} poäng. Vid en lucka tar stegen slut.
+noRun: Ingen stege
+xGra: Den höga stegen
+xGra1: Ta knekt, [dam|riddare] och kung i [ruter|mynt], alla tre, så får du 5 poäng.
+where: Ligurien ; Piemonte ; Lombardiet ; Toscana ; Veneto och Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia och Mellanitalien ; Romagna ; Neapel och södern ; Sicilien ; Sardinien
+tables: Grön filt ; Ligurisk skiffer ; Vinröd sammet ; Gammalt krogträ ; Grön marmor från Genua ; Liguriska havet ; Terrakottaplattor ; Trattoriaduk
+b.genovesi: Genuas fyr ; Målat kakel från Genua ; Ligurisk stenmosaik ; Sammet från Genua ; Sankt Görans kors ; Basilika till peston
+b.piemontesi: Savojknutar ; Alpernas stenkung ; Mole Antonelliana, Turin ; Hasselnötter till gianduja ; San Lorenzos kupol, Turin ; Turins kaffe i lager
+b.milanesi: Domkyrkan ; Glaskupolen ; Kanaler och järnbroar ; Milanos julbröd ; Jugendblommor ; De gamla gula spårvagnarna
+b.toscane: Florens lilja ; Cypresser på kullarna ; Grön och vit marmor ; Lutande tornet i Pisa ; Flaggor från Palion i Siena ; Solrosfält
+b.trevisane: Venetianska gotiska fönster ; Venedig i månsken ; Muranoglas ; Trevisos röda cikoria ; Spets från Burano ; Karnevalsmasker
+b.triestine: Stadens hillebard ; Vågor i vinden ; Det vita slottet ; Trieste, kaffets stad ; Höstregattan ; Röd sumak på Karst
+b.trentine: Dolomiterna och edelweiss ; Edelweiss ; Äpplen från dalarna ; Snidade träpaneler ; Stickat från bergen ; Granskog om natten
+b.bresciane: Hällristningar från Val Camonica ; Tävlingsbilar från 1920-talet ; Segel och citronhus vid sjön ; Lagrar till den bevingade Victoria ; Bubblor från Franciacorta ; Renässansvalv
+b.bergamasche: Harlekin från Bergamo ; Övre staden ; Kapellets marmor ; Den berömda lilla kakan ; De stjärnformade murarna ; Träintarsia
+b.piacentine: Rosettfönstret ; Hertigarnas blå liljor ; Vete från slätten ; Den stora floden ; Vita kvadraten i stadsvapnet ; Palazzo Gotico
+b.romagnole: Rosttryckt linne ; Ravennas stjärnvalv ; Strandparasoller ; Målad keramik ; Målade segel på Adriatiska havet ; Oxkärrans tapp från Romagna
+b.napoletane: Vesuvius och bukten ; Röda lyckohorn ; Margherita, förstås ; Santa Chiaras klostergård ; Den napolitanska masken ; Ansjovis från bukten
+b.siciliane: Målat kärrhjul ; Citronlundar ; Snö, eld och kaktusfikon ; Kaktusfikon ; Keramiktrappan ; Grekiska tempel i Agrigento
+b.sarde: Vävda fåglar ; Torn från bronsåldern ; Röd korall ; Lagunernas flamingor ; Knappar i guldfiligran ; Myrtenbär

@@ -9,3 +9,7 @@ The Genoese card game, one player against the computer, with fourteen Italian re
 - Every push to `main` is tested and published by GitHub Pages
 
 Rules follow [pagat.com](https://www.pagat.com/fishing/cirulla.html), with house rules under Options. Card art belongs to its makers and scanners: see `CREDITS.md`, also shown in the app. To have something changed or removed, open an issue.
+
+## Languages
+
+Nineteen, one text file each in `src/lang`. To correct a line, edit it there; `npm test` checks that nothing is missing. The Italian score card, the card back names and the makers' credits are the same in every language.

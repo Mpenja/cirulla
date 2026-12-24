@@ -1,0 +1,140 @@
+name: Français
+you: Vous
+names: Baciccia ; Giggia ; Steva
+sides: Votre camp ; Le camp adverse
+usThem: Nous ; Eux
+to: en {n}
+yourTurn: À vous
+dealer: {who} (donneur)
+deals: donneur
+ranks: as ; valet ; [dame|cavalier] ; roi
+short: A ; V ; [D|C] ; R
+suits: de carreau ; de cœur ; de pique ; de trèfle ; de deniers ; de coupes ; d'épées ; de bâtons
+card: {r} {s}
+players: Joueurs
+v1: 1 contre 1
+v2: 2 contre 2
+computer: Ordinateur
+easy: Facile
+hard: Difficile
+continue: Continuer
+score: {a} à {b}
+newGame: Nouvelle partie
+decks: Cartes
+options: Options
+howTo: Règles
+credits: Crédits
+done: Terminé
+cancel: Annuler
+gotIt: Compris
+rotate: Tenez votre téléphone à la verticale pour jouer.
+language: Langue
+table: Table
+backs: Dos des cartes
+backsOf: Dos des cartes : {deck}
+allBacks: Les dos de tous les jeux
+allBacksNote: Six par jeu, venus de toute l'Italie
+backsIntro: Six par jeu, chacun inspiré de sa région d'Italie. Chaque jeu garde en mémoire celui que vous choisissez.
+play: Partie
+sound: Son
+soundNote: Cartes, annonces et scope
+fast: Jeu rapide
+fastNote: Des pauses plus courtes entre les tours
+house: Règles maison
+houseNote: Elles s'appliquent à partir de la prochaine nouvelle partie.
+target: Points pour gagner
+low13: Le petit brelan vaut 13
+low13Note: 3-3-3 compte pour les deux annonces. Désactivé, il vaut 10.
+pic7: La piccola va jusqu'au 7
+pic7Note: Jusqu'à 7 points. Désactivé, elle s'arrête au 6, soit 6 points.
+intro: Ramassez les cartes de la table pour marquer des points. Le premier à 51 gagne. À Gênes, on l'appelle aussi ciapachinze, « attrape quinze », d'après son coup le plus typique. L'as vaut 1, les cartes de 2 à 7 leur valeur, le valet 8, le cavalier ou la dame 9, le roi 10. Dans les jeux à deniers et coupes, les deniers remplacent les carreaux et les coupes les cœurs.
+hTake: Ramasser des cartes
+take1: Touchez une carte pour la jouer. Elle peut ramasser :
+takeList: une carte de même valeur ; plusieurs cartes dont la somme fait sa valeur ; des cartes qui font 15 avec elle ; toute la table, si vous jouez un as et qu'il n'y en a pas déjà un sur la table
+take2: Si une carte peut ramasser, elle le doit. S'il y a plusieurs possibilités, c'est vous qui choisissez. Sinon, elle reste sur la table. Vider la table est une scopa et rapporte 1 point, sauf avec la toute dernière carte de la manche.
+hKnock: Frapper (bussare)
+knock1: Avant de jouer votre première carte de chaque donne, regardez vos trois cartes. Touchez Bussa! si vous avez :
+knockList: 9 ou moins au total : 3 points ; un brelan : 10 points
+knock2: Vous jouez ensuite cette donne cartes sur table. Le 7 de cœur ou de coupes, la matta, peut prendre n'importe quelle valeur quand vous frappez. Vous choisissez cette valeur, et la carte la garde jusqu'à ce que quelqu'un la ramasse. Au décompte final, elle redevient un 7. Si vous oubliez de frapper, les points sont perdus.
+hLuck: La chance du donneur
+luck: Si les quatre premières cartes de la table font 15, le donneur les ramasse et marque 1 point. Si elles font 30, il en marque 2. Ici aussi, la matta sert de joker.
+hCount: Le décompte
+count1: La feuille de score est en italien. Touchez une ligne pour lire l'explication en français.
+countList: Carte, le plus de cartes (21 ou plus) : 1 ; Denari, le plus de carreaux ou de deniers (6 ou plus) : 1 ; Settebello, le 7 de carreau ou de deniers : 1 ; Primiera, la meilleure carte de chaque couleur, où les sept, les six et les as sont les plus forts : 1 ; Piccola, l'as, le 2 et le 3 de carreau ou de deniers : 3, plus 1 pour chaque carte qui suit sans interruption ; Grande, le valet, la dame ou le cavalier et le roi de carreau ou de deniers : 5 ; Cappotto, les dix carreaux ou deniers : vous gagnez aussitôt toute la partie
+crIntro: Un jeu gratuit, fait pour le plaisir, sans publicité et sans rien à acheter. Les dessins des cartes appartiennent à leurs auteurs et aux personnes qui les ont numérisées. Merci à tous. Si quelque chose ici vous appartient et que vous souhaitez le faire modifier ou retirer, ouvrez un signalement.
+crReport: Signaler une carte ou demander son retrait
+crBacks: Dessinés pour ce jeu, chacun inspiré de sa région d'Italie. Les tables ont elles aussi été créées pour lui.
+hRules: Règles
+crRules: D'après la description de la Cirulla par John McLeod et la page Wikipédia en italien. Les noms génois des points viennent de sbiro.eu, un site sur les jeux de cartes traditionnels de Ligurie.
+hLic: Licences
+crLic: Les images sous licence CC BY-SA ont été recadrées et redimensionnées, et ces versions sont partagées sous les mêmes licences. Polices : Bodoni Moda, Playfair Display, Cinzel Decorative et Molle, SIL Open Font License.
+back: Retour au menu
+changeDeck: Changer de jeu de cartes
+playCard: Jouer : {card}
+bonus: Points des scope et des annonces de cette manche
+clearYou: Vous videz la table
+clear: {who} vide la table
+deal15You: Vous avez donné 15 sur la table : 1 point
+deal15: {who} a donné 15 sur la table : 1 point
+deal30You: Vous avez donné 30 sur la table : 2 points
+deal30: {who} a donné 30 sur la table : 2 points
+low9You: Vous avez 9 ou moins : {p} points
+low9: {who} a 9 ou moins : {p} points
+threeYou: Vous avez un brelan : {p} points
+three: {who} a un brelan : {p} points
+wild: Le 7 de [cœur|coupes] sert de joker. Sa valeur : {v}
+cappotto: Les dix [carreaux|deniers] : la partie est finie
+mattaAsk: Combien vaut votre matta ?
+mattaNote: Le 7 de [cœur|coupes] prendra cette valeur.
+takeAsk: Que ramasser avec cette carte : {card} ?
+same: Même valeur
+adds: Somme de {n}
+makes15: Fait 15
+scoreCard: Feuille de score
+explain: {name} : explication
+xCap: Toute la couleur raflée
+xCap1: Un camp a ramassé les dix [carreaux|deniers]. Il gagne aussitôt toute la partie, quel que soit le score.
+xScope: Tables vidées
+xScope1: Un point chaque fois que vous videz la table en ramassant. La toute dernière carte de la manche ne compte pas.
+xScope2: La chance du donneur est comptée ici aussi : 1 point si les quatre cartes de départ font 15, 2 si elles font 30.
+xBus: Annonces
+xBus1: Des points pour une donne chanceuse, à réclamer avec Bussa! avant votre première carte.
+xBus9: Trois cartes valant 9 ou moins au total : 3 points
+xBus10: Un brelan : 10 points
+xBus13: Un brelan : 10 points, ou 13 si le total est aussi de 9 ou moins
+xBus2: Le 7 de [cœur|coupes], la matta, peut prendre n'importe quelle valeur. Il garde celle que vous lui donnez tant qu'il est en jeu, puis compte de nouveau comme un 7 ici.
+xCarte: Le plus de cartes
+xCarte1: Un point pour plus de la moitié du jeu : 21 cartes ou plus. À 20 partout, personne ne marque.
+cardsN: Cartes : {n}
+xDen: Le plus de [carreaux|deniers]
+xDen1: Un point pour 6 ou plus des dix [carreaux|deniers]. À 5 partout, personne ne marque.
+none: Aucun
+xSet: Le beau sept
+xSet1: Un point pour le 7 de [carreau|deniers], la carte la plus convoitée du jeu.
+took: Cette manche : {who}
+xPri: Les quatre meilleures
+xPri1: Un point pour la meilleure série de quatre cartes, une par couleur. Ici, les cartes ont leurs propres valeurs :
+xPri2: Les sept comptent donc plus que tout. S'il vous manque une couleur, vous ne pouvez pas gagner la primiera, et une égalité ne rapporte rien.
+missing: Il manque une couleur
+totalN: Total : {n}
+xPic: La petite suite
+xPic1: Ramassez l'as, le 2 et le 3 de [carreau|deniers] pour 3 points. Chaque carte suivante en ajoute 1, jusqu'au {n} pour {n} points. S'il en manque une, la suite s'arrête.
+noRun: Pas de suite
+xGra: La grande suite
+xGra1: Ramassez le valet, [la dame|le cavalier] et le roi de [carreau|deniers], tous les trois, pour 5 points.
+where: Ligurie ; Piémont ; Lombardie ; Toscane ; Vénétie et Frioul ; Trieste ; Trentin ; Brescia ; Bergame ; Émilie et Italie centrale ; Romagne ; Naples et le Sud ; Sicile ; Sardaigne
+tables: Feutre vert ; Ardoise de Ligurie ; Velours lie-de-vin ; Bois de vieille taverne ; Marbre vert de Gênes ; La mer Ligure ; Carreaux de terre cuite ; Nappe de trattoria
+b.genovesi: Le phare de Gênes ; Carreaux peints génois ; Mosaïque ligure de galets ; Velours de Gênes ; Croix de saint Georges ; Du basilic pour le pesto
+b.piemontesi: Les nœuds de Savoie ; Le Roi de pierre des Alpes ; Mole Antonelliana, Turin ; Noisettes pour le gianduja ; Coupole de San Lorenzo, Turin ; Le café en couches de Turin
+b.milanesi: La cathédrale ; La coupole de verre ; Canaux et ponts de fer ; La brioche de Noël milanaise ; Fleurs Art nouveau ; Les vieux trams jaunes
+b.toscane: Le lys de Florence ; Cyprès sur les collines ; Marbre vert et blanc ; La tour penchée de Pise ; Les drapeaux de Sienne ; Champs de tournesols
+b.trevisane: Fenêtres gothiques vénitiennes ; Venise au clair de lune ; Verre de Murano ; La chicorée rouge de Trévise ; Dentelle de Burano ; Masques de carnaval
+b.triestine: La hallebarde de la ville ; Les vagues sous le vent ; Le château blanc ; Trieste, ville du café ; La régate d'automne ; Le sumac rouge du Karst
+b.trentine: Dolomites et edelweiss ; Edelweiss ; Les pommes des vallées ; Boiseries sculptées ; Tricots de montagne ; Forêt de sapins la nuit
+b.bresciane: Gravures du val Camonica ; Voitures de course des années 1920 ; Voiles et citronneraies du lac ; Lauriers pour la Victoire ailée ; Les bulles de Franciacorta ; Arcades Renaissance
+b.bergamasche: Arlequin, enfant de Bergame ; La ville haute ; Marbres de la chapelle ; Le célèbre petit gâteau ; Les remparts en étoile ; Marqueterie
+b.piacentine: La rosace ; Les lys bleus des ducs ; Le blé de la plaine ; Le grand fleuve ; Le carré blanc des armoiries ; Palazzo Gotico
+b.romagnole: Toile imprimée à la rouille ; La voûte étoilée de Ravenne ; Parasols de plage ; Céramiques peintes ; Voiles peintes de l'Adriatique ; La cheville de char de Romagne
+b.napoletane: Le Vésuve et la baie ; Cornes porte-bonheur ; Margherita, bien sûr ; Le cloître de Santa Chiara ; Le masque napolitain ; Les anchois du golfe
+b.siciliane: Roue de charrette peinte ; Vergers de citronniers ; Neige, feu et figues de Barbarie ; Figues de Barbarie ; L'escalier de céramique ; Les temples grecs d'Agrigente
+b.sarde: Oiseaux tissés ; Tours de l'âge du bronze ; Corail rouge ; Les flamants des lagunes ; Boutons en filigrane d'or ; Baies de myrte

@@ -1,0 +1,140 @@
+name: English (US)
+you: You
+names: Baciccia ; Giggia ; Steva
+sides: Your side ; The other side
+usThem: Us ; Them
+to: to {n}
+yourTurn: Your turn
+dealer: {who} (dealer)
+deals: deals
+ranks: ace ; jack ; [queen|knight] ; king
+short: A ; J ; [Q|Kn] ; K
+suits: diamonds ; hearts ; spades ; clubs ; coins ; cups ; swords ; batons
+card: {r} of {s}
+players: Players
+v1: 1 against 1
+v2: 2 against 2
+computer: Computer
+easy: Easy
+hard: Hard
+continue: Continue
+score: {a} to {b}
+newGame: New game
+decks: Decks
+options: Options
+howTo: How to play
+credits: Credits
+done: Done
+cancel: Cancel
+gotIt: Got it
+rotate: Turn your phone upright to play.
+language: Language
+table: Table
+backs: Card backs
+backsOf: Card backs: {deck}
+allBacks: Backs for every deck
+allBacksNote: Six each, from all over Italy
+backsIntro: Six for every deck, each from its own part of Italy. Every deck remembers the one you pick.
+play: Play
+sound: Sound
+soundNote: Cards, knocks and scope
+fast: Faster play
+fastNote: Shorter pauses between turns
+house: House rules
+houseNote: These apply from your next new game.
+target: Points to win
+low13: Low three of a kind scores 13
+low13Note: 3-3-3 counts as both knocks. Off, it scores 10.
+pic7: Piccola runs to the 7
+pic7Note: Up to 7 points. Off, it stops at the 6 for 6 points.
+intro: Capture cards from the table to score. First to 51 wins. In Genoa it is also called ciapachinze, "grab fifteen", after its signature move. Ace is 1, 2 to 7 are face value, jack 8, knight or queen 9, king 10. In decks with coins and cups, coins are the diamonds and cups are the hearts.
+hTake: Taking cards
+take1: Tap a card to play it. It can take:
+takeList: one card of the same value ; several cards that add up to it ; any cards that make 15 together with it ; the whole table, if you play an ace and there is no ace on it already
+take2: If a card can take something, it has to. If it can do so in more than one way, you choose. If it can't, it stays on the table. Clearing the table is a scopa, worth 1 point, except with the very last card of the hand.
+hKnock: Knocking (bussare)
+knock1: Before your first card of each deal, look at your three cards. Tap Bussa! if you have:
+knockList: 9 or less in total: 3 points ; three of a kind: 10 points
+knock2: You then play that deal with your cards face up. The 7 of hearts or cups, la matta, can stand for any value when you knock. You choose the value, and it plays as that until someone takes it. For the final count it is a 7 again. If you forget to knock, you lose the points.
+hLuck: The dealer's luck
+luck: If the first four cards on the table add up to 15, the dealer takes them for 1 point. If they make 30, it's 2 points. The matta is wild here too.
+hCount: Counting up
+count1: The score card is in Italian. Tap any row on it for an explanation in English.
+countList: Carte, most cards (21 or more): 1 ; Denari, most diamonds or coins (6 or more): 1 ; Settebello, the 7 of diamonds or coins: 1 ; Primiera, the best card in each suit, where sevens, sixes and aces are strongest: 1 ; Piccola, the ace, 2 and 3 of diamonds or coins: 3, and 1 more for each card that follows without a gap ; Grande, the jack, queen or knight, and king of diamonds or coins: 5 ; Cappotto, all ten diamonds or coins: you win the whole game on the spot
+crIntro: A free game made for fun, with no ads and nothing to buy. The card designs belong to their makers and to the people who scanned them. Thank you to all of them. If something here is yours and you want it changed or removed, please open an issue.
+crReport: Report a card or ask for removal
+crBacks: Drawn for this game, each inspired by its part of Italy. The tables were made for it too.
+hRules: Rules
+crRules: Based on John McLeod's description of Cirulla and the Italian Wikipedia. Genoese scoring names from sbiro.eu, a site on traditional Ligurian card games.
+hLic: Licenses
+crLic: Images under CC BY-SA were cropped and resized, and these versions are shared under the same licenses. Typefaces: Bodoni Moda, Playfair Display, Cinzel Decorative and Molle, SIL Open Font License.
+back: Back to menu
+changeDeck: Change deck
+playCard: Play {card}
+bonus: Points from scope and knocks this hand
+clearYou: You clear the table
+clear: {who} clears the table
+deal15You: You dealt 15 on the table: 1 point
+deal15: {who} dealt 15 on the table: 1 point
+deal30You: You dealt 30 on the table: 2 points
+deal30: {who} dealt 30 on the table: 2 points
+low9You: You have 9 or less: {p} points
+low9: {who} has 9 or less: {p} points
+threeYou: You have three of a kind: {p} points
+three: {who} has three of a kind: {p} points
+wild: The 7 of [hearts|cups] is wild and plays as: {v}
+cappotto: All ten [diamonds|coins]: the game is over
+mattaAsk: What is your matta worth?
+mattaNote: The 7 of [hearts|cups] will play as this value.
+takeAsk: Take what with the {card}?
+same: Same value
+adds: Adds up to {n}
+makes15: Makes 15
+scoreCard: Score card
+explain: {name}: explain
+xCap: A clean sweep of the suit
+xCap1: One side took all ten [diamonds|coins]. That wins the whole game on the spot, whatever the score.
+xScope: Sweeps
+xScope1: One point each time you clear the table with a capture. The very last card of the hand doesn't count.
+xScope2: The dealer's luck goes here too: 1 point if the four opening cards make 15, or 2 if they make 30.
+xBus: Knocks
+xBus1: Points for a lucky deal, claimed with Bussa! before your first card.
+xBus9: Three cards worth 9 or less in total: 3 points
+xBus10: Three of a kind: 10 points
+xBus13: Three of a kind: 10 points, or 13 if they also total 9 or less
+xBus2: The 7 of [hearts|cups], la matta, can stand for any value. It keeps the value you give it while it is in play, then counts as a 7 again here.
+xCarte: Most cards
+xCarte1: One point for taking more than half the deck: 21 cards or more. At 20 each, nobody scores.
+cardsN: Cards: {n}
+xDen: Most [diamonds|coins]
+xDen1: One point for taking 6 or more of the ten [diamonds|coins]. At 5 each, nobody scores.
+none: None
+xSet: The beautiful seven
+xSet1: One point for taking the 7 of [diamonds|coins], the most wanted card in the deck.
+took: Taken this hand by: {who}
+xPri: The best four
+xPri1: One point for the best set of four cards, one from each suit. It has its own card values:
+xPri2: So sevens matter most. If you have no card in one suit, you can't win it, and a tie scores nothing.
+missing: Missing a suit
+totalN: Total: {n}
+xPic: The low run
+xPic1: Take the ace, 2 and 3 of [diamonds|coins] for 3 points. Each next card in the row adds 1 more, up to the {n} for {n} points. A gap ends the run.
+noRun: No run
+xGra: The high run
+xGra1: Take the jack, [queen|knight] and king of [diamonds|coins], all three, for 5 points.
+where: Liguria ; Piedmont ; Lombardy ; Tuscany ; Veneto and Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia and central Italy ; Romagna ; Naples and the south ; Sicily ; Sardinia
+tables: Green felt ; Ligurian slate ; Wine red velvet ; Old tavern wood ; Genoese green marble ; The Ligurian Sea ; Terracotta tiles ; Trattoria tablecloth
+b.genovesi: Genoa's lighthouse ; Genoese painted tiles ; Ligurian pebble mosaic ; Genoese velvet ; Cross of St. George ; Basil, for pesto
+b.piemontesi: Savoy knots ; The Stone King of the Alps ; Mole Antonelliana, Turin ; Hazelnuts for gianduja ; San Lorenzo dome, Turin ; Turin's layered coffee
+b.milanesi: The cathedral ; The glass dome ; Canals and iron bridges ; Milan's Christmas bread ; Art nouveau flowers ; The old yellow trams
+b.toscane: The Florentine lily ; Cypresses in the hills ; Green and white marble ; Pisa's leaning tower ; Flags of the Siena race ; Sunflower fields
+b.trevisane: Venetian Gothic windows ; Venice by moonlight ; Murano glass ; Treviso's red chicory ; Burano lace ; Carnival masks
+b.triestine: The city's halberd ; Waves under the wind ; The white castle ; Trieste, city of coffee ; The autumn regatta ; Red sumac on the Carso
+b.trentine: Dolomites and edelweiss ; Edelweiss ; Apples from the valleys ; Carved wood panels ; Mountain knitwear ; Fir woods at night
+b.bresciane: Val Camonica carvings ; Race cars of the 1920s ; Lake sails and lemon houses ; Laurels for the Winged Victory ; Franciacorta bubbles ; Renaissance arches
+b.bergamasche: Harlequin, from Bergamo ; The upper town ; Chapel marble inlay ; The famous little cake ; The star-shaped walls ; Inlaid wood
+b.piacentine: Rose window ; The dukes' blue lilies ; Wheat from the plain ; The great river ; White square of the city arms ; Palazzo Gotico
+b.romagnole: Rust-printed linen ; Ravenna's starry vault ; Beach umbrellas ; Painted ceramics ; Painted sails of the Adriatic ; The ox-cart pin of Romagna
+b.napoletane: Vesuvius and the bay ; Lucky red horns ; Margherita, naturally ; Santa Chiara cloister tiles ; The Neapolitan mask ; Anchovies from the gulf
+b.siciliane: Painted cart wheel ; Lemon groves ; Snow, fire and prickly pears ; Prickly pears ; The tiled staircase ; Greek temples of Agrigento
+b.sarde: Woven birds ; Bronze Age towers ; Red coral ; Flamingos of the lagoons ; Gold filigree buttons ; Myrtle berries

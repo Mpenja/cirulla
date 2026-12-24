@@ -1,0 +1,140 @@
+name: Dansk
+you: Dig
+names: Baciccia ; Giggia ; Steva
+sides: Din side ; Modstanderne
+usThem: Os ; Dem
+to: til {n}
+yourTurn: Din tur
+dealer: {who} (giver)
+deals: giver
+ranks: es ; knægt ; [dame|ridder] ; konge
+short: E ; Kn ; [D|R] ; K
+suits: ruder ; hjerter ; spar ; klør ; mønter ; bægre ; sværd ; stave
+card: {s} {r}
+players: Spillere
+v1: 1 mod 1
+v2: 2 mod 2
+computer: Computer
+easy: Let
+hard: Svær
+continue: Fortsæt
+score: {a} mod {b}
+newGame: Nyt spil
+decks: Kortspil
+options: Indstillinger
+howTo: Regler
+credits: Om spillet
+done: Færdig
+cancel: Annuller
+gotIt: Forstået
+rotate: Hold telefonen lodret for at spille.
+language: Sprog
+table: Bord
+backs: Kortbagsider
+backsOf: Bagsider: {deck}
+allBacks: Bagsider til alle kortspil
+allBacksNote: Seks til hvert, fra hele Italien
+backsIntro: Seks til hvert kortspil, hver fra sin egn af Italien. Hvert kortspil husker den, du vælger.
+play: Spil
+sound: Lyd
+soundNote: Kort, bank og scope
+fast: Hurtigere spil
+fastNote: Kortere pauser mellem trækkene
+house: Husregler
+houseNote: De gælder fra dit næste nye spil.
+target: Point for at vinde
+low13: Tre ens lave giver 13
+low13Note: 3-3-3 tæller for begge meldinger. Slået fra giver det 10.
+pic7: Piccola går helt op til 7'eren
+pic7Note: Op til 7 point. Slået fra stopper den ved 6'eren med 6 point.
+intro: Tag kort fra bordet for at få point. Den første, der når 51, vinder. I Genova kaldes spillet også ciapachinze, »snup femten«, efter det mest typiske træk. Es er 1, 2 til 7 har deres egen værdi, knægt er 8, ridder eller dame 9 og konge 10. I kortspil med mønter og bægre svarer mønter til ruder og bægre til hjerter.
+hTake: At tage kort
+take1: Tryk på et kort for at spille det. Det kan tage:
+takeList: ét kort med samme værdi ; flere kort, der tilsammen har dets værdi ; kort, der giver 15 sammen med det ; hele bordet, hvis du spiller et es, og der ikke allerede ligger et es
+take2: Hvis et kort kan tage noget, skal det gøre det. Kan det ske på flere måder, vælger du. Kan det ikke tage noget, bliver det liggende på bordet. At tømme bordet er en scopa og giver 1 point, undtagen med rundens allersidste kort.
+hKnock: At banke (bussare)
+knock1: Se på dine tre kort, før du spiller det første kort i hver uddeling. Tryk på Bussa!, hvis du har:
+knockList: 9 eller mindre i alt: 3 point ; tre ens: 10 point
+knock2: Derefter spiller du den uddeling med åbne kort. Hjerter 7 eller bægre 7, la matta, kan have en hvilken som helst værdi, når du banker. Du vælger værdien, og kortet beholder den, indtil nogen tager det. I slutregnskabet er det en 7'er igen. Glemmer du at banke, går pointene tabt.
+hLuck: Giverens held
+luck: Hvis de første fire kort på bordet giver 15, tager giveren dem og får 1 point. Giver de 30, er det 2 point. Mattaen er også joker her.
+hCount: Optælling
+count1: Pointtavlen er på italiensk. Tryk på en række for at læse forklaringen på dansk.
+countList: Carte, flest kort (21 eller flere): 1 ; Denari, flest ruder eller mønter (6 eller flere): 1 ; Settebello, ruder 7 eller mønter 7: 1 ; Primiera, det bedste kort i hver farve, hvor syvere, seksere og esser er stærkest: 1 ; Piccola, es, 2 og 3 i ruder eller mønter: 3, og 1 mere for hvert kort, der følger uden hul ; Grande, knægt, dame eller ridder, og konge i ruder eller mønter: 5 ; Cappotto, alle ti ruder eller mønter: du vinder hele spillet med det samme
+crIntro: Et gratis spil, lavet for sjov, uden reklamer og uden noget at købe. Kortenes motiver tilhører dem, der har lavet dem, og dem, der har scannet dem. Tak til jer alle. Hvis noget her er dit, og du vil have det ændret eller fjernet, kan du oprette en sag.
+crReport: Meld et kort eller bed om at få det fjernet
+crBacks: Tegnet til dette spil, hver inspireret af sin egn af Italien. Bordene er også lavet til det.
+hRules: Regler
+crRules: Bygger på John McLeods beskrivelse af Cirulla og den italienske Wikipedia. De genovesiske navne på pointene kommer fra sbiro.eu, et websted om traditionelle liguriske kortspil.
+hLic: Licenser
+crLic: Billeder under CC BY-SA er beskåret og skaleret, og disse versioner deles under de samme licenser. Skrifttyper: Bodoni Moda, Playfair Display, Cinzel Decorative og Molle, SIL Open Font License.
+back: Tilbage til menuen
+changeDeck: Skift kortspil
+playCard: Spil {card}
+bonus: Point fra scope og bank i denne runde
+clearYou: Du tømmer bordet
+clear: {who} tømmer bordet
+deal15You: Du gav 15 på bordet: 1 point
+deal15: {who} gav 15 på bordet: 1 point
+deal30You: Du gav 30 på bordet: 2 point
+deal30: {who} gav 30 på bordet: 2 point
+low9You: Du har 9 eller mindre: {p} point
+low9: {who} har 9 eller mindre: {p} point
+threeYou: Du har tre ens: {p} point
+three: {who} har tre ens: {p} point
+wild: [Hjerter|Bægre] 7 er joker. Værdien er: {v}
+cappotto: Alle ti [ruder|mønter]: spillet er slut
+mattaAsk: Hvad er din matta værd?
+mattaNote: [Hjerter|Bægre] 7 får denne værdi.
+takeAsk: Hvad tager du med {card}?
+same: Samme værdi
+adds: Giver {n}
+makes15: Giver 15
+scoreCard: Pointtavle
+explain: {name}: forklaring
+xCap: Hele farven på én gang
+xCap1: Den ene side har taget alle ti [ruder|mønter]. Den vinder hele spillet med det samme, uanset stillingen.
+xScope: Tømte borde
+xScope1: Ét point, hver gang du tømmer bordet ved at tage kort. Rundens allersidste kort tæller ikke.
+xScope2: Giverens held tæller også her: 1 point, hvis de fire første kort giver 15, eller 2, hvis de giver 30.
+xBus: Bank
+xBus1: Point for heldige kort, som du melder med Bussa! før dit første kort.
+xBus9: Tre kort på i alt 9 eller mindre: 3 point
+xBus10: Tre ens: 10 point
+xBus13: Tre ens: 10 point, eller 13, hvis de også giver 9 eller mindre
+xBus2: [Hjerter|Bægre] 7, la matta, kan have en hvilken som helst værdi. Kortet beholder den værdi, du giver det, så længe det er i spil, og tæller som en 7'er igen her.
+xCarte: Flest kort
+xCarte1: Ét point for mere end halvdelen af kortene: 21 eller flere. Ved 20 til hver får ingen point.
+cardsN: Kort: {n}
+xDen: Flest [ruder|mønter]
+xDen1: Ét point for 6 eller flere af de ti [ruder|mønter]. Ved 5 til hver får ingen point.
+none: Ingen
+xSet: Den smukke syver
+xSet1: Ét point for [ruder|mønter] 7, det mest eftertragtede kort i spillet.
+took: I denne runde: {who}
+xPri: De fire bedste
+xPri1: Ét point for de bedste fire kort, ét i hver farve. Her har kortene deres egne værdier:
+xPri2: Derfor er syverne vigtigst. Mangler du en farve, kan du ikke vinde primiera, og ved uafgjort får ingen point.
+missing: Mangler en farve
+totalN: I alt: {n}
+xPic: Den lave række
+xPic1: Tag es, 2 og 3 i [ruder|mønter], og få 3 point. Hvert kort, der følger, giver 1 mere, op til {n}'eren for {n} point. Et hul afslutter rækken.
+noRun: Ingen række
+xGra: Den høje række
+xGra1: Tag knægt, [dame|ridder] og konge i [ruder|mønter], alle tre, og få 5 point.
+where: Ligurien ; Piemonte ; Lombardiet ; Toscana ; Veneto og Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia og Midtitalien ; Romagna ; Napoli og Syditalien ; Sicilien ; Sardinien
+tables: Grønt filt ; Ligurisk skifer ; Vinrødt fløjl ; Træ fra en gammel kro ; Grøn marmor fra Genova ; Det Liguriske Hav ; Terrakottafliser ; Dug fra trattoriaet
+b.genovesi: Genovas fyrtårn ; Malede fliser fra Genova ; Ligurisk stenmosaik ; Fløjl fra Genova ; Sankt Georgs kors ; Basilikum til pestoen
+b.piemontesi: Savoyknuder ; Alpernes stenkonge ; Mole Antonelliana, Torino ; Hasselnødder til gianduja ; San Lorenzo-kuplen, Torino ; Torinos kaffe i lag
+b.milanesi: Domkirken ; Glaskuplen ; Kanaler og jernbroer ; Milanos julebrød ; Jugendblomster ; De gamle gule sporvogne
+b.toscane: Liljen fra Firenze ; Cypresser i bakkerne ; Grøn og hvid marmor ; Det skæve tårn i Pisa ; Flag fra Palio i Siena ; Solsikkemarker
+b.trevisane: Venetianske gotiske vinduer ; Venedig i måneskin ; Glas fra Murano ; Trevisos røde cikorie ; Kniplinger fra Burano ; Karnevalsmasker
+b.triestine: Byens hellebard ; Bølger i blæsten ; Det hvide slot ; Trieste, kaffens by ; Efterårsregattaen ; Rød sumak på Karst
+b.trentine: Dolomitterne og edelweiss ; Edelweiss ; Æbler fra dalene ; Udskårne træpaneler ; Strik fra bjergene ; Granskov om natten
+b.bresciane: Helleristninger fra Val Camonica ; Racerbiler fra 1920'erne ; Sejl og citronhuse ved søen ; Laurbær til den bevingede Victoria ; Bobler fra Franciacorta ; Renæssancebuer
+b.bergamasche: Harlekin fra Bergamo ; Den øvre by ; Marmor fra kapellet ; Den berømte lille kage ; De stjerneformede mure ; Træintarsia
+b.piacentine: Rosevinduet ; Hertugernes blå liljer ; Hvede fra sletten ; Den store flod ; Det hvide kvadrat i byvåbnet ; Palazzo Gotico
+b.romagnole: Hør med rusttryk ; Stjernehvælvet i Ravenna ; Parasoller på stranden ; Malet keramik ; Malede sejl på Adriaterhavet ; Oksekærrens bolt fra Romagna
+b.napoletane: Vesuv og bugten ; Røde lykkehorn ; Margherita, naturligvis ; Klostergangen i Santa Chiara ; Den napolitanske maske ; Ansjoser fra bugten
+b.siciliane: Malet kærrehjul ; Citronlunde ; Sne, ild og kaktusfigner ; Kaktusfigner ; Keramiktrappen ; Græske templer i Agrigento
+b.sarde: Vævede fugle ; Tårne fra bronzealderen ; Rød koral ; Lagunernes flamingoer ; Knapper i guldfiligran ; Myrtebær

@@ -1,0 +1,141 @@
+name: Polski
+you: Ty
+names: Baciccia ; Giggia ; Steva
+sides: Twoja strona ; Przeciwnicy
+usThem: My ; Oni
+to: do {n}
+yourTurn: Twoja kolej
+dealer: {who} (rozdaje)
+dealerYou: {who} (rozdajesz)
+deals: rozdaje
+ranks: as ; walet ; [dama|rycerz] ; król
+short: A ; W ; [D|R] ; K
+suits: karo ; kier ; pik ; trefl ; monet ; kielichów ; mieczy ; buław
+card: {r} {s}
+players: Gracze
+v1: 1 na 1
+v2: 2 na 2
+computer: Komputer
+easy: Łatwy
+hard: Trudny
+continue: Graj dalej
+score: {a} do {b}
+newGame: Nowa gra
+decks: Talie
+options: Opcje
+howTo: Zasady
+credits: Autorzy
+done: Gotowe
+cancel: Anuluj
+gotIt: Rozumiem
+rotate: Obróć telefon pionowo, aby grać.
+language: Język
+table: Stół
+backs: Rewersy kart
+backsOf: Rewersy: {deck}
+allBacks: Rewersy do wszystkich talii
+allBacksNote: Po sześć, z całych Włoch
+backsIntro: Po sześć do każdej talii, każdy ze swojego zakątka Włoch. Każda talia pamięta twój wybór.
+play: Rozgrywka
+sound: Dźwięk
+soundNote: Karty, pukanie i scope
+fast: Szybsza gra
+fastNote: Krótsze przerwy między ruchami
+house: Zasady domowe
+houseNote: Obowiązują od następnej nowej gry.
+target: Punkty do wygranej
+low13: Niska trójka daje 13
+low13Note: 3-3-3 liczy się za oba puknięcia. Po wyłączeniu daje 10.
+pic7: Piccola sięga do siódemki
+pic7Note: Do 7 punktów. Po wyłączeniu kończy się na szóstce i 6 punktach.
+intro: Zbieraj karty ze stołu, aby zdobywać punkty. Wygrywa ten, kto pierwszy zdobędzie 51. W Genui gra nazywa się też ciapachinze, „łap piętnaście”, od swojego najbardziej typowego zagrania. As ma wartość 1, karty od 2 do 7 tyle, ile wskazuje ich numer, walet 8, rycerz lub dama 9, a król 10. W taliach z monetami i kielichami monety odpowiadają karom, a kielichy kierom.
+hTake: Zbieranie kart
+take1: Dotknij karty, aby ją zagrać. Możesz nią zebrać:
+takeList: jedną kartę o tej samej wartości ; kilka kart, które w sumie dają jej wartość ; karty, które razem z nią dają 15 ; cały stół, jeśli zagrywasz asa, a na stole nie leży już inny as
+take2: Jeśli karta może coś zebrać, musi to zrobić. Jeśli da się to zrobić na kilka sposobów, wybierasz ty. Jeśli nie może, zostaje na stole. Wyczyszczenie stołu to scopa, warta 1 punkt, chyba że zrobisz to ostatnią kartą całego rozdania.
+hKnock: Pukanie (bussare)
+knock1: Przed zagraniem pierwszej karty po każdym dobraniu obejrzyj swoje trzy karty. Dotknij Bussa!, jeśli masz:
+knockList: w sumie 9 lub mniej: 3 punkty ; trzy jednakowe: 10 punktów
+knock2: Potem zagrywasz te trzy karty odkryte. Siódemka kier albo kielichów, czyli la matta, może przy pukaniu mieć dowolną wartość. Wybierasz ją ty i obowiązuje ona, dopóki ktoś nie zbierze tej karty. Przy końcowym liczeniu to znów siódemka. Jeśli zapomnisz zapukać, punkty przepadają.
+hLuck: Szczęście rozdającego
+luck: Jeśli pierwsze cztery karty na stole dają w sumie 15, rozdający zabiera je i dostaje 1 punkt. Jeśli dają 30, dostaje 2 punkty. Tu matta też jest jokerem.
+hCount: Liczenie punktów
+count1: Tabela wyników jest po włosku. Dotknij dowolnego wiersza, aby przeczytać wyjaśnienie po polsku.
+countList: Carte, najwięcej kart (co najmniej 21): 1 ; Denari, najwięcej kar lub monet (co najmniej 6): 1 ; Settebello, siódemka karo lub monet: 1 ; Primiera, najlepsza karta w każdym kolorze, gdzie najsilniejsze są siódemki, szóstki i asy: 1 ; Piccola, as, 2 i 3 karo lub monet: 3, i jeszcze 1 za każdą kolejną kartę bez przerwy ; Grande, walet, dama lub rycerz i król karo lub monet: 5 ; Cappotto, wszystkie dziesięć kar lub monet: od razu wygrywasz całą grę
+crIntro: Darmowa gra zrobiona dla przyjemności, bez reklam i bez zakupów. Wzory kart należą do ich twórców i do osób, które je zeskanowały. Dziękuję im wszystkim. Jeśli coś tutaj należy do ciebie i chcesz, aby to zmienić lub usunąć, otwórz zgłoszenie.
+crReport: Zgłoś kartę lub poproś o usunięcie
+crBacks: Narysowane do tej gry, każdy inspirowany swoim zakątkiem Włoch. Stoły też powstały specjalnie dla niej.
+hRules: Zasady
+crRules: Na podstawie opisu Cirulli autorstwa Johna McLeoda oraz włoskiej Wikipedii. Genueńskie nazwy punktów pochodzą z sbiro.eu, strony o tradycyjnych liguryjskich grach karcianych.
+hLic: Licencje
+crLic: Obrazy na licencji CC BY-SA zostały przycięte i przeskalowane, a te wersje są udostępniane na tych samych licencjach. Kroje pisma: Bodoni Moda, Playfair Display, Cinzel Decorative i Molle, SIL Open Font License.
+back: Powrót do menu
+changeDeck: Zmień talię
+playCard: Zagraj: {card}
+bonus: Punkty za scope i pukanie w tym rozdaniu
+clearYou: Czyścisz stół
+clear: {who} czyści stół
+deal15You: Rozdajesz i na stole jest 15: 1 punkt
+deal15: {who} rozdaje i na stole jest 15: 1 punkt
+deal30You: Rozdajesz i na stole jest 30: 2 punkty
+deal30: {who} rozdaje i na stole jest 30: 2 punkty
+low9You: Masz 9 lub mniej: 3 punkty
+low9: {who} ma 9 lub mniej: 3 punkty
+threeYou: Masz trzy jednakowe: {p} punktów
+three: {who} ma trzy jednakowe: {p} punktów
+wild: Siódemka [kier|kielichów] to joker. Jej wartość: {v}
+cappotto: Wszystkie dziesięć [kar|monet]: koniec gry
+mattaAsk: Ile jest warta twoja matta?
+mattaNote: Siódemka [kier|kielichów] będzie miała tę wartość.
+takeAsk: Co zbierasz tą kartą: {card}?
+same: Ta sama wartość
+adds: W sumie {n}
+makes15: Razem 15
+scoreCard: Tabela wyników
+explain: {name}: wyjaśnienie
+xCap: Cały kolor za jednym razem
+xCap1: Jedna strona zebrała wszystkie dziesięć [kar|monet]. Od razu wygrywa całą grę, bez względu na wynik.
+xScope: Wyczyszczone stoły
+xScope1: Jeden punkt za każdym razem, gdy zbierając karty, czyścisz stół. Ostatnia karta całego rozdania się nie liczy.
+xScope2: Tu liczy się też szczęście rozdającego: 1 punkt, jeśli cztery początkowe karty dają 15, albo 2, jeśli dają 30.
+xBus: Pukanie
+xBus1: Punkty za szczęśliwe karty, zgłaszane przez Bussa! przed twoją pierwszą kartą.
+xBus9: Trzy karty warte w sumie 9 lub mniej: 3 punkty
+xBus10: Trzy jednakowe: 10 punktów
+xBus13: Trzy jednakowe: 10 punktów, albo 13, jeśli dają też w sumie 9 lub mniej
+xBus2: Siódemka [kier|kielichów], czyli la matta, może mieć dowolną wartość. Zachowuje tę, którą jej nadasz, dopóki jest w grze, a tutaj znów liczy się jako siódemka.
+xCarte: Najwięcej kart
+xCarte1: Jeden punkt za ponad połowę talii: co najmniej 21 kart. Przy 20 na 20 nikt nie dostaje punktu.
+cardsN: Karty: {n}
+xDen: Najwięcej [kar|monet]
+xDen1: Jeden punkt za co najmniej 6 z dziesięciu [kar|monet]. Przy 5 na 5 nikt nie dostaje punktu.
+none: Brak
+xSet: Piękna siódemka
+xSet1: Jeden punkt za siódemkę [karo|monet], najbardziej pożądaną kartę w talii.
+took: W tym rozdaniu: {who}
+xPri: Najlepsza czwórka
+xPri1: Jeden punkt za najlepszy zestaw czterech kart, po jednej z każdego koloru. Karty mają tu własne wartości:
+xPri2: Dlatego najważniejsze są siódemki. Jeśli brakuje ci któregoś koloru, nie możesz wygrać primiery, a przy remisie nikt nie dostaje punktu.
+missing: Brakuje koloru
+totalN: Suma: {n}
+xPic: Niski sekwens
+xPic1: Zbierz asa, 2 i 3 [karo|monet], a dostaniesz 3 punkty. Każda kolejna karta dodaje 1, aż do {n}, co daje {n} punktów. Przerwa kończy sekwens.
+noRun: Brak sekwensu
+xGra: Wysoki sekwens
+xGra1: Zbierz waleta, [damę|rycerza] i króla [karo|monet], wszystkie trzy, a dostaniesz 5 punktów.
+where: Liguria ; Piemont ; Lombardia ; Toskania ; Wenecja Euganejska i Friuli ; Triest ; Trydent ; Brescia ; Bergamo ; Emilia i środkowe Włochy ; Romania ; Neapol i południe ; Sycylia ; Sardynia
+tables: Zielone sukno ; Liguryjski łupek ; Aksamit w kolorze wina ; Drewno ze starej tawerny ; Zielony marmur z Genui ; Morze Liguryjskie ; Płytki z terakoty ; Obrus z trattorii
+b.genovesi: Latarnia morska w Genui ; Malowane kafle z Genui ; Liguryjska mozaika z otoczaków ; Aksamit z Genui ; Krzyż świętego Jerzego ; Bazylia do pesto
+b.piemontesi: Węzły sabaudzkie ; Kamienny Król Alp ; Mole Antonelliana, Turyn ; Orzechy laskowe do giandui ; Kopuła San Lorenzo, Turyn ; Warstwowa kawa z Turynu
+b.milanesi: Katedra ; Szklana kopuła ; Kanały i żelazne mosty ; Mediolańska baba na święta ; Secesyjne kwiaty ; Stare żółte tramwaje
+b.toscane: Lilia Florencji ; Cyprysy na wzgórzach ; Zielony i biały marmur ; Krzywa Wieża w Pizie ; Flagi Palio w Sienie ; Pola słoneczników
+b.trevisane: Weneckie okna gotyckie ; Wenecja w świetle księżyca ; Szkło z Murano ; Czerwona cykoria z Treviso ; Koronki z Burano ; Maski karnawałowe
+b.triestine: Halabarda z herbu miasta ; Fale na wietrze ; Biały zamek ; Triest, miasto kawy ; Jesienne regaty ; Czerwony sumak na Krasie
+b.trentine: Dolomity i szarotki ; Szarotki ; Jabłka z dolin ; Rzeźbione drewniane panele ; Górskie dzianiny ; Jodłowy las nocą
+b.bresciane: Ryty naskalne z Val Camonica ; Wyścigówki z lat 20. ; Żagle i cytrynowe ogrody nad jeziorem ; Laury dla Skrzydlatej Wiktorii ; Bąbelki z Franciacorty ; Renesansowe arkady
+b.bergamasche: Arlekin z Bergamo ; Górne miasto ; Marmury z kaplicy ; Słynne ciasteczko ; Mury w kształcie gwiazdy ; Intarsja w drewnie
+b.piacentine: Rozeta ; Błękitne lilie książąt ; Pszenica z równiny ; Wielka rzeka ; Biały kwadrat z herbu miasta ; Palazzo Gotico
+b.romagnole: Płótno drukowane rdzą ; Gwiaździste sklepienie w Rawennie ; Plażowe parasole ; Malowana ceramika ; Malowane żagle Adriatyku ; Sworzeń wozu z Romanii
+b.napoletane: Wezuwiusz i zatoka ; Czerwone rożki na szczęście ; Margherita, oczywiście ; Krużganek Santa Chiara ; Neapolitańska maska ; Sardele z zatoki
+b.siciliane: Malowane koło wozu ; Gaje cytrynowe ; Śnieg, ogień i opuncje ; Owoce opuncji ; Schody z ceramiki ; Greckie świątynie w Agrigento
+b.sarde: Tkane ptaki ; Wieże z epoki brązu ; Czerwony koral ; Flamingi z lagun ; Guziki ze złotego filigranu ; Owoce mirtu

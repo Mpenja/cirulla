@@ -1,33 +1,36 @@
 import { TABLES, tableById, tableUrl, type TableId } from './tables';
 import '@fontsource/bodoni-moda/600.css'; import '@fontsource/bodoni-moda/600-italic.css'; import '@fontsource/bodoni-moda/700-italic.css';
+import '@fontsource/playfair-display/cyrillic-600.css'; import '@fontsource/playfair-display/cyrillic-700-italic.css';
 import '@fontsource/cinzel-decorative/latin-900.css';
 import '@fontsource/molle/latin-400-italic.css';
 import './style.css';
 import { choose, declareMatta, type Level } from './ai';
 import { DEFAULT_RULES, MATTA, PRIMIERA, bestFour, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, value, type Card, type Knock, type Rules, type SideScore, type State } from './engine';
 import { BACKS, backFor, backUrl } from './backs';
-import { DECKS, cardName, cardUrl, deckById } from './decks';
+import { DECKS, cardUrl, deckById, type Deck } from './decks';
+import { LANGS, cardText, first, list, loadLang, rankName, setSuits, t } from './i18n';
 import { setSound, sfx, unlock } from './sound';
 
-interface Settings { deck: string; backs: Record<string, string>; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: TableId; fast: boolean }
+interface Settings { lang: string; deck: string; backs: Record<string, string>; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: TableId; fast: boolean }
 interface Saved { s: State; opening: boolean; result: { sc: [SideScore, SideScore]; winner: number } | null; level: Level }
 const load = <T,>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? 'null') as T; } catch { return null; } };
 const store = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: play on without saving */ } };
 const got = load<Partial<Settings>>('cirulla:settings') ?? {};
-const set: Settings = { deck: 'genovesi', backs: {}, level: 'hard', n: 2, sound: true, table: 'verde', fast: false, ...got, rules: { ...DEFAULT_RULES, ...got.rules } };
+const set: Settings = { lang: 'en-US', deck: 'genovesi', backs: {}, level: 'hard', n: 2, sound: true, table: 'verde', fast: false, ...got, rules: { ...DEFAULT_RULES, ...got.rules } };
 const app = document.getElementById('app')!;
 let game: Saved | null = load<Saved>('cirulla:game');
 if (game) { game.s.matta ??= 0; game.s.knocks ??= [0, 0]; game.result?.sc.forEach(x => { x.knocks ??= 0; }); } // games saved by older versions
 let run = 0;            // changes whenever the table is left, so old animations stop
 let screen: 'home' | 'table' = 'home';
 const apply = () => {
-  const t = tableById(set.table), root = document.documentElement; set.table = root.dataset.table = t.id;
-  root.style.setProperty('--felt2', t.edge); root.style.setProperty('--cloth', `url("${tableUrl(t.id)}")`);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t.edge);
+  const tb = tableById(set.table), root = document.documentElement; set.table = root.dataset.table = tb.id; setSuits(deckById(set.deck).french);
+  root.style.setProperty('--felt2', tb.edge); root.style.setProperty('--cloth', `url("${tableUrl(tb.id)}")`);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', tb.edge);
   setSound(set.sound); store('cirulla:settings', set);
 };
 const save = () => store('cirulla:game', game);
-const NAMES = (n: number) => (n === 2 ? ['You', 'Baciccia'] : ['You', 'Baciccia', 'Giggia', 'Steva']);
+const NAMES = (n: number) => [t('you'), ...list('names')].slice(0, n);
+const cardName = (d: Deck, id: string) => cardText(id, d.french);
 
 type Kid = Node | string | null | false;
 function h(tag: string, props: Record<string, unknown> = {}, ...kids: Kid[]): HTMLElement {
@@ -41,7 +44,7 @@ function h(tag: string, props: Record<string, unknown> = {}, ...kids: Kid[]): HT
   return e;
 }
 const wait = (ms: number) => new Promise<void>(r => setTimeout(r, set.fast ? ms * 0.5 : ms));
-const img = (id: string, deck = set.deck) => h('img', { src: cardUrl(deck, id), alt: cardName(deckById(deck), id), draggable: 'false' });
+const img = (id: string, deck = set.deck) => h('img', { src: cardUrl(deck, id), alt: first(cardName(deckById(deck), id)), draggable: 'false' });
 
 // ───────── home ─────────
 const PIPS = {
@@ -55,7 +58,7 @@ const ICONS = {
   credits: '<path d="M4 20c1-6 5-12 15-16c0 8-5 12-11 12M4 20l5-6"/>',
 };
 /** Inline drawing, only ever from the fixed strings in this file. */
-function svg(box: string, inner: string, cls = ''): Element { const t = document.createElement('template'); t.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" class="${cls}" aria-hidden="true">${inner}</svg>`; return t.content.firstElementChild!; }
+function svg(box: string, inner: string, cls = ''): Element { const tp = document.createElement('template'); tp.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" class="${cls}" aria-hidden="true">${inner}</svg>`; return tp.content.firstElementChild!; }
 function title(): HTMLElement {
   const word = (dy: number, attr: string) => `<text x="180" y="${82 + dy}" text-anchor="middle" ${attr}>CIRULLA</text>`;
   return h('h1', { class: 'mark', 'aria-label': 'Cirulla' }, svg('0 0 360 168', `
@@ -74,100 +77,103 @@ function home() {
   app.append(h('div', { class: 'home' },
     h('div', {}, title(), fan),
     h('div', {},
-      seg<2 | 4>('Players', [['1 against 1', 2], ['2 against 2', 4]], set.n, v => { set.n = v; }),
-      seg<Level>('Computer', [['Easy', 'easy'], ['Hard', 'hard']], set.level, v => { set.level = v; }),
-      live && plaque('Continue', `${game!.s.totals[0]} to ${game!.s.totals[1]}`, () => { unlock(); table(false); }),
-      plaque('New game', '', start, !!live),
-      h('nav', { class: 'tiles' }, tile('Decks', ICONS.decks, decks), tile('Options', ICONS.options, options), tile('How to play', ICONS.rules, rules), tile('Credits', ICONS.credits, credits)))));
+      seg<2 | 4>(t('players'), [[t('v1'), 2], [t('v2'), 4]], set.n, v => { set.n = v; }),
+      seg<Level>(t('computer'), [[t('easy'), 'easy'], [t('hard'), 'hard']], set.level, v => { set.level = v; }),
+      live && plaque(t('continue'), t('score', { a: game!.s.totals[0], b: game!.s.totals[1] }), () => { unlock(); table(false); }),
+      plaque(t('newGame'), '', start, !!live),
+      h('nav', { class: 'tiles' }, tile(t('decks'), ICONS.decks, decks), tile(t('options'), ICONS.options, options), tile(t('howTo'), ICONS.rules, rules), tile(t('credits'), ICONS.credits, credits)))));
 }
 function plaque(text: string, note: string, on: () => void, quiet = false) {
   const pip = (d: string) => svg('0 0 24 24', `<path d="${d}" fill="currentColor"/>`, 'pip');
   const b = h('button', { class: `plaque${quiet ? ' quiet' : ''}`, on });
   b.append(pip(PIPS.d), h('span', {}, h('b', { class: 'serif' }, text), note ? h('small', {}, note) : null), pip(PIPS.c)); return b;
 }
-const tile = (text: string, icon: string, on: () => void) => { const b = h('button', { on }); b.append(svg('0 0 24 24', `<g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`), text); return b; };
+const tile = (text: string, icon: string, on: () => void) => { const b = h('button', { on, class: text.length > 11 ? 'long' : undefined }); b.append(svg('0 0 24 24', `<g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`), text); return b; };
 function seg<T>(label: string, opts: [string, T][], cur: T, pick: (v: T) => void) {
   const box = h('div', { class: 'seg', role: 'group', 'aria-label': label });
-  opts.forEach(([t, v]) => box.append(h('button', { 'aria-pressed': v === cur, on: () => { pick(v); apply(); [...box.children].forEach((c, i) => c.setAttribute('aria-pressed', String(opts[i]![1] === v))); } }, t)));
+  opts.forEach(([text, v]) => box.append(h('button', { 'aria-pressed': v === cur, on: () => { pick(v); apply(); [...box.children].forEach((c, i) => c.setAttribute('aria-pressed', String(opts[i]![1] === v))); } }, text)));
   return box;
 }
 
 // ───────── sheets ─────────
 function sheet(title: string, ...kids: Kid[]) {
-  const e = h('section', { class: 'sheet', role: 'dialog', 'aria-label': title }, h('header', {}, h('h1', { class: 'serif' }, title), h('button', { class: 'done', on: () => { e.remove(); if (screen === 'home') home(); } }, 'Done')), ...kids);
+  const e = h('section', { class: 'sheet', role: 'dialog', 'aria-label': title }, h('header', {}, h('h1', { class: 'serif' }, title), h('button', { class: 'done', on: () => { e.remove(); if (screen === 'home') home(); } }, t('done'))), ...kids);
   app.append(e); return e;
 }
 const backImg = (id: string, aspect = 0.62) => { const i = h('img', { class: 'bkimg', src: backUrl(id), alt: '', loading: 'lazy', draggable: 'false' }); i.style.aspectRatio = String(aspect); return i; };
 /** The six backs of one deck. Each deck remembers its own choice. */
 function backPicker(deck: string) {
-  const d = deckById(deck), box = h('div', { class: 'backs', role: 'group', 'aria-label': `Card backs for ${d.name}` });
-  for (const b of BACKS[deck]!) box.append(h('button', { 'aria-pressed': backFor(set.backs, deck) === b.id, 'data-back': b.id, on: () => {
+  const d = deckById(deck), box = h('div', { class: 'backs', role: 'group', 'aria-label': t('backsOf', { deck: d.name }) });
+  const notes = list(`b.${deck}`);
+  BACKS[deck]!.forEach((b, i) => box.append(h('button', { 'aria-pressed': backFor(set.backs, deck) === b.id, 'data-back': b.id, on: () => {
     set.backs[deck] = b.id; apply(); box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.back === b.id)));
-  } }, backImg(b.id, d.aspect), h('b', {}, b.name), h('small', {}, b.note)));
-  requestAnimationFrame(() => { const on = box.querySelector<HTMLElement>('[aria-pressed=true]'); if (on) box.scrollLeft = on.offsetLeft - 60; });
+  } }, backImg(b.id, d.aspect), h('b', {}, b.name), h('small', {}, notes[i]!))));
+  requestAnimationFrame(() => { const on = box.querySelector<HTMLElement>('[aria-pressed=true]'); if (on) box.scrollLeft += on.getBoundingClientRect().left - box.getBoundingClientRect().left - 78; });
   return box;
 }
+const whereIs = (d: Deck) => list('where')[DECKS.indexOf(d)]!;
 function allBacks() {
   const mine = [deckById(set.deck), ...DECKS.filter(d => d.id !== set.deck)];
-  sheet('Card backs', h('p', {}, 'Six for every deck, each from its own part of Italy. Every deck remembers the one you pick.'),
-    ...mine.flatMap(d => [h('h2', { class: 'serif' }, d.name, h('small', { class: 'where' }, d.where)), backPicker(d.id)]));
+  sheet(t('backs'), h('p', {}, t('backsIntro')),
+    ...mine.flatMap(d => [h('h2', { class: 'serif' }, d.name, h('small', { class: 'where' }, whereIs(d))), backPicker(d.id)]));
 }
 function decks() {
-  const list = h('div');
-  const e = sheet('Decks', list);
-  DECKS.forEach(d => list.append(h('button', { class: 'deck', 'aria-pressed': d.id === set.deck, 'data-deck': d.id, on: () => {
+  const box = h('div');
+  const e = sheet(t('decks'), box);
+  DECKS.forEach(d => box.append(h('button', { class: 'deck', 'aria-pressed': d.id === set.deck, 'data-deck': d.id, on: () => {
     set.deck = d.id; apply(); e.remove(); if (screen === 'home') home(); else { buildCards(); layout(); }
-  } }, h('span', { class: 'n' }, h('b', { class: 'serif' }, d.name), h('small', {}, d.where)), h('span', { class: 'p' }, backImg(backFor(set.backs, d.id), d.aspect), ...['c1', 's9', 'b10'].map(id => { const i = img(id, d.id); i.setAttribute('loading', 'lazy'); return i; })))));
+  } }, h('span', { class: 'n' }, h('b', { class: 'serif' }, d.name), h('small', {}, whereIs(d))), h('span', { class: 'p' }, backImg(backFor(set.backs, d.id), d.aspect), ...['c1', 's9', 'b10'].map(id => { const i = img(id, d.id); i.setAttribute('loading', 'lazy'); return i; })))));
 }
 function toggle(label: string, note: string, cur: boolean, f: (v: boolean) => void) {
   const b = h('button', { class: 'row', role: 'switch', 'aria-checked': cur, on: () => { cur = !cur; b.setAttribute('aria-checked', String(cur)); f(cur); apply(); } }, h('span', {}, label, h('small', {}, note)), h('span', { class: 'sw' }));
   return b;
 }
 function tablePicker() {
-  const box = h('div', { class: 'backs cloths', role: 'group', 'aria-label': 'Table' });
-  for (const t of TABLES) box.append(h('button', { 'aria-pressed': set.table === t.id, 'data-cloth': t.id, on: () => {
-    set.table = t.id; apply(); box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cloth === t.id)));
-  } }, h('span', { class: 'cloth', style: `background-image:url("${tableUrl(t.id)}")` }, img('c7'), img('d7')), h('b', {}, t.name), h('small', {}, t.note)));
-  requestAnimationFrame(() => { const on = box.querySelector<HTMLElement>('[aria-pressed=true]'); if (on) box.scrollLeft = on.offsetLeft - 60; });
+  const box = h('div', { class: 'backs cloths', role: 'group', 'aria-label': t('table') }), notes = list('tables');
+  TABLES.forEach((c, i) => box.append(h('button', { 'aria-pressed': set.table === c.id, 'data-cloth': c.id, on: () => {
+    set.table = c.id; apply(); box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cloth === c.id)));
+  } }, h('span', { class: 'cloth', style: `background-image:url("${tableUrl(c.id)}")` }, img('c7'), img('d7')), h('b', {}, c.name), h('small', {}, notes[i]!))));
+  requestAnimationFrame(() => { const on = box.querySelector<HTMLElement>('[aria-pressed=true]'); if (on) box.scrollLeft += on.getBoundingClientRect().left - box.getBoundingClientRect().left - 78; });
   return box;
 }
+const H = (text: string) => h('h2', { class: 'serif' }, text);
+const P = (key: string) => h('p', {}, t(key));
+function languages() {
+  sheet(t('language'), h('div', { class: 'langs' }, ...LANGS.map(([id, name]) => h('button', { class: 'row', lang: id, dir: id === 'ar' ? 'rtl' : 'ltr', 'aria-pressed': set.lang === id, 'data-lang': id, on: async () => {
+    set.lang = await loadLang(id); document.getElementById('rotate')!.textContent = t('rotate'); apply(); home(); options();
+  } }, h('span', {}, name)))));
+}
 function options() {
-  sheet('Options',
-    h('h2', { class: 'serif' }, 'Table'),
-    tablePicker(),
-    h('h2', { class: 'serif' }, `Card backs: ${deckById(set.deck).name}`), backPicker(set.deck),
-    h('button', { class: 'row', on: allBacks }, h('span', {}, 'Backs for every deck', h('small', {}, 'Six each, from all over Italy')), h('span', { class: 'go' }, '›')),
-    h('h2', { class: 'serif' }, 'Play'),
-    toggle('Sound', 'Cards, knocks and scope', set.sound, v => { set.sound = v; unlock(); }),
-    toggle('Faster play', 'Shorter pauses between turns', set.fast, v => { set.fast = v; }),
-    h('h2', { class: 'serif' }, 'House rules'), h('p', {}, 'These apply from your next new game.'),
-    seg('Points to win', [['26', 26], ['51', 51], ['101', 101]], set.rules.target, v => { set.rules.target = v; }),
-    toggle('Low three of a kind scores 13', '3-3-3 counts as both knocks. Off, it scores 10.', set.rules.stackKnocks, v => { set.rules.stackKnocks = v; }),
-    toggle('Piccola runs to the 7', 'Up to 7 points. Off, it stops at the 6 for 6 points.', set.rules.piccolaTo7, v => { set.rules.piccolaTo7 = v; }));
+  const row = h('button', { class: 'row lang', 'data-languages': '1', on: languages }), globe = svg('0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.700"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.500 9h17M3.500 15h17"/></g>');
+  row.append(globe, h('span', {}, t('language'), h('small', {}, LANGS.find(l => l[0] === set.lang)?.[1] ?? '')), h('span', { class: 'go' }, '›'));
+  sheet(t('options'), row,
+    H(t('table')), tablePicker(),
+    H(t('backsOf', { deck: deckById(set.deck).name })), backPicker(set.deck),
+    h('button', { class: 'row', 'data-all-backs': '1', on: allBacks }, h('span', {}, t('allBacks'), h('small', {}, t('allBacksNote'))), h('span', { class: 'go' }, '›')),
+    H(t('play')),
+    toggle(t('sound'), t('soundNote'), set.sound, v => { set.sound = v; unlock(); }),
+    toggle(t('fast'), t('fastNote'), set.fast, v => { set.fast = v; }),
+    H(t('house')), P('houseNote'),
+    h('p', { class: 'lab' }, t('target')), seg(t('target'), [['26', 26], ['51', 51], ['101', 101]], set.rules.target, v => { set.rules.target = v; }),
+    toggle(t('low13'), t('low13Note'), set.rules.stackKnocks, v => { set.rules.stackKnocks = v; }),
+    toggle(t('pic7'), t('pic7Note'), set.rules.piccolaTo7, v => { set.rules.piccolaTo7 = v; }));
 }
 function rules() {
-  const li = (...t: string[]) => h('ul', {}, ...t.map(x => h('li', {}, x)));
-  const H = (t: string) => h('h2', { class: 'serif' }, t);
-  sheet('How to play',
-    h('p', {}, 'Capture cards from the table to score. First to 51 wins. In Genoa it is also called ciapachinze, "grab fifteen", after its signature move. Ace is 1, 2 to 7 are face value, jack 8, knight or queen 9, king 10. In decks with coins and cups, coins are the diamonds and cups are the hearts.'),
-    H('Taking cards'), h('p', {}, 'Tap a card to play it. It can take:'),
-    li('one card of the same value', 'several cards that add up to it', 'any cards that make 15 together with it', 'an ace takes the whole table, unless there is already an ace on it'),
-    h('p', {}, 'If a card can take something, it has to. If it can do so in more than one way, you choose. If it can\'t, it stays on the table. Clearing the table is a scopa, worth 1 point, except with the very last card of the hand.'),
-    H('Knocking (bussare)'), h('p', {}, 'Before your first card of each deal, look at your three cards. Tap Bussa! if you have:'),
-    li('9 or less in total: 3 points', 'three of a kind: 10 points'),
-    h('p', {}, 'You then play that deal with your cards face up. The 7 of hearts or cups, la matta, can stand for any value when you knock. You choose the value, and it plays as that until someone takes it. For the final count it is a 7 again. If you forget to knock, you lose the points.'),
-    H('The dealer\'s luck'), h('p', {}, 'If the first four cards on the table add up to 15, the dealer takes them for 1 point. If they make 30, it\'s 2 points. The matta is wild here too.'),
-    H('Counting up'), h('p', {}, 'The score card is in Italian. Tap any row on it for an explanation in English.'),
-    li('Most cards (21 or more): 1', 'Most diamonds or coins (6 or more): 1', 'Settebello, the 7 of diamonds or coins: 1', 'Primiera, the best card in each suit, where sevens, sixes and aces are strongest: 1', 'Piccola, the ace, 2 and 3 of diamonds: 3, and 1 more for each of the 4, 5 and 6 that follow', 'Grande, the jack, queen and king of diamonds: 5', 'All ten diamonds: you win the whole game on the spot'));
+  const li = (key: string) => h('ul', {}, ...list(key).map(x => h('li', {}, x)));
+  sheet(t('howTo'), P('intro'),
+    H(t('hTake')), P('take1'), li('takeList'), P('take2'),
+    H(t('hKnock')), P('knock1'), li('knockList'), P('knock2'),
+    H(t('hLuck')), P('luck'),
+    H(t('hCount')), P('count1'), li('countList'));
 }
+/** The makers' credits stay in English, as they were written. */
 function credits() {
-  const links = (l: [string, string][]) => h('p', { class: 'src' }, ...l.map(([t, u]) => h('a', { href: u, target: '_blank', rel: 'noopener' }, t)));
-  sheet('Credits', h('p', {}, 'A free game made for fun, with no ads and nothing to buy. The card designs belong to their makers and to the people who scanned them. Thank you to all of them. If something here is yours and you want it changed or removed, please open an issue.'),
-    links([['Report a card or ask for removal', 'https://github.com/Mpenja/cirulla/issues']]),
-    ...DECKS.flatMap(d => [h('h2', { class: 'serif' }, d.name), h('p', {}, d.credit), links(d.links)]),
-    h('h2', { class: 'serif' }, 'Card backs'), h('p', {}, 'Drawn for this game, each inspired by its part of Italy. The tables were made for it too.'),
-    h('h2', { class: 'serif' }, 'Rules'), h('p', {}, 'Based on John McLeod\'s description of Cirulla and the Italian Wikipedia. Genoese scoring names from sbiro.eu, a site on traditional Ligurian card games.'), links([['pagat.com', 'https://www.pagat.com/fishing/cirulla.html'], ['Wikipedia', 'https://it.wikipedia.org/wiki/Cirulla'], ['sbiro.eu', 'https://sbiro.eu/cirolla.html']]),
-    h('h2', { class: 'serif' }, 'Licences'), h('p', {}, 'Images under CC BY-SA were cropped and resized, and these versions are shared under the same licences. Typefaces: Bodoni Moda, Cinzel Decorative and Molle, SIL Open Font License.'),
+  const links = (l: [string, string][]) => h('p', { class: 'src' }, ...l.map(([text, u]) => h('a', { href: u, target: '_blank', rel: 'noopener' }, text)));
+  sheet(t('credits'), P('crIntro'), links([[t('crReport'), 'https://github.com/Mpenja/cirulla/issues']]),
+    ...DECKS.flatMap(d => [H(d.name), h('p', { lang: 'en', dir: 'ltr' }, d.credit), links(d.links)]),
+    H(t('backs')), P('crBacks'),
+    H(t('hRules')), P('crRules'), links([['pagat.com', 'https://www.pagat.com/fishing/cirulla.html'], ['Wikipedia', 'https://it.wikipedia.org/wiki/Cirulla'], ['sbiro.eu', 'https://sbiro.eu/cirolla.html']]),
+    H(t('hLic')), P('crLic'),
     links([['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], ['Open Font License', 'https://openfontlicense.org/']]));
 }
 
@@ -181,7 +187,7 @@ function table(fresh: boolean) {
   scoreEl = h('div', { class: 'score', 'aria-live': 'polite' });
   const icon = (d: string) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', '24'); s.innerHTML = `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`; return s; };
   board = h('div', { class: 'board' });
-  app.append(h('div', { class: 'bar' }, h('button', { 'aria-label': 'Back to menu', on: home }, icon('M15 5l-7 7 7 7')), scoreEl, h('button', { 'aria-label': 'Change deck', on: decks }, icon('M4 7l9-3 4 13-9 3zM15 5h5v14h-4'))), board);
+  app.append(h('div', { class: 'bar' }, h('button', { 'aria-label': t('back'), on: home }, icon('M15 5l-7 7 7 7')), scoreEl, h('button', { 'aria-label': t('changeDeck'), on: decks }, icon('M4 7l9-3 4 13-9 3zM15 5h5v14h-4'))), board);
   buildCards();
   if (fresh || game!.opening) void dealIn(); else { layout(); if (game!.result) results(); else void loop(); }
 }
@@ -191,7 +197,7 @@ function buildCards() {
   els = Array.from({ length: 40 }, (_, c) => {
     const e = h('div', { class: 'card', 'data-card': cardId(c), on: () => tap(c) }, h('div', { class: 'bk' }), img(cardId(c)), c === MATTA ? h('i', { class: 'val' }) : null); board.append(e); return e;
   });
-  tags = NAMES(game!.s.n).map(() => { const t = h('div', { class: 'tag' }); board.append(t); return t; });
+  tags = NAMES(game!.s.n).map(() => { const g = h('div', { class: 'tag' }); board.append(g); return g; });
 }
 interface Geo { W: number; H: number; a: number; hh: number; top: number; bandY: number; handY: number; tx: number; tw: number; ty: number; th: number }
 function geo(): Geo {
@@ -224,7 +230,7 @@ function layout(delay?: (c: Card) => number) {
     e.style.transform = `translate(${x}px,${y}px) scale(${ht / g.hh}) rotate(${rot}deg)`; e.style.zIndex = String(zi);
     e.classList.toggle('up', up); e.classList.toggle('hot', hot.has(c)); e.classList.toggle('dim', !!pick && s.table.includes(c) && !pick.opts.some(o => o.includes(c)));
     const mine = s.hands[0]!.includes(c); e.classList.toggle('mine', mine); e.classList.toggle('wait', mine && (busy || s.turn !== 0));
-    if (mine) { e.setAttribute('role', 'button'); e.setAttribute('tabindex', '0'); e.setAttribute('aria-label', `Play ${cardName(deckById(set.deck), cardId(c))}`); } else { e.removeAttribute('role'); e.removeAttribute('tabindex'); e.removeAttribute('aria-label'); }
+    if (mine) { e.setAttribute('role', 'button'); e.setAttribute('tabindex', '0'); e.setAttribute('aria-label', t('playCard', { card: cardName(deckById(set.deck), cardId(c)) })); } else { e.removeAttribute('role'); e.removeAttribute('tabindex'); e.removeAttribute('aria-label'); }
   };
   s.stock.forEach((c, i) => put(c, 14 + i * 0.35, 8 - i * 0.2, g.top, false, i));
   const spots = tableSpots(g, s.table.length); s.table.forEach((c, i) => { const p = spots[i]!; put(c, p.x, p.y, p.h, true, 40 + i); });
@@ -238,18 +244,23 @@ function layout(delay?: (c: Card) => number) {
   const ph = [54, Math.min(g.top, 84)], px = [g.W - 14 - 54 * g.a, g.W - 14 - ph[1]! * g.a], py = [g.bandY + 4, 8];
   s.piles.forEach((p, side) => p.forEach((c, i) => put(c, px[side]! - Math.min(i, 20) * 0.3, py[side]! - Math.min(i, 20) * 0.25, ph[side]!, false, i)));
   const val = els[MATTA]!.querySelector<HTMLElement>('.val')!, showVal = s.matta > 0 && !s.piles.some(p => p.includes(MATTA));
-  val.hidden = !showVal; val.textContent = showVal ? `= ${['', 'A'][s.matta] ?? (s.matta < 8 ? s.matta : ['J', deckById(set.deck).french ? 'Q' : 'Kn', 'K'][s.matta - 8])}` : '';
+  val.hidden = !showVal; val.textContent = showVal ? `= ${s.matta === 1 ? list('short')[0] : s.matta < 8 ? s.matta : list('short')[s.matta - 7]}` : '';
   if (floating) { put(floating.c, floating.x, floating.y, floating.k, true, 75); }
   const nm = NAMES(s.n), at: [number, number][] = s.n === 2 ? [[g.W / 2, g.bandY + 20], [g.W / 2, g.top + 12]] : [[g.W / 2, g.bandY + 20], [g.W - 34, g.ty + g.th / 2 - 96], [g.W / 2, g.top + 12], [30, g.ty + g.th / 2 - 96]];
-  tags.forEach((t, i) => { const on = s.turn === i && s.phase === 'play'; t.className = `tag${on ? ' on' : ''}`; t.textContent = i === 0 ? (on && !busy ? 'Your turn' : 'You') : nm[i]!; if (s.dealer === i) t.textContent += s.n === 4 && i % 2 ? '\ndeals' : ' (dealer)'; t.style.visibility = i === 0 && knockEl ? 'hidden' : ''; t.style.left = `${at[i]![0]}px`; t.style.top = `${at[i]![1]}px`; });
+  const geoW = g.W;
+  tags.forEach((g, i) => {
+    const on = s.turn === i && s.phase === 'play', who = i === 0 && on && !busy ? t('yourTurn') : nm[i]!; g.className = `tag${on ? ' on' : ''}`;
+    g.textContent = s.dealer !== i ? who : s.n === 4 && i % 2 ? `${who}\n${t('deals')}` : t(i ? 'dealer' : 'dealerYou', { who });
+    g.style.visibility = i === 0 && knockEl ? 'hidden' : ''; const half = g.offsetWidth / 2 + 4; g.style.left = `${Math.min(Math.max(at[i]![0], half), geoW - half)}px`; g.style.top = `${at[i]![1]}px`;
+  });
   badge(0, px[0]! - 6, py[0]! + 16, s); badge(1, px[1]! + ph[1]! * g.a / 2, py[1]! + ph[1]! + 4, s);
-  const [us, them] = s.n === 2 ? ['You', nm[1]!] : ['Us', 'Them'];
-  scoreEl.replaceChildren(h('span', {}, us, h('b', {}, String(s.totals[0]))), h('span', {}, them, h('b', {}, String(s.totals[1]))), h('i', {}, `to ${s.rules.target}`));
+  const [us, them] = s.n === 2 ? [nm[0]!, nm[1]!] : list('usThem');
+  scoreEl.replaceChildren(h('span', {}, us!, h('b', {}, String(s.totals[0]))), h('span', {}, them!, h('b', {}, String(s.totals[1]))), h('i', {}, t('to', { n: s.rules.target })));
 }
 function badge(side: number, x: number, y: number, s: State) {
   let b = board.querySelector<HTMLElement>(`.tag.b${side}`);
   if (!b) { b = h('div', { class: `tag b${side}` }); board.append(b); }
-  b.replaceChildren(...(s.scope[side] ? [h('em', { title: 'Points from scope and knocks this hand' }, `+${s.scope[side]}`)] : []));
+  b.replaceChildren(...(s.scope[side] ? [h('em', { title: t('bonus') }, `+${s.scope[side]}`)] : []));
   b.style.left = `${x - (side ? 0 : 18)}px`; b.style.top = `${y}px`;
 }
 async function say(big: string, small = '', ms = 1350) { const e = h('div', { class: 'say', role: 'status' }, h('b', { class: 'serif' }, big), small ? h('span', {}, small) : null); board.append(e); await wait(ms); e.remove(); }
@@ -265,20 +276,18 @@ async function dealIn() {
   const b = openingBonus(s.table);
   if (b) {
     hot = new Set(s.table); layout(); sfx.scopa();
-    await say(b === 2 ? 'Trenta!' : 'Quindici!', `${NAMES(s.n)[s.dealer]} dealt ${b === 2 ? '30' : '15'} on the table: ${b} point${b > 1 ? 's' : ''}`, 1900); if (me !== run) return;
+    await say(b === 2 ? 'Trenta!' : 'Quindici!', t(`deal${b * 15}${s.dealer ? '' : 'You'}`, { who: NAMES(s.n)[s.dealer]! }), 1900); if (me !== run) return;
     hot.clear(); takeOpening(s);
   }
   game!.opening = false; save(); layout(); await wait(400); if (me !== run) return;
   void loop();
 }
-const valueName = (v: number) => (v === 1 ? 'ace' : v === 8 ? 'jack' : v === 9 ? (deckById(set.deck).french ? 'queen' : 'knight') : v === 10 ? 'king' : String(v));
 async function doKnock(seat: number, matta?: number) {
   const s = game!.s, k = knock(s, seat, matta); if (!k) return;
   knockEl?.remove(); knockEl = null; sfx.knock(); save(); layout();
-  const who = seat === 0 ? 'You have' : `${NAMES(s.n)[seat]} has`;
-  const d = deckById(set.deck), v = k.mattas.length ? s.matta : 0;
-  const wild = v ? `\nThe ${cardName(d, 'c7')} is wild and plays as ${v === 1 ? 'an' : 'a'} ${valueName(v)}` : '';
-  await say(k.kind === 'decino' ? 'Da dieci!' : 'Bussa!', `${who} ${k.kind === 'decino' ? 'three of a kind' : '9 or less'}: ${k.points} points${wild}`, seat || wild ? 2600 : 1500);
+  const v = k.mattas.length ? s.matta : 0, wild = v ? `\n${t('wild', { v: rankName(v) })}` : '';
+  const text = t(`${k.kind === 'decino' ? 'three' : 'low9'}${seat ? '' : 'You'}`, { who: NAMES(s.n)[seat]!, p: k.points });
+  await say(k.kind === 'decino' ? 'Da dieci!' : 'Bussa!', text + wild, seat || wild ? 2600 : 1500);
 }
 /** The knock always waits for your tap. With the matta in a hand of 9 or less you also say what it is worth. */
 function offerKnock(k: Knock) {
@@ -288,11 +297,11 @@ function offerKnock(k: Knock) {
     if (busy || performance.now() - shown < 350) return; // a quick tap meant for a card is not a knock
     if (k.mattas.length < 2) { void claim(k.mattas[0]); return; }
     closeTray(); layout();
-    trayEl = h('div', { class: 'tray', role: 'dialog', 'aria-label': 'Choose the value of the matta' },
-      h('header', {}, h('span', {}, 'What is your matta worth?'), h('button', { on: () => { closeTray(); layout(); } }, 'Cancel')),
+    trayEl = h('div', { class: 'tray', role: 'dialog', 'aria-label': t('mattaAsk') },
+      h('header', {}, h('span', {}, t('mattaAsk')), h('button', { on: () => { closeTray(); layout(); } }, t('cancel'))),
       h('div', { class: 'minis' }, ...game!.s.hands[0]!.map(c => img(cardId(c)))),
-      h('p', {}, `The ${cardName(deckById(set.deck), 'c7')} will play as this value.`),
-      h('div', { class: 'opts vals' }, ...k.mattas.map(v => h('button', { 'data-matta': v, on: () => void claim(v) }, v === 1 ? 'Ace' : String(v)))));
+      P('mattaNote'),
+      h('div', { class: 'opts vals' }, ...k.mattas.map(v => h('button', { 'data-matta': v, on: () => void claim(v) }, first(rankName(v))))));
     board.append(trayEl);
   } }, `Bussa! +${k.points}`);
   knockEl.style.top = `${geo().bandY + 8}px`; board.append(knockEl); tags[0]!.style.visibility = 'hidden'; // the button says it is your turn
@@ -329,14 +338,14 @@ async function move(c: Card, take: Card[]) {
     if (r.dealt) { s.stock = [...stock, ...hands.flat()]; s.hands = hands.map(() => []); }
     if (r.swept.length) { const sd = sideOf(s, r.sweptTo); s.piles[sd] = piles[sd]!.filter(x => !r.swept.includes(x)); s.table = r.swept; }
     layout(); take.length ? sfx.take() : sfx.card();
-    if (r.scopa) { sfx.scopa(); await say('Scopa!', seat ? `${NAMES(s.n)[seat]} clears the table` : 'You clear the table'); } else await wait(620);
+    if (r.scopa) { sfx.scopa(); await say('Scopa!', t(seat ? 'clear' : 'clearYou', { who: NAMES(s.n)[seat]! })); } else await wait(620);
     s.hands = hands; s.stock = stock; s.piles = piles; if (r.swept.length) s.table = [];
     if (me !== run) return;
     if (r.dealt) { const order: Card[] = []; for (let i = 1; i <= s.n; i++) order.push(...hands[(s.dealer + i) % s.n]!); layout(x => Math.max(0, order.indexOf(x)) * 65); sfx.deal(order.length); await wait(order.length * 65 + 420); } else { layout(); await wait(700); }
     return;
   }
   layout(); take.length ? sfx.take() : sfx.card();
-  if (r.scopa) { sfx.scopa(); await say('Scopa!', seat ? `${NAMES(s.n)[seat]} clears the table` : 'You clear the table'); } else await wait(seat ? 480 : 380);
+  if (r.scopa) { sfx.scopa(); await say('Scopa!', t(seat ? 'clear' : 'clearYou', { who: NAMES(s.n)[seat]! })); } else await wait(seat ? 480 : 380);
 }
 function closeTray() { trayEl?.remove(); trayEl = null; pick = null; }
 async function go(c: Card, take: Card[]) { const me = run; closeTray(); await move(c, take); if (me === run) void loop(); }
@@ -351,49 +360,47 @@ function tap(c: Card) {
   if (opts.length < 2) { void go(c, opts[0] ?? []); return; }
   pick = { c, opts }; layout();
   const d = deckById(set.deck), v = value(c, s.matta);
-  trayEl = h('div', { class: 'tray', role: 'dialog', 'aria-label': 'Choose what to take' },
-    h('header', {}, h('span', {}, `Take what with the ${cardName(d, cardId(c)).toLowerCase()}?`), h('button', { on: () => { closeTray(); layout(); } }, 'Cancel')),
-    h('div', { class: 'opts' }, ...opts.map(o => { const t = o.reduce((a, x) => a + value(x, s.matta), 0);
-      return h('button', { 'data-take': o.map(cardId).join('+'), on: () => void go(c, o) }, h('div', {}, ...o.map(x => img(cardId(x)))), o.length === s.table.length ? 'Scopa!' : t === v ? (o.length === 1 ? 'Same value' : `Adds up to ${v}`) : 'Makes 15'); })));
+  const ask = first(t('takeAsk', { card: cardName(d, cardId(c)) }));
+  trayEl = h('div', { class: 'tray', role: 'dialog', 'aria-label': ask },
+    h('header', {}, h('span', {}, ask), h('button', { on: () => { closeTray(); layout(); } }, t('cancel'))),
+    h('div', { class: 'opts' }, ...opts.map(o => { const sum = o.reduce((a, x) => a + value(x, s.matta), 0);
+      return h('button', { 'data-take': o.map(cardId).join('+'), on: () => void go(c, o) }, h('div', {}, ...o.map(x => img(cardId(x)))), o.length === s.table.length ? 'Scopa!' : sum === v ? (o.length === 1 ? t('same') : t('adds', { n: v })) : t('makes15')); })));
   board.append(trayEl);
 }
 async function endHand() {
   const me = run, s = game!.s; busy = true; layout();
   const sc = scoreHand(s), capp = sc[0].cappotto || sc[1].cappotto;
   const winner = finishHand(s); game!.result = { sc, winner }; save();
-  if (capp) { sfx.scopa(); await say('Cappotto!', 'All ten diamonds: the game is over', 2400); } else await wait(500);
+  if (capp) { sfx.scopa(); await say('Cappotto!', t('cappotto'), 2400); } else await wait(500);
   if (me === run) results();
 }
 /** The score card is in Italian. Tapping a row explains it in English and gives the Genoese name (from sbiro.eu). */
 function results() {
-  const s = game!.s, { sc, winner } = game!.result!, [us, them] = s.n === 2 ? ['Tu', NAMES(2)[1]!] : ['Noi', 'Loro'], [a, b] = sc;
-  const en = s.n === 2 ? ['You', NAMES(2)[1]!] : ['Your side', 'The other side'];
-  const d = deckById(set.deck), suit = d.french ? 'diamonds' : 'coins', nine = d.french ? 'queen' : 'knight', seven = d.french ? '7 of hearts' : '7 of cups';
+  const s = game!.s, { sc, winner } = game!.result!, [us, them] = s.n === 2 ? ['Tu', 'Baciccia'] : ['Noi', 'Loro'], [a, b] = sc;
+  const en = s.n === 2 ? NAMES(2) : list('sides');
   const dia = [0, 1].map(i => s.piles[i]!.filter(c => c < 10).sort((x, y) => x - y));
   const minis = (cs: (Card | null)[]) => h('div', { class: 'minis' }, ...cs.map(c => (c === null ? h('span', { class: 'none' }, '?') : img(cardId(c)))));
   const both = (f: (i: 0 | 1) => Kid[]) => ([0, 1] as const).map(i => h('div', { class: 'side' }, h('b', {}, en[i]!), ...f(i)));
-  const text = (t: string) => h('span', {}, t);
+  const text = (x: string) => h('span', {}, x), zen = (w: string) => [' (genovese: ', h('i', { lang: 'lij' }, w), ')'];
   const runTop = s.rules.piccolaTo7 ? 7 : 6;
   const row = (name: string, zena: string, meaning: string, x: number, y: number, explain: () => Kid[], dx = '', dy = '') => h('tr', { class: 'ex', on: () => explainer(name, zena, meaning, explain()) },
-    h('td', {}, h('button', { 'aria-label': `${name}: explain in English` }, name)), h('td', { class: 'pt' }, String(x), dx ? h('small', {}, dx) : null), h('td', { class: 'pt' }, String(y), dy ? h('small', {}, dy) : null));
+    h('td', {}, h('button', { 'aria-label': t('explain', { name }) }, name)), h('td', { class: 'pt' }, String(x), dx ? h('small', {}, dx) : null), h('td', { class: 'pt' }, String(y), dy ? h('small', {}, dy) : null));
   const title = winner < 0 ? `Mano ${s.handNo}` : winner === 0 ? (s.n === 2 ? 'Hai vinto!' : 'Avete vinto!') : (s.n === 2 ? `Vince ${them}` : 'Vincono loro');
-  const e = h('section', { class: 'sheet points', role: 'dialog', 'aria-label': 'Score' }, h('header', {}, h('h1', { class: 'serif' }, title)),
+  const e = h('section', { class: 'sheet points', role: 'dialog', 'aria-label': t('scoreCard'), dir: 'ltr' }, h('header', {}, h('h1', { class: 'serif' }, title)),
     h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, us), h('th', {}, them))), h('tbody', {},
-      a.cappotto || b.cappotto ? row('Cappotto', 'cappòtto', 'A clean sweep of the suit', 0, 0, () => [h('p', {}, `One side took all ten ${suit}. That wins the whole game on the spot, whatever the score.`)], a.cappotto ? '★' : '', b.cappotto ? '★' : '') : null,
-      row('Scope', 'sgobbe', 'Sweeps', a.scope, b.scope, () => [h('p', {}, 'One point each time you clear the table with a capture. The very last card of the hand doesn\'t count.'), h('p', {}, 'The dealer\'s luck goes here too: 1 point if the four opening cards make 15, or 2 if they make 30.')]),
-      row('Bussate', 'boñe', 'Knocks', a.knocks, b.knocks, () => [h('p', {}, 'Points for a lucky deal, claimed with Bussa! before your first card.'),
-        h('ul', {}, h('li', {}, 'Three cards worth 9 or less in total: 3 points (genovese: ', h('i', { lang: 'lij' }, 'barsega'), ')'), h('li', {}, `Three of a kind: 10 points${s.rules.stackKnocks ? ', or 13 if they also total 9 or less' : ''} (genovese: `, h('i', { lang: 'lij' }, 'barsegon'), ')')), h('p', {}, `The ${seven}, la matta, can stand for any value. It keeps the value you give it while it is in play, then counts as a 7 again here.`)]),
-      row('Carte', 'carte', 'Most cards', a.cardsPt, b.cardsPt, () => [h('p', {}, 'One point for taking more than half the deck: 21 cards or more. At 20 each, nobody scores.'), ...both(i => [text(`${sc[i].cards} cards`)])], String(a.cards), String(b.cards)),
-      row('Denari', 'dinæ', d.french ? 'Most diamonds' : 'Most coins', a.diamondsPt, b.diamondsPt, () => [h('p', {}, `One point for taking 6 or more of the ten ${suit}. At 5 each, nobody scores.`), ...both(i => [dia[i]!.length ? minis(dia[i]!) : text('None')])], String(a.diamonds), String(b.diamonds)),
-      row('Settebello', 'settebello', 'The beautiful seven', a.settebello, b.settebello, () => [h('p', {}, `One point for taking the 7 of ${suit}, the most wanted card in the deck.`), minis([6]), h('p', {}, a.settebello ? `${en[0]} took it this hand.` : `${en[1]} took it this hand.`)]),
-      row('Primiera', 'primmea', 'The best four', a.primieraPt, b.primieraPt, () => [h('p', {}, 'One point for the best set of four cards, one from each suit. It has its own card values:'),
-        h('p', { class: 'vals' }, `7 is ${PRIMIERA[7]}, 6 is ${PRIMIERA[6]}, ace is ${PRIMIERA[1]}, 5 is ${PRIMIERA[5]}, 4 is ${PRIMIERA[4]}, 3 is ${PRIMIERA[3]}, 2 is ${PRIMIERA[2]}, and jack, ${nine} and king are ${PRIMIERA[8]}.`),
-        h('p', {}, 'So sevens matter most. If you have no card in one suit, you can\'t win it, and a tie scores nothing.'),
-        ...both(i => [minis(bestFour(s.piles[i]!)), text(sc[i].primiera === null ? 'Missing a suit' : `Total ${sc[i].primiera}`)])], a.primiera === null ? '–' : String(a.primiera), b.primiera === null ? '–' : String(b.primiera)),
-      row('Piccola', 'scâ bassa', 'The low run', a.piccola, b.piccola, () => [h('p', {}, `Take the ace, 2 and 3 of ${suit} for 3 points. Each next card in the row adds 1 more, up to the ${runTop} for ${runTop} points. A gap ends the run.`), ...both(i => { const p = sc[i].piccola; return [p ? minis(dia[i]!.slice(0, p)) : text('No run')]; })]),
-      row('Grande', 'scâ erta', 'The high run', a.grande, b.grande, () => [h('p', {}, `Take the jack, ${nine} and king of ${suit}, all three, for 5 points.`), minis([7, 8, 9]), ...both(i => [text(`${dia[i]!.filter(c => c >= 7).length} of the 3`)])]),
+      a.cappotto || b.cappotto ? row('Cappotto', 'cappòtto', t('xCap'), 0, 0, () => [P('xCap1')], a.cappotto ? '★' : '', b.cappotto ? '★' : '') : null,
+      row('Scope', 'sgobbe', t('xScope'), a.scope, b.scope, () => [P('xScope1'), P('xScope2')]),
+      row('Bussate', 'boñe', t('xBus'), a.knocks, b.knocks, () => [P('xBus1'), h('ul', {}, h('li', {}, t('xBus9'), ...zen('barsega')), h('li', {}, t(s.rules.stackKnocks ? 'xBus13' : 'xBus10'), ...zen('barsegon'))), P('xBus2')]),
+      row('Carte', 'carte', t('xCarte'), a.cardsPt, b.cardsPt, () => [P('xCarte1'), ...both(i => [text(t('cardsN', { n: sc[i].cards }))])], String(a.cards), String(b.cards)),
+      row('Denari', 'dinæ', t('xDen'), a.diamondsPt, b.diamondsPt, () => [P('xDen1'), ...both(i => [dia[i]!.length ? minis(dia[i]!) : text(t('none'))])], String(a.diamonds), String(b.diamonds)),
+      row('Settebello', 'settebello', t('xSet'), a.settebello, b.settebello, () => [P('xSet1'), minis([6]), h('p', {}, t('took', { who: en[a.settebello ? 0 : 1]! }))]),
+      row('Primiera', 'primmea', t('xPri'), a.primieraPt, b.primieraPt, () => [P('xPri1'),
+        h('p', { class: 'vals' }, ...[7, 6, 1, 5, 4, 3, 2].map(v => h('span', {}, `${rankName(v)} = ${PRIMIERA[v]}`)), h('span', {}, `${[8, 9, 10].map(v => rankName(v)).join(' / ')} = ${PRIMIERA[8]}`)), P('xPri2'),
+        ...both(i => [minis(bestFour(s.piles[i]!)), text(sc[i].primiera === null ? t('missing') : t('totalN', { n: sc[i].primiera! }))])], a.primiera === null ? '–' : String(a.primiera), b.primiera === null ? '–' : String(b.primiera)),
+      row('Piccola', 'scâ bassa', t('xPic'), a.piccola, b.piccola, () => [h('p', {}, t('xPic1', { n: runTop })), ...both(i => { const p = sc[i].piccola; return [p ? minis(dia[i]!.slice(0, p)) : text(t('noRun'))]; })]),
+      row('Grande', 'scâ erta', t('xGra'), a.grande, b.grande, () => [P('xGra1'), minis([7, 8, 9]), ...both(i => [h('span', { dir: 'ltr' }, `${dia[i]!.filter(c => c >= 7).length} / 3`)])]),
       h('tr', { class: 'sum' }, h('td', {}, 'Totale'), h('td', {}, String(a.total)), h('td', {}, String(b.total))))),
-    h('div', { class: 'race' }, ...[us, them].flatMap((n, i) => { const t = s.totals[i]!, bar = h('i'); bar.style.width = `${Math.min(100, t / s.rules.target * 100)}%`; return [h('div', {}, h('span', { style: 'all:unset' }, n!), h('span', { style: 'all:unset' }, `${t} / ${s.rules.target}`)), h('span', { class: i ? 'them' : '' }, bar)]; })),
+    h('div', { class: 'race' }, ...[us, them].flatMap((n, i) => { const pts = s.totals[i]!, bar = h('i'); bar.style.width = `${Math.min(100, pts / s.rules.target * 100)}%`; return [h('div', {}, h('span', { style: 'all:unset' }, n!), h('span', { style: 'all:unset' }, `${pts} / ${s.rules.target}`)), h('span', { class: i ? 'them' : '' }, bar)]; })),
     h('button', { class: 'big', 'data-next': '1', on: () => {
       unlock(); game!.result = null;
       if (winner < 0) startHand(s, Math.random); else game = { s: newMatch(s.n, set.rules, Math.random), opening: true, result: null, level: set.level };
@@ -406,13 +413,14 @@ function explainer(name: string, zena: string, meaning: string, body: Kid[]) {
   const back = document.activeElement as HTMLElement | null;
   const close = () => { veil.remove(); removeEventListener('keydown', esc); back?.focus?.({ preventScroll: true }); };
   const esc = (ev: KeyboardEvent) => { if (ev.key === 'Escape') close(); };
-  const ok = h('button', { class: 'big', on: close }, 'Got it');
-  const box = h('div', { class: 'excard', role: 'dialog', 'aria-modal': 'true', 'aria-label': name }, h('h2', { class: 'serif' }, name), h('p', { class: 'zena' }, 'genovese: ', h('i', { lang: 'lij' }, zena)), h('p', { class: 'mean' }, meaning), ...body, ok);
+  const ok = h('button', { class: 'big', on: close }, t('gotIt'));
+  const box = h('div', { class: 'excard', role: 'dialog', 'aria-modal': 'true', 'aria-label': name }, h('h2', { class: 'serif' }, name), h('p', { class: 'zena', dir: 'ltr' }, 'genovese: ', h('i', { lang: 'lij' }, zena)), h('p', { class: 'mean' }, meaning), ...body, ok);
   const veil = h('div', { class: 'veil' }, box);
   veil.addEventListener('click', ev => { if (ev.target === veil) close(); });
   addEventListener('keydown', esc); app.append(veil); ok.focus({ preventScroll: true });
 }
 addEventListener('resize', () => { if (screen === 'table') layout(); });
-addEventListener('keydown', ev => { const t = ev.target as HTMLElement; if ((ev.key === 'Enter' || ev.key === ' ') && t.classList?.contains('card')) { ev.preventDefault(); tap(card(t.dataset.card!)); } });
+addEventListener('keydown', ev => { const el = ev.target as HTMLElement; if ((ev.key === 'Enter' || ev.key === ' ') && el.classList?.contains('card')) { ev.preventDefault(); tap(card(el.dataset.card!)); } });
 if (location.hash === '#test') (window as unknown as { cirulla: unknown }).cirulla = { get game() { return game; }, set game(g) { game = g; }, table, set, home };
-apply(); home(); document.body.dataset.ready = '1';
+const rotate = document.getElementById('rotate')!;
+void loadLang(set.lang).then(id => { set.lang = id; rotate.textContent = t('rotate'); apply(); home(); document.body.dataset.ready = '1'; });

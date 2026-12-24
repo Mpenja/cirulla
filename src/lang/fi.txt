@@ -1,0 +1,140 @@
+name: Suomi
+you: Sinä
+names: Baciccia ; Giggia ; Steva
+sides: Oma puoli ; Vastapuoli
+usThem: Me ; He
+to: tavoite {n}
+yourTurn: Sinun vuorosi
+dealer: {who} (jakaja)
+deals: jakaja
+ranks: ässä ; [jätkä|sotamies] ; [rouva|ritari] ; kuningas
+short: Ä ; [J|S] ; [Q|R] ; K
+suits: ruutu ; hertta ; pata ; risti ; kolikko ; malja ; miekka ; sauva
+card: {s}{-}{r}
+players: Pelaajat
+v1: 1 vastaan 1
+v2: 2 vastaan 2
+computer: Tietokone
+easy: Helppo
+hard: Vaikea
+continue: Jatka peliä
+score: {a}–{b}
+newGame: Uusi peli
+decks: Pakat
+options: Asetukset
+howTo: Säännöt
+credits: Tekijät
+done: Valmis
+cancel: Peruuta
+gotIt: Selvä
+rotate: Käännä puhelin pystyasentoon.
+language: Kieli
+table: Pöytä
+backs: Korttien selkämykset
+backsOf: Selkämykset: {deck}
+allBacks: Kaikkien pakkojen selkämykset
+allBacksNote: Kuusi joka pakkaan, eri puolilta Italiaa
+backsIntro: Kuusi joka pakkaan, kukin omalta seudultaan Italiasta. Pakka muistaa valintasi.
+play: Peli
+sound: Äänet
+soundNote: Kortit, koputukset ja scopat
+fast: Nopeampi peli
+fastNote: Lyhyemmät tauot vuorojen välissä
+house: Kotisäännöt
+houseNote: Voimassa seuraavasta uudesta pelistä alkaen.
+target: Voittoon tarvittavat pisteet
+low13: Pienet kolmoset tuovat 13
+low13Note: 3-3-3 lasketaan molemmiksi koputuksiksi. Pois päältä se tuo 10.
+pic7: Piccola jatkuu seiskaan asti
+pic7Note: Enintään 7 pistettä. Pois päältä se päättyy kuutoseen ja 6 pisteeseen.
+intro: Kerää kortteja pöydästä ja saat pisteitä. Ensimmäisenä 51 pisteeseen päässyt voittaa. Genovassa pelin toinen nimi on ciapachinze, ”nappaa viisitoista”, sen tunnetuimman siirron mukaan. Ässä on 1, kortit 2–7 ovat arvonsa mukaisia, sotamies on 8, ritari tai rouva 9 ja kuningas 10. Pakoissa, joissa on kolikoita ja maljoja, kolikot vastaavat ruutuja ja maljat herttoja.
+hTake: Korttien ottaminen
+take1: Pelaa kortti napauttamalla sitä. Sillä voi ottaa:
+takeList: yhden samanarvoisen kortin ; useita kortteja, joiden summa on sen arvo ; kortteja, joiden kanssa se tekee yhteensä 15 ; koko pöydän, jos pelaat ässän eikä pöydässä ole vielä ässää
+take2: Jos kortilla voi ottaa jotain, on pakko ottaa. Jos vaihtoehtoja on useita, valitset itse. Muuten kortti jää pöytään. Pöydän tyhjentäminen on scopa ja tuo 1 pisteen, paitsi kierroksen aivan viimeisellä kortilla.
+hKnock: Koputtaminen (bussare)
+knock1: Katso kolme korttiasi ennen kuin pelaat kunkin jaon ensimmäisen korttisi. Napauta Bussa!, jos sinulla on:
+knockList: yhteensä enintään 9: 3 pistettä ; kolmoset: 10 pistettä
+knock2: Sen jälkeen pelaat sen jaon kortit näkyvissä. Herttaseiska tai maljaseiska, la matta, voi koputtaessa olla minkä arvoinen tahansa. Valitset arvon itse, ja se pysyy, kunnes joku ottaa kortin. Loppulaskussa se on taas seiska. Jos unohdat koputtaa, menetät pisteet.
+hLuck: Jakajan onni
+luck: Jos pöydän neljän ensimmäisen kortin summa on 15, jakaja ottaa ne ja saa 1 pisteen. Jos summa on 30, pisteitä tulee 2. Matta on tässäkin jokeri.
+hCount: Pistelasku
+count1: Pistetaulu on italiaksi. Napauta mitä tahansa riviä, niin saat selityksen suomeksi.
+countList: Carte, eniten kortteja (vähintään 21): 1 ; Denari, eniten ruutuja tai kolikoita (vähintään 6): 1 ; Settebello, ruutuseiska tai kolikkoseiska: 1 ; Primiera, kunkin maan paras kortti, jossa seiskat, kuutoset ja ässät ovat vahvimpia: 1 ; Piccola, ruudun tai kolikon ässä, 2 ja 3: 3, ja 1 lisää jokaisesta aukotta seuraavasta kortista ; Grande, ruudun tai kolikon sotamies, rouva tai ritari sekä kuningas: 5 ; Cappotto, kaikki kymmenen ruutua tai kolikkoa: voitat heti koko pelin
+crIntro: Ilmainen peli, tehty huvin vuoksi, ilman mainoksia ja ostettavaa. Korttien kuvat kuuluvat tekijöilleen ja niille, jotka ovat skannanneet ne. Kiitos heille kaikille. Jos jokin täällä on sinun ja haluat, että se muutetaan tai poistetaan, tee siitä ilmoitus.
+crReport: Ilmoita kortista tai pyydä sen poistamista
+crBacks: Piirretty tätä peliä varten, kukin oman seutunsa innoittamana. Myös pöydät on tehty tähän peliin.
+hRules: Säännöt
+crRules: Perustuvat John McLeodin kuvaukseen Cirullasta ja italiankieliseen Wikipediaan. Pisteiden genovalaiset nimet ovat peräisin perinteisistä ligurialaisista korttipeleistä kertovalta sivustolta sbiro.eu.
+hLic: Lisenssit
+crLic: CC BY-SA -lisensoituja kuvia on rajattu ja niiden kokoa on muutettu, ja nämä versiot jaetaan samoilla lisensseillä. Kirjasintyypit: Bodoni Moda, Playfair Display, Cinzel Decorative ja Molle, SIL Open Font License.
+back: Takaisin valikkoon
+changeDeck: Vaihda pakkaa
+playCard: Pelaa {card}
+bonus: Tämän kierroksen pisteet scopista ja koputuksista
+clearYou: Tyhjennät pöydän
+clear: {who} tyhjentää pöydän
+deal15You: Jaoit pöytään 15: 1 piste
+deal15: {who} jakoi pöytään 15: 1 piste
+deal30You: Jaoit pöytään 30: 2 pistettä
+deal30: {who} jakoi pöytään 30: 2 pistettä
+low9You: Sinulla on enintään 9: {p} pistettä
+low9: Korttien summa enintään 9, {who}: {p} pistettä
+threeYou: Sinulla on kolmoset: {p} pistettä
+three: Kolmoset, {who}: {p} pistettä
+wild: [Herttaseiska|Maljaseiska] on jokeri. Sen arvo on nyt: {v}
+cappotto: Kaikki kymmenen [ruutua|kolikkoa]: peli päättyi
+mattaAsk: Minkä arvoinen mattasi on?
+mattaNote: [Herttaseiska|Maljaseiska] saa tämän arvon.
+takeAsk: {card}: mitä otat sillä?
+same: Sama arvo
+adds: Summa {n}
+makes15: Yhteensä 15
+scoreCard: Pistetaulu
+explain: {name}: selitys
+xCap: Koko maa kerralla
+xCap1: Toinen puoli sai kaikki kymmenen [ruutua|kolikkoa]. Sillä voittaa heti koko pelin, oli tilanne mikä tahansa.
+xScope: Tyhjennetyt pöydät
+xScope1: Yksi piste joka kerta, kun tyhjennät pöydän ottamalla kortteja. Kierroksen aivan viimeistä korttia ei lasketa.
+xScope2: Myös jakajan onni lasketaan tähän: 1 piste, jos neljän aloituskortin summa on 15, tai 2, jos se on 30.
+xBus: Koputukset
+xBus1: Pisteitä onnekkaasta jaosta. Ne vaaditaan painamalla Bussa! ennen ensimmäistä korttiasi.
+xBus9: Kolme korttia, yhteensä enintään 9: 3 pistettä
+xBus10: Kolmoset: 10 pistettä
+xBus13: Kolmoset: 10 pistettä, tai 13, jos niiden summa on myös enintään 9
+xBus2: [Herttaseiska|Maljaseiska], la matta, voi olla minkä arvoinen tahansa. Se säilyttää antamasi arvon niin kauan kuin se on pelissä, ja tässä se lasketaan taas seiskaksi.
+xCarte: Eniten kortteja
+xCarte1: Yksi piste yli puolesta pakasta: vähintään 21 korttia. Jos molemmilla on 20, kukaan ei saa pistettä.
+cardsN: Kortteja: {n}
+xDen: Eniten [ruutuja|kolikoita]
+xDen1: Yksi piste, jos saat vähintään 6 kymmenestä [ruudusta|kolikosta]. Jos molemmilla on 5, kukaan ei saa pistettä.
+none: Ei yhtään
+xSet: Kaunis seiska
+xSet1: Yksi piste [ruutuseiskasta|kolikkoseiskasta], pakan halutuimmasta kortista.
+took: Tällä kierroksella: {who}
+xPri: Neljä parasta
+xPri1: Yksi piste parhaasta neljän kortin sarjasta, yksi kortti joka maasta. Tässä korteilla on omat arvonsa:
+xPri2: Siksi seiskat ovat tärkeimpiä. Jos sinulta puuttuu yksi maa, et voi voittaa primieraa, ja tasatilanteessa kukaan ei saa pistettä.
+missing: Yksi maa puuttuu
+totalN: Yhteensä: {n}
+xPic: Matala suora
+xPic1: Ota [ruudun|kolikon] ässä, 2 ja 3, niin saat 3 pistettä. Jokainen seuraava kortti tuo 1 lisää, enimmillään {n} pistettä, kun suora ulottuu korttiin {n}. Aukko katkaisee suoran.
+noRun: Ei suoraa
+xGra: Korkea suora
+xGra1: Ota [ruudun jätkä, rouva|kolikon sotamies, ritari] ja kuningas, kaikki kolme, niin saat 5 pistettä.
+where: Liguria ; Piemonte ; Lombardia ; Toscana ; Veneto ja Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia ja Keski-Italia ; Romagna ; Napoli ja etelä ; Sisilia ; Sardinia
+tables: Vihreä huopa ; Ligurialainen liuskekivi ; Viininpunainen sametti ; Vanhan tavernan puuta ; Genovan vihreä marmori ; Ligurianmeri ; Terrakottalaatat ; Trattorian pöytäliina
+b.genovesi: Genovan majakka ; Genovan maalatut kaakelit ; Ligurialainen kivimosaiikki ; Genovalainen sametti ; Pyhän Yrjön risti ; Basilikaa pestoon
+b.piemontesi: Savoijin solmut ; Alppien kivikuningas ; Mole Antonelliana, Torino ; Hasselpähkinöitä giandujaan ; San Lorenzon kupoli, Torino ; Torinon kerroskahvi
+b.milanesi: Tuomiokirkko ; Lasikupoli ; Kanavia ja rautasiltoja ; Milanon joululeipä ; Jugendkukkia ; Vanhat keltaiset raitiovaunut
+b.toscane: Firenzen lilja ; Sypressejä kukkuloilla ; Vihreää ja valkoista marmoria ; Pisan kalteva torni ; Sienan palion liput ; Auringonkukkapeltoja
+b.trevisane: Venetsian goottilaiset ikkunat ; Venetsia kuutamolla ; Muranon lasia ; Trevison punasikuri ; Buranon pitsiä ; Karnevaalinaamioita
+b.triestine: Kaupungin hilpari ; Aaltoja tuulessa ; Valkoinen linna ; Trieste, kahvin kaupunki ; Syksyn regatta ; Karstin punainen sumakki
+b.trentine: Dolomiitit ja alppitähdet ; Alppitähtiä ; Laaksojen omenoita ; Veistettyjä puupaneeleja ; Vuoriston neuletta ; Kuusimetsä yöllä
+b.bresciane: Val Camonican kalliopiirroksia ; 1920-luvun kilpa-autoja ; Järven purjeita ja sitruunatarhoja ; Laakereita voitonjumalattarelle ; Franciacortan kuplia ; Renessanssikaaria
+b.bergamasche: Harlekiini Bergamosta ; Yläkaupunki ; Kappelin marmoria ; Kuuluisa pikku leivos ; Tähdenmuotoiset muurit ; Puu-upotuksia
+b.piacentine: Ruusuikkuna ; Herttuoiden siniset liljat ; Tasangon vehnää ; Suuri joki ; Kaupunginvaakunan valkoinen neliö ; Palazzo Gotico
+b.romagnole: Ruosteella painettua pellavaa ; Ravennan tähtiholvi ; Rantavarjoja ; Maalattua keramiikkaa ; Adrianmeren maalatut purjeet ; Romagnan härkävankkurien tappi
+b.napoletane: Vesuvius ja lahti ; Punaisia onnensarvia ; Margherita, tietenkin ; Santa Chiaran luostaripiha ; Napolin naamio ; Lahden anjoviksia
+b.siciliane: Maalattu kärrynpyörä ; Sitruunalehtoja ; Lunta, tulta ja kaktusviikunoita ; Kaktusviikunoita ; Keramiikkaportaat ; Agrigenton kreikkalaiset temppelit
+b.sarde: Kudottuja lintuja ; Pronssikauden torneja ; Punaista korallia ; Laguunien flamingoja ; Kultafiligraaninappeja ; Myrtinmarjoja
