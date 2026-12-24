@@ -1,5 +1,5 @@
 import '@fontsource/bodoni-moda/600.css'; import '@fontsource/bodoni-moda/600-italic.css'; import '@fontsource/bodoni-moda/700-italic.css';
-import '@fontsource/elsie-swash-caps/latin-900.css';
+import '@fontsource/cinzel-decorative/latin-900.css';
 import './style.css';
 import { choose, type Level } from './ai';
 import { DEFAULT_RULES, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, type Card, type Rules, type SideScore, type State } from './engine';
@@ -48,16 +48,14 @@ const ICONS = {
 /** Inline drawing, only ever from the fixed strings in this file. */
 function svg(box: string, inner: string, cls = ''): Element { const t = document.createElement('template'); t.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" class="${cls}" aria-hidden="true">${inner}</svg>`; return t.content.firstElementChild!; }
 function title(): HTMLElement {
-  const arc = (dx: number, dy: number, attr: string) => `<text transform="translate(${dx} ${dy})" ${attr}><textPath href="#arc" startOffset="50%" text-anchor="middle">Cirulla</textPath></text>`;
-  const depth = Array.from({ length: 7 }, (_, i) => arc(0, 7 - i, 'fill="#8c2420" stroke="#8c2420" stroke-width="5"')).join('');
-  return h('h1', { class: 'mark', 'aria-label': 'Cirulla' }, svg('0 0 360 176', `
-    <defs><path id="arc" d="M14 118Q180 74 346 118"/><path id="rib" d="M88 158Q180 135 272 158"/>
-      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fff6d6"/><stop offset=".52" stop-color="#f3d385"/><stop offset=".56" stop-color="#e2b04a"/><stop offset="1" stop-color="#f7dd98"/></linearGradient></defs>
-    <g class="word">${arc(0, 12, 'fill="#08201a" stroke="#08201a" stroke-width="9" opacity=".55"')}${depth}${arc(0, 0, 'fill="none" stroke="#5e1512" stroke-width="7"')}${arc(0, 0, 'fill="url(#gold)"')}</g>
-    <g stroke="#3a2408" stroke-width="1.600" stroke-linejoin="round"><path d="M80 146L48 158L60 164L52 176L92 166zM280 146L312 158L300 164L308 176L268 166z" fill="#c08f2c"/>
-      <path d="M72 142Q180 116 288 142L284 166Q180 141 76 166z" fill="#f1cd68"/></g>
-    <text class="motto" fill="#3a2408"><textPath href="#rib" startOffset="50%" text-anchor="middle">Il gioco di Genova</textPath></text>`));
+  const word = (dy: number, attr: string) => `<text x="180" y="${82 + dy}" text-anchor="middle" ${attr}>CIRULLA</text>`;
+  return h('h1', { class: 'mark', 'aria-label': 'Cirulla' }, svg('0 0 360 168', `
+    <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#fff3c9"/><stop offset=".6" stop-color="#e4b554"/><stop offset="1" stop-color="#b98327"/></linearGradient></defs>
+    <g class="word">${word(6, 'fill="#06180f" opacity=".45"')}${word(2.5, 'fill="#4a1512"')}${word(0, 'fill="url(#gold)"')}</g>
+    <g stroke="#3a2408" stroke-width="1.600" stroke-linejoin="round"><path d="M80 128L48 136L60 142L52 154L92 148zM280 128L312 136L300 142L308 154L268 148z" fill="#c08f2c"/><path d="M72 118H288V144H72z" fill="#f1cd68"/></g>
+    <text class="motto" x="180" y="137.500" text-anchor="middle" fill="#3a2408">Ciapachinze!</text>`));
 }
+
 function home() {
   run++; screen = 'home'; app.replaceChildren();
   const fan = h('div', { class: 'fan' });
@@ -117,7 +115,7 @@ function rules() {
   const li = (...t: string[]) => h('ul', {}, ...t.map(x => h('li', {}, x)));
   const H = (t: string) => h('h2', { class: 'serif' }, t);
   sheet('How to play',
-    h('p', {}, 'Capture cards from the table to score. First to 51 wins. Ace is 1, 2 to 7 are face value, jack 8, knight or queen 9, king 10. In decks with coins and cups, coins are the diamonds and cups are the hearts.'),
+    h('p', {}, 'Capture cards from the table to score. First to 51 wins. In Genoa it is also called ciapachinze, "grab fifteen", after its signature move. Ace is 1, 2 to 7 are face value, jack 8, knight or queen 9, king 10. In decks with coins and cups, coins are the diamonds and cups are the hearts.'),
     H('Taking cards'), h('p', {}, 'Tap a card to play it. It can take:'),
     li('one card of the same value', 'several cards that add up to it', 'any cards that make 15 together with it', 'an ace takes the whole table, unless there is already an ace on it'),
     h('p', {}, 'If a card can take something, it has to. If it can do so in more than one way, you choose. If it can\'t, it stays on the table. Clearing the table is a scopa, worth 1 point, except with the very last card of the hand.'),
@@ -134,7 +132,7 @@ function credits() {
     links([['Report a card or ask for removal', 'https://github.com/Mpenja/cirulla/issues']]),
     ...DECKS.flatMap(d => [h('h2', { class: 'serif' }, d.name), h('p', {}, d.credit), links(d.links)]),
     h('h2', { class: 'serif' }, 'Rules'), h('p', {}, 'Based on John McLeod\'s description of Cirulla and the Italian Wikipedia.'), links([['pagat.com', 'https://www.pagat.com/fishing/cirulla.html'], ['Wikipedia', 'https://it.wikipedia.org/wiki/Cirulla']]),
-    h('h2', { class: 'serif' }, 'Licences'), h('p', {}, 'Images under CC BY-SA were cropped and resized, and these versions are shared under the same licences. Typefaces: Bodoni Moda and Elsie Swash Caps, SIL Open Font License.'),
+    h('h2', { class: 'serif' }, 'Licences'), h('p', {}, 'Images under CC BY-SA were cropped and resized, and these versions are shared under the same licences. Typefaces: Bodoni Moda and Cinzel Decorative, SIL Open Font License.'),
     links([['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], ['Open Font License', 'https://openfontlicense.org/']]));
 }
 
