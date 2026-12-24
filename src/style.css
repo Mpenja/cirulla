@@ -129,3 +129,5 @@ td, th { vertical-align: top; } .points th { white-space: nowrap; }
 html:lang(ur) .plaque b { line-height: 1.9; font-size: 21px; } html:lang(ur) .tiles button { gap: 0; line-height: 1.8; } html:lang(ur) .sheet h1, html:lang(ur) .sheet h2 { line-height: 1.9; } html:lang(ur) .points h1 { line-height: 1.2; }
 html:lang(hi) .plaque b, html:lang(hi) .sheet h1, html:lang(hi) .sheet h2 { line-height: 1.4; }
 [lang=lij], [lang=en], .zena { font-family: -apple-system, system-ui, sans-serif; }
+:lang(ko) { word-break: keep-all; } html:lang(th) :is(.sheet p, .sheet li, .excard, .plaque b, .sheet h1, .sheet h2) { line-height: 1.6; }
+html:lang(vi) .serif:not([style]) { font-family: "Playfair Display", serif; }

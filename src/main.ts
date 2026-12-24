@@ -2,6 +2,7 @@ import { TABLES, tableById, tableUrl, type TableId } from './tables';
 import '@fontsource/bodoni-moda/600.css'; import '@fontsource/bodoni-moda/600-italic.css'; import '@fontsource/bodoni-moda/700-italic.css';
 import '@fontsource/playfair-display/cyrillic-600.css'; import '@fontsource/playfair-display/cyrillic-700-italic.css';
 import '@fontsource/noto-nastaliq-urdu/arabic-400.css'; import '@fontsource/noto-nastaliq-urdu/arabic-700.css';
+import '@fontsource/playfair-display/latin-600.css'; import '@fontsource/playfair-display/vietnamese-600.css';
 import '@fontsource/cinzel-decorative/latin-900.css';
 import '@fontsource/molle/latin-400-italic.css';
 import './style.css';
@@ -89,7 +90,7 @@ function plaque(text: string, note: string, on: () => void, quiet = false) {
   const b = h('button', { class: `plaque${quiet ? ' quiet' : ''}`, on });
   b.append(pip(PIPS.d), h('span', {}, h('b', { class: 'serif' }, text), note ? h('small', {}, note) : null), pip(PIPS.c)); return b;
 }
-const tile = (text: string, icon: string, on: () => void) => { const b = h('button', { on, class: text.length > 11 ? 'long' : undefined }); b.append(svg('0 0 24 24', `<g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`), text); return b; };
+const tile = (text: string, icon: string, on: () => void) => { const b = h('button', { on, class: text.length > 10 ? 'long' : undefined }); b.append(svg('0 0 24 24', `<g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`), text); return b; };
 function seg<T>(label: string, opts: [string, T][], cur: T, pick: (v: T) => void) {
   const box = h('div', { class: 'seg', role: 'group', 'aria-label': label });
   opts.forEach(([text, v]) => box.append(h('button', { 'aria-pressed': v === cur, on: () => { pick(v); apply(); [...box.children].forEach((c, i) => c.setAttribute('aria-pressed', String(opts[i]![1] === v))); } }, text)));

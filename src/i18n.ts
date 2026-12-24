@@ -4,9 +4,9 @@ import english from './lang/en-US.txt?raw';
 const files = import.meta.glob<string>('./lang/*.txt', { query: '?raw', import: 'default' });
 /** In the order shown to the player, each under its own name. */
 export const LANGS: [string, string][] = [
-  ['en-US', 'English (US)'], ['en-GB', 'English (UK)'], ['it', 'Italiano'], ['ca', 'Català'], ['es-419', 'Español (Latinoamérica)'], ['fr', 'Français'],
+  ['en-US', 'English (US)'], ['en-GB', 'English (UK)'], ['sco', 'Scots'], ['ga', 'Gaeilge'], ['gd', 'Gàidhlig'], ['cy', 'Cymraeg'], ['it', 'Italiano'], ['ca', 'Català'], ['es-419', 'Español (Latinoamérica)'], ['fr', 'Français'],
   ['de', 'Deutsch'], ['nl', 'Nederlands'], ['da', 'Dansk'], ['nb', 'Norsk (bokmål)'], ['sv', 'Svenska'], ['fi', 'Suomi'], ['pl', 'Polski'],
-  ['el', 'Ελληνικά'], ['ru', 'Русский'], ['uk', 'Українська'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['ur', 'اردو'], ['fa', 'فارسی'], ['fa-AF', 'دری'], ['ps', 'پښتو'], ['ja', '日本語'], ['zh-Hans', '中文（简体）'],
+  ['el', 'Ελληνικά'], ['ru', 'Русский'], ['uk', 'Українська'], ['ka', 'ქართული'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['ur', 'اردو'], ['fa', 'فارسی'], ['fa-AF', 'دری'], ['ps', 'پښتو'], ['ja', '日本語'], ['zh-Hans', '中文（简体）'], ['ko', '한국어'], ['vi', 'Tiếng Việt'], ['th', 'ไทย'],
 ];
 /** Written right to left. */
 export const RTL = new Set(['ar', 'ur', 'fa', 'fa-AF', 'ps']);
@@ -31,7 +31,7 @@ const fill = (s: string, v: Record<string, string | number>, fr = french) => {
 };
 export const t = (key: string, v: Record<string, string | number> = {}): string => fill(words[key] ?? words[key.replace(/You$/, '')] ?? key, v);
 export const list = (key: string, fr = french): string[] => (words[key] ?? '').split(' ; ').map(s => fill(s, {}, fr));
-export const first = (s: string) => s.charAt(0).toLocaleUpperCase(code) + s.slice(1);
+export const first = (s: string) => code === 'ka' ? s : s.charAt(0).toLocaleUpperCase(code) + s.slice(1);
 /** Card values 1 to 10 as words; 2 to 7 stay numbers. */
 export const rankName = (v: number, fr = french) => (v === 1 ? list('ranks', fr)[0]! : v > 7 ? list('ranks', fr)[v - 7]! : digits(v));
 export function cardText(id: string, fr: boolean): string {

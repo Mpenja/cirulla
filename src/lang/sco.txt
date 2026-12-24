@@ -1,0 +1,140 @@
+name: Scots
+you: You
+names: Baciccia ; Giggia ; Steva
+sides: Your side ; The ither side
+usThem: Us ; Thaim
+to: tae {n}
+yourTurn: Your shot
+dealer: {who} (dealin)
+deals: dealin
+ranks: ace ; jack ; [queen|knicht] ; king
+short: A ; J ; [Q|Kn] ; K
+suits: diamonts ; herts ; spades ; clubs ; siller ; cups ; swuirds ; staffs
+card: {r} o {s}
+players: Players
+v1: 1 agin 1
+v2: 2 agin 2
+computer: Computer
+easy: Easy
+hard: Haurd
+continue: Cairry on
+score: {a} tae {b}
+newGame: New gemme
+decks: Cairts
+options: Options
+howTo: The rules
+credits: Thanks
+done: Done
+cancel: Naw
+gotIt: Aye, richt
+rotate: Haud yer phone upricht tae play.
+language: Leid
+table: Table
+backs: Cairt backs
+backsOf: Cairt backs: {deck}
+allBacks: Backs for ilka pack
+allBacksNote: Sax each, fae aw ower Italy
+backsIntro: Sax for ilka pack, each ane fae its ain neuk o Italy. Ilka pack minds the ane ye pick.
+play: Play
+sound: Soond
+soundNote: Cairts, chaps and scope
+fast: Faster play
+fastNote: Shorter waits atween shots
+house: Hoose rules
+houseNote: Thir stert wi yer neist new gemme.
+target: Pynts tae win
+low13: Three wee anes the same gies ye 13
+low13Note: 3-3-3 coonts as baith chaps. Aff, it gies ye 10.
+pic7: The piccola rins up tae the 7
+pic7Note: Up tae 7 pynts. Aff, it stops at the 6 for 6 pynts.
+intro: Lift cairts aff the table tae score. First tae 51 wins. In Genoa it's cried ciapachinze and aw, "grup fifteen", efter its best-kent move. The ace is 1, 2 tae 7 are whit they say, the jack is 8, the knicht or queen 9 and the king 10. In packs wi siller and cups, the siller is the diamonts and the cups is the herts.
+hTake: Liftin cairts
+take1: Tap a cairt tae play it. It can lift:
+takeList: ae cairt o the same worth ; twa-three cairts that add up tae it ; ony cairts that mak 15 alang wi it ; the hale table, if ye play an ace and there's nae ace on it awready
+take2: If a cairt can lift something, it haes tae. If there's mair nor ae wey, it's your pick. If it cannae, it bides on the table. Clearin the table is a scopa, worth 1 pynt, but no wi the verra last cairt o the roond.
+hKnock: Chappin (bussare)
+knock1: Efter ilka deal, afore ye play yer first cairt, tak a keek at yer three cairts. Tap Bussa! if ye hae:
+knockList: 9 or less aw thegither: 3 pynts ; three the same: 10 pynts
+knock2: Syne ye play thae three cairts face up. The 7 o herts or cups, la matta, can be worth onythin ye like when ye chap. Ye pick whit it's worth, and it bides that wey till somebody lifts it. In the hinmaist coont it's a 7 again. If ye forget tae chap, ye lose the pynts.
+hLuck: The dealer's luck
+luck: If the first fower cairts on the table add up tae 15, the dealer lifts them for 1 pynt. If they mak 30, it's 2 pynts. The matta is wild here and aw.
+hCount: Coontin up
+count1: The score cairt is in Italian. Tap ony line on it tae hae it explained in Scots.
+countList: Carte, maist cairts (21 or mair): 1 ; Denari, maist diamonts or siller (6 or mair): 1 ; Settebello, the 7 o diamonts or siller: 1 ; Primiera, the best cairt in ilka suit, whaur seivens, saxes and aces are strangest: 1 ; Piccola, the ace, 2 and 3 o diamonts or siller: 3, and 1 mair for ilka cairt that follaes athoot a gap ; Grande, the jack, queen or knicht, and king o diamonts or siller: 5 ; Cappotto, aw ten diamonts or siller: ye win the hale gemme there and then
+crIntro: A free gemme made for the fun o it, wi nae adverts and naethin tae buy. The cairt designs belang tae the fowk that made them and the fowk that scanned them. Mony thanks tae them aw. If something here is yours and ye want it chynged or taen doon, please open an issue.
+crReport: Report a cairt or speir for it tae be taen doon
+crBacks: Drawn for this gemme, each ane efter its ain neuk o Italy. The tables were made for it and aw.
+hRules: Rules
+crRules: Fae John McLeod's descreeption o Cirulla and the Italian Wikipedia. The Genoese names for the pynts come fae sbiro.eu, a steid aboot auld Ligurian cairt gemmes.
+hLic: Licences
+crLic: Pictures unner CC BY-SA were cut and resized, and thir versions are shared unner the same licences. Typefaces: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative and Molle, SIL Open Font License.
+back: Back tae the menu
+changeDeck: Chynge the pack
+playCard: Play the {card}
+bonus: Pynts fae scope and chaps this roond
+clearYou: Ye've cleared the table
+clear: {who} clears the table
+deal15You: Ye dealt 15 on the table: 1 pynt
+deal15: {who} dealt 15 on the table: 1 pynt
+deal30You: Ye dealt 30 on the table: 2 pynts
+deal30: {who} dealt 30 on the table: 2 pynts
+low9You: Ye hae 9 or less: {p} pynts
+low9: {who} haes 9 or less: {p} pynts
+threeYou: Ye hae three the same: {p} pynts
+three: {who} haes three the same: {p} pynts
+wild: The 7 o [herts|cups] is wild. Richt noo it's worth: {v}
+cappotto: Aw ten [diamonts|siller]: the gemme's ower
+mattaAsk: Whit's yer matta worth?
+mattaNote: The 7 o [herts|cups] will be worth this.
+takeAsk: Whit'll ye lift wi the {card}?
+same: Same worth
+adds: Adds up tae {n}
+makes15: Maks 15
+scoreCard: Score cairt
+explain: {name}: explain
+xCap: The hale suit in ae go
+xCap1: Ae side lifted aw ten [diamonts|siller]. That wins the hale gemme there and then, whitever the score.
+xScope: Table cleared
+xScope1: Ae pynt ilka time ye clear the table by liftin. The verra last cairt o the roond disnae coont.
+xScope2: The dealer's luck gangs here and aw: 1 pynt if the fower openin cairts mak 15, or 2 if they mak 30.
+xBus: Chaps
+xBus1: Pynts for a lucky deal, claimed wi Bussa! afore yer first cairt.
+xBus9: Three cairts worth 9 or less aw thegither: 3 pynts
+xBus10: Three the same: 10 pynts
+xBus13: Three the same: 10 pynts, or 13 if they add up tae 9 or less and aw
+xBus2: The 7 o [herts|cups], la matta, can be worth onythin ye like. It hauds the worth ye gie it while it's in play, syne it coonts as a 7 again here.
+xCarte: Maist cairts
+xCarte1: Ae pynt for liftin mair nor hauf the pack: 21 cairts or mair. At 20 each, naebody scores.
+cardsN: Cairts: {n}
+xDen: Maist [diamonts|siller]
+xDen1: Ae pynt for liftin 6 or mair o the ten [diamonts|siller]. At 5 each, naebody scores.
+none: Nane
+xSet: The bonnie seiven
+xSet1: Ae pynt for liftin the 7 o [diamonts|siller], the cairt awbody's efter.
+took: This roond: {who}
+xPri: The best fower
+xPri1: Ae pynt for the best fower cairts, ane fae ilka suit. The cairts hae their ain worth here:
+xPri2: Sae seivens maitter maist. If ye've nae cairt in ae suit, ye cannae win it, and if it's a draw naebody scores.
+missing: Wantin a suit
+totalN: Aw thegither: {n}
+xPic: The laich rin
+xPic1: Lift the ace, 2 and 3 o [diamonts|siller] for 3 pynts. Ilka cairt efter that adds 1 mair, up tae the {n} for {n} pynts. A gap ends the rin.
+noRun: Nae rin
+xGra: The heich rin
+xGra1: Lift the jack, [queen|knicht] and king o [diamonts|siller], aw three, for 5 pynts.
+where: Liguria ; Piedmont ; Lombardy ; Tuscany ; Veneto and Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia and mid Italy ; Romagna ; Naples and the sooth ; Sicily ; Sardinia
+tables: Green felt ; Ligurian sclate ; Wine-reid velvet ; Auld tavern wid ; Green marble fae Genoa ; The Ligurian Sea ; Terracotta tiles ; Trattoria tablecloot
+b.genovesi: Genoa's lichthoose ; Pentit tiles fae Genoa ; Ligurian chuckie-stane mosaic ; Genoese velvet ; St George's cross ; Basil, for pesto
+b.piemontesi: Savoy knots ; The Stane King o the Alps ; Mole Antonelliana, Turin ; Hazelnits for gianduja ; San Lorenzo dome, Turin ; Turin's layered coffee
+b.milanesi: The cathedral ; The gless dome ; Canals and airn brigs ; Milan's Yule breid ; Art nouveau flooers ; The auld yella trams
+b.toscane: The lily o Florence ; Cypresses on the braes ; Green and white marble ; Pisa's shoogly touer ; Flags o the Siena race ; Parks o sunflooers
+b.trevisane: Venetian Gothic windaes ; Venice by munelicht ; Murano gless ; Treviso's reid chicory ; Burano lace ; Carnival fause-faces
+b.triestine: The toun's halberd ; Waves in the wind ; The white castle ; Trieste, toun o coffee ; The hairst regatta ; Reid sumac on the Carso
+b.trentine: Dolomites and edelweiss ; Edelweiss ; Aipples fae the glens ; Cairved wid panels ; Mountain knittin ; Fir widds at nicht
+b.bresciane: Val Camonica cairvins ; Racin caurs o the 1920s ; Loch sails and lemon hooses ; Laurels for the Winged Victory ; Franciacorta bubbles ; Renaissance airches
+b.bergamasche: Harlequin, fae Bergamo ; The upper toun ; Chaipel marble inlay ; The famous wee cake ; The staur-shaped waws ; Inlaid wid
+b.piacentine: Rose windae ; The dukes' blue lilies ; Wheat fae the plain ; The muckle river ; White square o the toun airms ; Palazzo Gotico
+b.romagnole: Linen prentit wi roost ; Ravenna's starnie vault ; Beach brollies ; Pentit ceramics ; Pentit sails o the Adriatic ; The owsen-cairt pin o Romagna
+b.napoletane: Vesuvius and the bay ; Lucky reid horns ; Margherita, whit else ; Santa Chiara cloister tiles ; The Naples fause-face ; Anchovies fae the bay
+b.siciliane: Pentit cairt-wheel ; Lemon groves ; Snaw, fire and jaggy pears ; Jaggy pears ; The tiled stair ; Greek temples o Agrigento
+b.sarde: Wuiven birds ; Bronze Age touers ; Reid coral ; Flamingos o the lagoons ; Gowd filigree buttons ; Myrtle berries

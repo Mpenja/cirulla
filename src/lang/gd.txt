@@ -1,0 +1,140 @@
+name: Gàidhlig
+you: Thusa
+names: Baciccia ; Giggia ; Steva
+sides: An taobh agaibhse ; An taobh eile
+usThem: Sinne ; Iadsan
+to: gu {n}
+yourTurn: An turas agadsa
+dealer: {who} (a' roinn)
+deals: a' roinn
+ranks: aon ; gille ; [banrigh|ridire] ; rìgh
+short: A ; G ; [B|Rd] ; R
+suits: nan daoimean ; nan cridhe ; nan spaid ; nan cuaille ; nam bonn ; nan cupa ; nan claidheamh ; nam bata
+card: {r} {s}
+players: Cluicheadairean
+v1: 1 an aghaidh 1
+v2: 2 an aghaidh 2
+computer: Coimpiutair
+easy: Furasta
+hard: Doirbh
+continue: Lean air
+score: {a} – {b}
+newGame: Geama ùr
+decks: Cairtean
+options: Roghainnean
+howTo: Riaghailtean
+credits: Taing
+done: Deiseil
+cancel: Sguir
+gotIt: Tha mi agad
+rotate: Cùm am fòn dìreach suas gus cluich.
+language: Cànan
+table: Bòrd
+backs: Cùl nan cairtean
+backsOf: Cùl nan cairtean: {deck}
+allBacks: Cùil airson gach paca
+allBacksNote: Sia an urra, bho air feadh na h-Eadailt
+backsIntro: Sia airson gach paca, gach fear bhon chùil aige fhèin den Eadailt. Cuimhnichidh gach paca am fear a thaghas tu.
+play: Cluich
+sound: Fuaim
+soundNote: Cairtean, gnogan agus scope
+fast: Cluich nas luaithe
+fastNote: Stadan nas giorra eadar turais
+house: Riaghailtean an taighe
+houseNote: Bidh iad an sàs bhon ath gheama ùr.
+target: Puingean airson buannachadh
+low13: 13 airson trì ìosal den aon seòrsa
+low13Note: Tha 3-3-3 a' cunntadh mar an dà ghnog. Ma tha e dheth, 's e 10 a gheibhear.
+pic7: Thèid am piccola suas gu 7
+pic7Note: Suas gu 7 puingean. Ma tha e dheth, stadaidh e aig 6, le 6 puingean.
+intro: Glac cairtean bhon bhòrd gus puingean fhaighinn. 'S e a' chiad duine a ruigeas 51 a bhuannaicheas. Ann an Genova canar ciapachinze ris cuideachd, "glac còig-deug", às dèidh a' ghluasaid as ainmeile aige. 'S fhiach an t-aon 1, 's fhiach cairtean 2 gu 7 an àireamh fhèin, an gille 8, an ridire no a' bhanrigh 9 agus an rìgh 10. Ann am pacaidean le buinn is cupannan, 's e na buinn na daoimeanan agus 's e na cupannan na cridheachan.
+hTake: A' glacadh chairtean
+take1: Thoir gnogag air cairt gus a cluich. Faodaidh i seo a ghlacadh:
+takeList: aon chairt den aon luach ; grunn chairtean a tha a' dèanamh a luach còmhla ; cairtean a nì 15 còmhla rithe ; am bòrd air fad, ma chluicheas tu aon agus mur eil aon air a' bhòrd mu thràth
+take2: Mas urrainn do chairt rudeigin a ghlacadh, feumaidh i a dhèanamh. Ma tha barrachd air aon dòigh ann, 's ann leatsa a tha an roghainn. Mur urrainn, fuirichidh i air a' bhòrd. 'S e scopa a chanar ri bhith a' glanadh a' bhùird, agus 's fhiach e 1 phuing, ach a-mhàin leis a' chairt mu dheireadh uile sa chuairt.
+hKnock: A' gnogadh (bussare)
+knock1: Às dèidh gach roinn, mus cluich thu a' chiad chairt agad, thoir sùil air na trì cairtean agad. Tagh Bussa! ma tha agad:
+knockList: 9 no nas lugha gu lèir: 3 puingean ; trì den aon seòrsa: 10 puingean
+knock2: An uair sin cluichidh tu na trì cairtean sin fosgailte. Faodaidh 7 nan cridhe no 7 nan cupa, la matta, luach sam bith a bhith aice nuair a ghnogas tu. 'S tusa a thaghas an luach, agus cumaidh i e gus an glac cuideigin i. Sa chunntas mu dheireadh 's e 7 a th' innte a-rithist. Ma dhìochuimhnicheas tu gnogadh, caillidh tu na puingean.
+hLuck: Fortan an fhir-roinn
+luck: Ma nì a' chiad cheithir cairtean air a' bhòrd 15, gabhaidh am fear-roinn iad agus gheibh e 1 phuing. Ma nì iad 30, 's e 2 phuing a th' ann. Tha am matta na cairt fhiadhaich an seo cuideachd.
+hCount: An cunntas
+count1: Tha a' chairt-sgòir ann an Eadailtis. Tagh loidhne sam bith oirre gus mìneachadh fhaighinn sa Ghàidhlig.
+countList: Carte, an àireamh as motha de chairtean (21 no barrachd): 1 ; Denari, an àireamh as motha de dhaoimeanan no bhuinn (6 no barrachd): 1 ; Settebello, 7 nan daoimean no nam bonn: 1 ; Primiera, a' chairt as fheàrr anns gach dath, far a bheil na seachdan, na siathan agus na h-aonan nas làidire: 1 ; Piccola, aon, 2 agus 3 nan daoimean no nam bonn: 3, agus 1 eile airson gach cairt a leanas gun bheàrn ; Grande, gille, banrigh no ridire, agus rìgh nan daoimean no nam bonn: 5 ; Cappotto, na deich daoimeanan no buinn uile: buannaichidh tu an geama gu lèir sa bhad
+crIntro: Geama an-asgaidh a chaidh a dhèanamh airson spòrs, gun sanasan agus gun dad ri cheannach. 'S ann leis an luchd-dealbhaidh agus leis an fheadhainn a sganaich iad a tha dealbhan nan cairtean. Taing mhòr dhaibh uile. Mas ann leatsa a tha rudeigin an seo agus gu bheil thu airson atharrachadh no a thoirt air falbh, fosgail aithris.
+crReport: Dèan aithris air cairt no iarr a toirt air falbh
+crBacks: Air an tarraing airson a' gheama seo, gach fear air a bhrosnachadh leis a' chùil aige fhèin den Eadailt. Chaidh na bùird a dhèanamh air a shon cuideachd.
+hRules: Riaghailtean
+crRules: Stèidhichte air tuairisgeul John McLeod air Cirulla agus air Uicipeid na h-Eadailtis. Thàinig ainmean Genova airson nam puingean bho sbiro.eu, làrach mu gheamannan-chairtean traidiseanta Liguria.
+hLic: Ceadachasan
+crLic: Chaidh dealbhan fo CC BY-SA a ghearradh agus am meud atharrachadh, agus tha na dreachan seo air an co-roinn fo na h-aon cheadachasan. Cruthan-clò: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative agus Molle, SIL Open Font License.
+back: Air ais dhan chlàr
+changeDeck: Atharraich na cairtean
+playCard: Cluich {card}
+bonus: Puingean bho scope is gnogan sa chuairt seo
+clearYou: Ghlan thu am bòrd
+clear: Ghlan {who} am bòrd
+deal15You: Roinn thu 15 air a' bhòrd: 1 phuing
+deal15: Roinn {who} 15 air a' bhòrd: 1 phuing
+deal30You: Roinn thu 30 air a' bhòrd: 2 phuing
+deal30: Roinn {who} 30 air a' bhòrd: 2 phuing
+low9You: Tha 9 no nas lugha agad: 3 puingean
+low9: Tha 9 no nas lugha aig {who}: 3 puingean
+threeYou: Tha trì den aon seòrsa agad: +{p}
+three: Tha trì den aon seòrsa aig {who}: +{p}
+wild: 'S e cairt fhiadhaich a th' ann an 7 [nan cridhe|nan cupa]. A luach a-nis: {v}
+cappotto: Na deich [daoimeanan|buinn] uile: tha an geama seachad
+mattaAsk: Dè an luach a th' air a' mhatta agad?
+mattaNote: Bidh an luach seo air 7 [nan cridhe|nan cupa].
+takeAsk: Dè a ghlacas tu leis a' chairt seo: {card}?
+same: An aon luach
+adds: A' dèanamh {n}
+makes15: A' dèanamh 15
+scoreCard: Cairt-sgòir
+explain: {name}: mìneachadh
+xCap: An dath gu lèir còmhla
+xCap1: Ghlac aon taobh na deich [daoimeanan|buinn] uile. Buannaichidh sin an geama gu lèir sa bhad, ge b' e dè an sgòr.
+xScope: A' glanadh a' bhùird
+xScope1: Aon phuing gach turas a ghlanas tu am bòrd le glacadh. Chan eil a' chairt mu dheireadh uile sa chuairt a' cunntadh.
+xScope2: Tha fortan an fhir-roinn a' cunntadh an seo cuideachd: 1 phuing ma nì na ceithir cairtean-toisich 15, no 2 ma nì iad 30.
+xBus: Gnogan
+xBus1: Puingean airson roinn fhortanach, gan agairt le Bussa! ron chiad chairt agad.
+xBus9: Trì cairtean as fhiach 9 no nas lugha gu lèir: 3 puingean
+xBus10: Trì den aon seòrsa: 10 puingean
+xBus13: Trì den aon seòrsa: 10 puingean, no 13 ma nì iad 9 no nas lugha cuideachd
+xBus2: Faodaidh 7 [nan cridhe|nan cupa], la matta, luach sam bith a bhith aice. Cumaidh i an luach a bheir thu dhi fhad 's a tha i sa chluich, agus an seo tha i a' cunntadh mar 7 a-rithist.
+xCarte: An àireamh as motha de chairtean
+xCarte1: Aon phuing airson còrr is leth a' phaca a ghlacadh: 21 cairt no barrachd. Ma tha 20 aig gach taobh, chan fhaigh duine puing.
+cardsN: Cairtean: {n}
+xDen: An àireamh as motha de [dhaoimeanan|bhuinn]
+xDen1: Aon phuing airson 6 no barrachd de na deich [daoimeanan|buinn] a ghlacadh. Ma tha 5 aig gach taobh, chan fhaigh duine puing.
+none: Gin
+xSet: An seachd brèagha
+xSet1: Aon phuing airson 7 [nan daoimean|nam bonn] a ghlacadh, a' chairt as motha a tha a dhìth air a h-uile duine.
+took: Sa chuairt seo: {who}
+xPri: Na ceithir as fheàrr
+xPri1: Aon phuing airson na ceithir cairtean as fheàrr, tè bho gach dath. Tha na luachan aca fhèin aig na cairtean an seo:
+xPri2: Mar sin 's iad na seachdan as cudromaiche. Mur eil cairt agad ann an aon dath, chan urrainn dhut a bhuannachadh, agus ma tha e co-ionann chan fhaigh duine puing.
+missing: Aon dath a dhìth
+totalN: Iomlan: {n}
+xPic: An t-sreath ìosal
+xPic1: Glac aon, 2 agus 3 [nan daoimean|nam bonn] airson 3 puingean. Cuiridh gach cairt a leanas 1 eile ris, suas gu {n} airson {n} puingean. Cuiridh beàrn crìoch air an t-sreath.
+noRun: Gun sreath
+xGra: An t-sreath àrd
+xGra1: Glac gille, [banrigh|ridire] agus rìgh [nan daoimean|nam bonn], an trì dhiubh, airson 5 puingean.
+where: Liguria ; Piemonte ; Lombardia ; Toscana ; Veneto agus Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia agus meadhan na h-Eadailt ; Romagna ; Napoli agus an ceann a deas ; An t-Sicilidh ; Sàrdinia
+tables: Feilt uaine ; Sglèat Liguria ; Meileabhaid dath an fhìona ; Fiodh seann taigh-seinnse ; Marmor uaine Genova ; Muir Liguria ; Leacan creadha ; Anart-bùird trattoria
+b.genovesi: Taigh-solais Genova ; Leacan peantaichte Genova ; Breac-dhualadh clachagan Liguria ; Meileabhaid Genova ; Crois an Naoimh Seòras ; Basail airson pesto
+b.piemontesi: Snaidhmeannan Savoia ; Rìgh Cloiche nan Alps ; Mole Antonelliana, Torino ; Cnothan-calltainn airson gianduja ; Cuach-mhullach San Lorenzo, Torino ; Cofaidh sreathach Torino
+b.milanesi: A' chathair-eaglais ; A' chuach-mhullach glainne ; Canàlan is drochaidean iarainn ; Aran Nollaig Milano ; Flùraichean art nouveau ; Na seann tramaichean buidhe
+b.toscane: Lili Firenze ; Craobhan-cuphair air na cnuic ; Marmor uaine is geal ; Tùr claon Pisa ; Brataichean rèis Siena ; Achaidhean de neòinean-grèine
+b.trevisane: Uinneagan Gotach Venezia ; Venezia fo sholas na gealaich ; Glainne Murano ; Siocaraidh dhearg Treviso ; Lèis Burano ; Aghaidhean-coimheach carnabhail
+b.triestine: Tuagh-chatha a' bhaile ; Tuinn fon ghaoith ; An caisteal geal ; Trieste, baile a' chofaidh ; Rèis bhàtaichean an fhoghair ; Sumac dearg air a' Charso
+b.trentine: Na Dolomites is edelweiss ; Edelweiss ; Ùbhlan nan gleann ; Panailean fiodha snaighte ; Fighe nam beann ; Coille ghiuthais air an oidhche
+b.bresciane: Snaigheadh Val Camonica ; Càraichean-rèisidh nan 1920an ; Siùil is taighean-liomaid an locha ; Labhras airson na Buaidh Sgiathaiche ; Builgeanan Franciacorta ; Stuaghan an Ath-bheothachaidh
+b.bergamasche: Arlecchino, à Bergamo ; Am baile àrd ; Marmor a' chaibeil ; A' chèic bheag ainmeil ; Ballachan air chumadh rionnaig ; Fiodh eadar-leagte
+b.piacentine: Uinneag-ròis ; Lilidhean gorma nan diùcan ; Cruithneachd a' chòmhnaird ; An abhainn mhòr ; Ceàrnag gheal suaicheantas a' bhaile ; Palazzo Gotico
+b.romagnole: Anart clò-bhuailte le meirg ; Mullach rionnagach Ravenna ; Sgàilean tràghad ; Crèadhadaireachd pheantaichte ; Siùil dhathte na h-Adriatic ; Pinne cairt-damh Romagna
+b.napoletane: Vesuvius agus am bàgh ; Adhaircean dearga an fhortain ; Margherita, gu dearbh ; Leacan clabhstair Santa Chiara ; Masg Napoli ; Ansobhaidhean bhon bhàgh
+b.siciliane: Cuibhle cartach peantaichte ; Doireachan liomaid ; Sneachd, teine is peuran biorach ; Peuran biorach ; An staidhre leacan ; Teampaill Ghreugach Agrigento
+b.sarde: Eòin fhighte ; Tùir Linn an Umha ; Corail dhearg ; Flamingothan nan lòintean ; Putanan òir filigree ; Dearcan miortail

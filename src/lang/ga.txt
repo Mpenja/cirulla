@@ -1,0 +1,140 @@
+name: Gaeilge
+you: Tusa
+names: Baciccia ; Giggia ; Steva
+sides: Bhur dtaobh ; An taobh eile
+usThem: Sinne ; Iadsan
+to: go {n}
+yourTurn: Do shealsa
+dealer: {who} (ag roinnt)
+deals: ag roinnt
+ranks: aon ; cuireata ; [banríon|ridire] ; rí
+short: A ; C ; [B|Rd] ; R
+suits: muileata ; hart ; spéireata ; triuf ; na mbonn ; na gcorn ; na gclaíomh ; na mbataí
+card: {r} {s}
+players: Imreoirí
+v1: 1 in aghaidh 1
+v2: 2 in aghaidh 2
+computer: Ríomhaire
+easy: Éasca
+hard: Deacair
+continue: Lean ar aghaidh
+score: {a} – {b}
+newGame: Cluiche nua
+decks: Cártaí
+options: Roghanna
+howTo: Rialacha
+credits: Buíochas
+done: Déanta
+cancel: Cealaigh
+gotIt: Tuigim
+rotate: Coinnigh an fón ina sheasamh chun imirt.
+language: Teanga
+table: Bord
+backs: Cúl na gcártaí
+backsOf: Cúl na gcártaí: {deck}
+allBacks: Cúlanna do gach paca
+allBacksNote: Sé cinn an ceann, ó gach cearn den Iodáil
+backsIntro: Sé cinn do gach paca, gach ceann acu óna chúinne féin den Iodáil. Cuimhníonn gach paca ar an gceann a roghnaíonn tú.
+play: Imirt
+sound: Fuaim
+soundNote: Cártaí, cnaga agus scope
+fast: Imirt níos tapúla
+fastNote: Sosanna níos giorra idir sealanna
+house: Rialacha an tí
+houseNote: Beidh siad i bhfeidhm ón gcéad chluiche nua eile.
+target: Pointí chun buachan
+low13: 13 ar thrí cinn ísle mar a chéile
+low13Note: Áirítear 3-3-3 mar an dá chnag. Nuair atá sé múchta, 10 atá air.
+pic7: Téann an piccola go dtí an 7
+pic7Note: Suas le 7 bpointe. Nuair atá sé múchta, stopann sé ag an 6, le 6 phointe.
+intro: Tóg cártaí ón mbord chun pointí a fháil. An chéad duine a shroicheann 51, is leis an bua. In Genova tugtar ciapachinze air freisin, "beir ar chúig cinn déag", as an mbeart is cáiliúla ann. Is fiú 1 an t-aon, is fiú a n-uimhir féin na cártaí ó 2 go 7, is fiú 8 an cuireata, 9 an ridire nó an bhanríon, agus 10 an rí. I bpacaí a bhfuil boinn agus coirn iontu, is ionann na boinn agus na muileataí, agus is ionann na coirn agus na hairt.
+hTake: Cártaí a thógáil
+take1: Tapáil cárta chun é a imirt. Is féidir leis na rudaí seo a thógáil:
+takeList: cárta amháin den luach céanna ; roinnt cártaí a bhfuil a luach mar shuim acu ; cártaí a dhéanann 15 in éineacht leis ; an bord ar fad, má imríonn tú aon agus mura bhfuil aon eile ar an mbord cheana
+take2: Más féidir le cárta rud éigin a thógáil, caithfidh sé é a dhéanamh. Má tá níos mó ná bealach amháin ann, fútsa atá sé. Mura féidir, fanann an cárta ar an mbord. Scopa a thugtar ar an mbord a ghlanadh, agus is fiú 1 phointe é, ach amháin leis an gcárta deireanach ar fad sa bhabhta.
+hKnock: Cnagadh (bussare)
+knock1: Tar éis gach roinnte, sula n-imríonn tú do chéad chárta, féach ar do thrí chárta. Tapáil Bussa! má tá ceann díobh seo agat:
+knockList: 9 nó níos lú san iomlán: 3 phointe ; trí cinn mar a chéile: 10 bpointe
+knock2: Ina dhiaidh sin imríonn tú na trí chárta sin os cionn boird. Is féidir le 7 hart nó 7 na gcorn, la matta, aon luach a bheith aige nuair a chnagann tú. Tusa a roghnaíonn an luach, agus coinníonn an cárta é go dtí go dtógann duine éigin é. Sa chomhaireamh deiridh is 7 é arís. Má dhéanann tú dearmad cnagadh, cailleann tú na pointí.
+hLuck: Ádh an té a roinneann
+luck: Más 15 suim na chéad cheithre chárta ar an mbord, tógann an té a roinn iad agus faigheann sé 1 phointe. Más 30 an tsuim, is 2 phointe é. Is cárta fiáin í an matta anseo freisin.
+hCount: An comhaireamh
+count1: Tá an cárta scóir san Iodáilis. Tapáil aon líne air chun míniú a fháil i nGaeilge.
+countList: Carte, an líon is mó cártaí (21 nó níos mó): 1 ; Denari, an líon is mó muileataí nó bonn (6 nó níos mó): 1 ; Settebello, 7 muileata nó 7 na mbonn: 1 ; Primiera, an cárta is fearr i ngach dath, áit a bhfuil na seachtanna, na séanna agus na haonta níos láidre ná aon rud eile: 1 ; Piccola, aon, 2 agus 3 muileata nó na mbonn: 3, agus 1 eile ar gach cárta a leanann gan bhearna ; Grande, cuireata, banríon nó ridire, agus rí muileata nó na mbonn: 5 ; Cappotto, na deich muileata nó na deich mbonn ar fad: buann tú an cluiche iomlán láithreach
+crIntro: Cluiche saor in aisce a rinneadh le haghaidh spraoi, gan fógraí agus gan rud ar bith le ceannach. Is leis na dearthóirí agus leis na daoine a scan iad dearaí na gcártaí. Míle buíochas leo go léir. Más leatsa aon rud anseo agus más mian leat é a athrú nó a bhaint, oscail tuairisc, le do thoil.
+crReport: Tuairiscigh cárta nó iarr go mbainfí é
+crBacks: Tarraingíodh iad don chluiche seo, gach ceann faoi anáil a chúinne féin den Iodáil. Rinneadh na boird dó freisin.
+hRules: Rialacha
+crRules: Bunaithe ar chur síos John McLeod ar Cirulla agus ar Vicipéid na hIodáilise. Is ó sbiro.eu, suíomh faoi chluichí cártaí traidisiúnta na Ligiúire, a tháinig ainmneacha Genova ar na pointí.
+hLic: Ceadúnais
+crLic: Gearradh íomhánna faoi CC BY-SA agus athraíodh a méid, agus roinntear na leaganacha seo faoi na ceadúnais chéanna. Clónna: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative agus Molle, SIL Open Font License.
+back: Ar ais go dtí an roghchlár
+changeDeck: Athraigh na cártaí
+playCard: Imir: {card}
+bonus: Pointí ó scope agus ó chnaga sa bhabhta seo
+clearYou: Ghlan tú an bord
+clear: Ghlan {who} an bord
+deal15You: Roinn tú 15 ar an mbord: 1 phointe
+deal15: Roinn {who} 15 ar an mbord: 1 phointe
+deal30You: Roinn tú 30 ar an mbord: 2 phointe
+deal30: Roinn {who} 30 ar an mbord: 2 phointe
+low9You: Tá 9 nó níos lú agat: 3 phointe
+low9: Tá 9 nó níos lú ag {who}: 3 phointe
+threeYou: Tá trí cinn mar a chéile agat: +{p}
+three: Tá trí cinn mar a chéile ag {who}: +{p}
+wild: Cárta fiáin is ea 7 [hart|na gcorn]. A luach anois: {v}
+cappotto: Na deich [muileata|mbonn] ar fad: tá an cluiche thart
+mattaAsk: Cén luach atá ar do matta?
+mattaNote: Beidh an luach seo ar 7 [hart|na gcorn].
+takeAsk: Cad a thógfaidh tú leis an gcárta seo: {card}?
+same: An luach céanna
+adds: {n} san iomlán
+makes15: 15 le chéile
+scoreCard: Cárta scóir
+explain: {name}: míniú
+xCap: An dath ar fad in éineacht
+xCap1: Thóg taobh amháin na deich [muileata|mbonn] ar fad. Buann sé sin an cluiche iomlán láithreach, is cuma cad é an scór.
+xScope: Boird ghlanta
+xScope1: Pointe amháin gach uair a ghlanann tú an bord trí chártaí a thógáil. Ní áirítear an cárta deireanach ar fad sa bhabhta.
+xScope2: Áirítear ádh an té a roinneann anseo freisin: 1 phointe más 15 suim na gceithre chárta tosaigh, nó 2 más 30 í.
+xBus: Cnaga
+xBus1: Pointí ar roinnt ádhúil, a éilítear le Bussa! roimh do chéad chárta.
+xBus9: Trí chárta arb fhiú 9 nó níos lú iad san iomlán: 3 phointe
+xBus10: Trí cinn mar a chéile: 10 bpointe
+xBus13: Trí cinn mar a chéile: 10 bpointe, nó 13 más 9 nó níos lú an tsuim freisin
+xBus2: Is féidir le 7 [hart|na gcorn], la matta, aon luach a bheith aige. Coinníonn sé an luach a thugann tú dó fad is atá sé in imirt, agus áirítear mar 7 arís anseo é.
+xCarte: An líon is mó cártaí
+xCarte1: Pointe amháin as níos mó ná leath an phaca a thógáil: 21 cárta nó níos mó. Má tá 20 ag gach taobh, ní fhaigheann aon duine pointe.
+cardsN: Cártaí: {n}
+xDen: An líon is mó [muileataí|bonn]
+xDen1: Pointe amháin as 6 cinn nó níos mó de na deich [muileata|mbonn] a thógáil. Má tá 5 ag gach taobh, ní fhaigheann aon duine pointe.
+none: Dada
+xSet: An seacht álainn
+xSet1: Pointe amháin as 7 [muileata|na mbonn] a thógáil, an cárta is mó a bhfuil tóir air sa phaca.
+took: Sa bhabhta seo: {who}
+xPri: Na ceithre cinn is fearr
+xPri1: Pointe amháin ar na ceithre chárta is fearr, ceann as gach dath. Tá a luachanna féin ar na cártaí anseo:
+xPri2: Mar sin is iad na seachtanna is tábhachtaí. Mura bhfuil cárta agat i ndath amháin, ní féidir leat é a bhuachan, agus má tá sé cothrom ní fhaigheann aon duine pointe.
+missing: Dath amháin in easnamh
+totalN: Iomlán: {n}
+xPic: An tsraith íseal
+xPic1: Tóg aon, 2 agus 3 [muileata|na mbonn] agus gheobhaidh tú 3 phointe. Cuireann gach cárta ina dhiaidh sin 1 leis, suas go dtí an {n}, agus sin {n} san iomlán. Cuireann bearna deireadh leis an tsraith.
+noRun: Gan sraith
+xGra: An tsraith ard
+xGra1: Tóg cuireata, [banríon|ridire] agus rí [muileata|na mbonn], na trí cinn acu, agus gheobhaidh tú 5 phointe.
+where: An Ligiúir ; Piemonte ; An Lombaird ; An Tuscáin ; Veneto agus Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia agus lár na hIodáile ; Romagna ; Napoli agus an deisceart ; An tSicil ; An tSairdín
+tables: Feilt ghlas ; Slinn na Ligiúire ; Veilbhit ar dhath an fhíona ; Adhmad seantábhairne ; Marmar glas Genova ; Muir na Ligiúire ; Leacáin chré ; Éadach boird trattoria
+b.genovesi: Teach solais Genova ; Leacáin phéinteáilte Genova ; Mósáic duirlinge na Ligiúire ; Veilbhit Genova ; Cros San Seoirse ; Basal don pesto
+b.piemontesi: Snaidhmeanna Savoia ; Rí Cloiche na nAlp ; Mole Antonelliana, Torino ; Cnónna coill don gianduja ; Cruinneachán San Lorenzo, Torino ; Caife sraitheach Torino
+b.milanesi: An ardeaglais ; An cruinneachán gloine ; Canálacha agus droichid iarainn ; Arán Nollag Milano ; Bláthanna art nouveau ; Na seantramanna buí
+b.toscane: Lile Firenze ; Cufróga ar na cnoic ; Marmar glas agus bán ; Túr claonta Pisa ; Bratacha rás Siena ; Páirceanna lusanna na gréine
+b.trevisane: Fuinneoga Gotacha na Veinéise ; An Veinéis faoi sholas na gealaí ; Gloine Murano ; Siocaire dhearg Treviso ; Lása Burano ; Mascanna carnabhail
+b.triestine: Halbard na cathrach ; Tonnta faoin ngaoth ; An caisleán bán ; Trieste, cathair an chaife ; Geallta bád an fhómhair ; Sumac dearg ar an Carso
+b.trentine: Na Dolaimítí agus eidelbhéis ; Eidelbhéis ; Úlla ó na gleannta ; Painéil adhmaid shnoite ; Cniotáil an tsléibhe ; Coill ghiúise san oíche
+b.bresciane: Greanadh Val Camonica ; Carranna rása na 1920idí ; Seolta agus tithe líomóide an locha ; Labhras don Bhua Sciathánach ; Bolgáin Franciacorta ; Áirsí an Renaissance
+b.bergamasche: Arlecchino, as Bergamo ; An chathair uachtarach ; Marmar inleagtha an tséipéil ; An císte beag cáiliúil ; Na ballaí réaltchruthacha ; Adhmad inleagtha
+b.piacentine: Rósfhuinneog ; Lilí gorma na ndiúc ; Cruithneacht an mhachaire ; An abhainn mhór ; Cearnóg bhán armas na cathrach ; Palazzo Gotico
+b.romagnole: Línéadach clóite le meirg ; Boghta réaltach Ravenna ; Scáthanna trá ; Criadóireacht phéinteáilte ; Seolta péinteáilte Mhuir Aidriad ; Pionna cairte damh Romagna
+b.napoletane: An Veasúiv agus an cuan ; Adharca dearga an áidh ; Margherita, ar ndóigh ; Leacáin chlabhstra Santa Chiara ; Masc Napoli ; Ainseabhaithe ón gcuan
+b.siciliane: Roth cairte péinteáilte ; Garráin líomóidí ; Sneachta, tine agus piorraí deilgneacha ; Piorraí deilgneacha ; An staighre leacán ; Teampaill Ghréagacha Agrigento
+b.sarde: Éin fhite ; Túir na Cré-umhaoise ; Coiréal dearg ; Lasairéin na murlach ; Cnaipí fíográin óir ; Caora miortail

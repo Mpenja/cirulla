@@ -1,0 +1,140 @@
+name: Tiếng Việt
+you: Bạn
+names: Baciccia ; Giggia ; Steva
+sides: Bên bạn ; Bên kia
+usThem: Ta ; Họ
+to: đến {n}
+yourTurn: Đến lượt bạn
+dealer: {who} (chia bài)
+deals: chia bài
+ranks: át ; bồi ; [đầm|kỵ sĩ] ; già
+short: A ; J ; [Q|KS] ; K
+suits: rô ; cơ ; bích ; chuồn ; đồng tiền ; cốc ; kiếm ; gậy
+card: {r} {s}
+players: Người chơi
+v1: 1 đấu 1
+v2: 2 đấu 2
+computer: Máy
+easy: Dễ
+hard: Khó
+continue: Chơi tiếp
+score: {a} – {b}
+newGame: Ván mới
+decks: Bộ bài
+options: Tùy chọn
+howTo: Cách chơi
+credits: Cảm ơn
+done: Xong
+cancel: Hủy
+gotIt: Đã hiểu
+rotate: Hãy xoay dọc điện thoại để chơi.
+language: Ngôn ngữ
+table: Mặt bàn
+backs: Lưng bài
+backsOf: Lưng bài: {deck}
+allBacks: Lưng bài cho mọi bộ bài
+allBacksNote: Mỗi bộ sáu mẫu, từ khắp nước Ý
+backsIntro: Mỗi bộ bài có sáu mẫu, lấy cảm hứng từ chính vùng đất của nó ở Ý. Mỗi bộ sẽ nhớ mẫu bạn chọn.
+play: Chơi
+sound: Âm thanh
+soundNote: Tiếng bài, tiếng gõ và scopa
+fast: Chơi nhanh hơn
+fastNote: Nghỉ ngắn hơn giữa các lượt
+house: Luật nhà
+houseNote: Áp dụng từ ván mới tiếp theo.
+target: Điểm để thắng
+low13: Ba lá thấp giống nhau được 13
+low13Note: 3-3-3 được tính cho cả hai kiểu gõ. Khi tắt, chỉ được 10 điểm.
+pic7: Piccola kéo dài đến lá 7
+pic7Note: Tối đa 7 điểm. Khi tắt, dừng ở lá 6 với 6 điểm.
+intro: Ăn bài trên bàn để ghi điểm. Ai đến 51 trước thì thắng. Ở Genova, trò này còn gọi là ciapachinze, nghĩa là "chộp mười lăm", theo nước đi đặc trưng nhất. Át tính là 1, các lá từ 2 đến 7 tính theo số, bồi là 8, kỵ sĩ hoặc đầm là 9, già là 10. Trong những bộ bài có đồng tiền và cốc, đồng tiền tương ứng với rô, còn cốc tương ứng với cơ.
+hTake: Ăn bài
+take1: Chạm vào một lá để đánh. Lá đó có thể ăn:
+takeList: một lá cùng giá trị ; nhiều lá có tổng bằng giá trị của nó ; những lá cộng với nó thành 15 ; cả bàn, nếu bạn đánh át và trên bàn chưa có át nào
+take2: Nếu một lá có thể ăn thì bắt buộc phải ăn. Nếu có nhiều cách, bạn được chọn. Nếu không ăn được, lá đó nằm lại trên bàn. Ăn sạch bàn gọi là scopa, được 1 điểm, trừ khi đó là lá cuối cùng của vòng.
+hKnock: Gõ bàn (bussare)
+knock1: Sau mỗi lần chia, trước khi đánh lá đầu tiên, hãy xem ba lá trên tay. Chạm Bussa! nếu bạn có:
+knockList: tổng 9 trở xuống: 3 điểm ; ba lá giống nhau: 10 điểm
+knock2: Sau đó bạn đánh ba lá ấy với mặt bài để ngửa. Lá 7 cơ hoặc 7 cốc, gọi là la matta, có thể mang bất kỳ giá trị nào khi bạn gõ. Bạn chọn giá trị, và lá bài giữ giá trị đó cho đến khi có người ăn. Khi tính điểm cuối cùng, nó lại là 7. Nếu quên gõ, bạn sẽ mất số điểm này.
+hLuck: Vận may của người chia
+luck: Nếu bốn lá đầu tiên trên bàn có tổng là 15, người chia được ăn hết và được 1 điểm. Nếu tổng là 30 thì được 2 điểm. Ở đây la matta cũng là lá bài vạn năng.
+hCount: Tính điểm
+count1: Bảng điểm bằng tiếng Ý. Chạm vào bất kỳ dòng nào để đọc giải thích bằng tiếng Việt.
+countList: Carte, nhiều bài nhất (từ 21 lá): 1 ; Denari, nhiều rô hoặc đồng tiền nhất (từ 6 lá): 1 ; Settebello, lá 7 rô hoặc 7 đồng tiền: 1 ; Primiera, lá tốt nhất của mỗi chất, trong đó 7, 6 và át mạnh nhất: 1 ; Piccola, át, 2 và 3 rô hoặc đồng tiền: 3, và thêm 1 cho mỗi lá nối tiếp không đứt quãng ; Grande, bồi, đầm hoặc kỵ sĩ, và già rô hoặc đồng tiền: 5 ; Cappotto, đủ mười lá rô hoặc đồng tiền: bạn thắng cả trận ngay lập tức
+crIntro: Một trò chơi miễn phí làm ra cho vui, không quảng cáo và không có gì để mua. Hình vẽ trên bài thuộc về những người đã thiết kế và những người đã quét chúng. Xin cảm ơn tất cả. Nếu có gì ở đây là của bạn và bạn muốn sửa hoặc gỡ bỏ, vui lòng gửi báo cáo.
+crReport: Báo cáo một lá bài hoặc yêu cầu gỡ bỏ
+crBacks: Được vẽ riêng cho trò chơi này, mỗi mẫu lấy cảm hứng từ một vùng đất của Ý. Các mặt bàn cũng được làm riêng cho trò chơi.
+hRules: Luật chơi
+crRules: Dựa trên phần mô tả Cirulla của John McLeod và Wikipedia tiếng Ý. Tên các mục điểm bằng tiếng Genova lấy từ sbiro.eu, trang web về các trò chơi bài truyền thống vùng Liguria.
+hLic: Giấy phép
+crLic: Các hình ảnh theo giấy phép CC BY-SA đã được cắt và đổi kích thước, và các phiên bản này được chia sẻ theo cùng giấy phép. Phông chữ: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative và Molle, SIL Open Font License.
+back: Về menu
+changeDeck: Đổi bộ bài
+playCard: Đánh {card}
+bonus: Điểm từ scopa và gõ bàn trong vòng này
+clearYou: Bạn ăn sạch bàn
+clear: {who} ăn sạch bàn
+deal15You: Bạn chia được 15 trên bàn: 1 điểm
+deal15: {who} chia được 15 trên bàn: 1 điểm
+deal30You: Bạn chia được 30 trên bàn: 2 điểm
+deal30: {who} chia được 30 trên bàn: 2 điểm
+low9You: Bạn có tổng 9 trở xuống: {p} điểm
+low9: {who} có tổng 9 trở xuống: {p} điểm
+threeYou: Bạn có ba lá giống nhau: {p} điểm
+three: {who} có ba lá giống nhau: {p} điểm
+wild: 7 [cơ|cốc] là lá vạn năng. Giá trị lúc này: {v}
+cappotto: Đủ mười lá [rô|đồng tiền]: trận đấu kết thúc
+mattaAsk: Lá matta của bạn có giá trị bao nhiêu?
+mattaNote: 7 [cơ|cốc] sẽ mang giá trị này.
+takeAsk: Dùng lá {card} để ăn gì?
+same: Cùng giá trị
+adds: Tổng {n}
+makes15: Thành 15
+scoreCard: Bảng điểm
+explain: {name}: giải thích
+xCap: Trọn cả một chất
+xCap1: Một bên đã ăn đủ mười lá [rô|đồng tiền]. Bên đó thắng cả trận ngay lập tức, bất kể tỉ số.
+xScope: Ăn sạch bàn
+xScope1: Một điểm mỗi lần bạn ăn sạch bàn. Lá cuối cùng của vòng không được tính.
+xScope2: Vận may của người chia cũng tính ở đây: 1 điểm nếu bốn lá mở đầu có tổng 15, hoặc 2 điểm nếu tổng là 30.
+xBus: Gõ bàn
+xBus1: Điểm thưởng khi được chia bài đẹp, phải báo bằng Bussa! trước lá đầu tiên.
+xBus9: Ba lá có tổng 9 trở xuống: 3 điểm
+xBus10: Ba lá giống nhau: 10 điểm
+xBus13: Ba lá giống nhau: 10 điểm, hoặc 13 nếu tổng cũng từ 9 trở xuống
+xBus2: Lá 7 [cơ|cốc], tức la matta, có thể mang bất kỳ giá trị nào. Nó giữ giá trị bạn chọn khi còn trong cuộc chơi, và ở đây lại tính là 7.
+xCarte: Nhiều bài nhất
+xCarte1: Một điểm nếu ăn được hơn nửa bộ bài, tức từ 21 lá. Nếu mỗi bên 20 lá thì không ai được điểm.
+cardsN: {n} lá
+xDen: Nhiều [rô|đồng tiền] nhất
+xDen1: Một điểm nếu ăn được từ 6 lá trong mười lá [rô|đồng tiền]. Nếu mỗi bên 5 lá thì không ai được điểm.
+none: Không có
+xSet: Lá bảy xinh đẹp
+xSet1: Một điểm nếu ăn được lá 7 [rô|đồng tiền], lá bài ai cũng muốn nhất.
+took: Vòng này thuộc về: {who}
+xPri: Bốn lá tốt nhất
+xPri1: Một điểm cho bộ bốn lá tốt nhất, mỗi chất một lá. Ở đây các lá có giá trị riêng:
+xPri2: Vì vậy lá 7 quan trọng nhất. Nếu thiếu hẳn một chất, bạn không thể thắng mục này, và nếu hòa thì không ai được điểm.
+missing: Thiếu một chất
+totalN: Tổng: {n}
+xPic: Dây thấp
+xPic1: Ăn át, 2 và 3 [rô|đồng tiền] để được 3 điểm. Mỗi lá nối tiếp thêm 1 điểm, cho đến lá {n} là {n} điểm. Đứt quãng là hết dây.
+noRun: Không có dây
+xGra: Dây cao
+xGra1: Ăn bồi, [đầm|kỵ sĩ] và già [rô|đồng tiền], đủ cả ba lá, để được 5 điểm.
+where: Liguria ; Piemonte ; Lombardia ; Toscana ; Veneto và Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia và miền trung nước Ý ; Romagna ; Napoli và miền nam ; Sicilia ; Sardegna
+tables: Nỉ xanh ; Đá phiến Liguria ; Nhung đỏ rượu vang ; Gỗ quán rượu cổ ; Cẩm thạch xanh Genova ; Biển Liguria ; Gạch đất nung ; Khăn trải bàn quán ăn Ý
+b.genovesi: Ngọn hải đăng Genova ; Gạch men vẽ của Genova ; Tranh khảm sỏi Liguria ; Nhung Genova ; Thánh giá Thánh George ; Húng quế làm sốt pesto
+b.piemontesi: Nút thắt nhà Savoia ; Vua Đá của dãy Alps ; Mole Antonelliana, Torino ; Hạt phỉ làm gianduja ; Mái vòm San Lorenzo, Torino ; Cà phê nhiều tầng của Torino
+b.milanesi: Nhà thờ chính tòa ; Mái vòm kính ; Kênh đào và cầu sắt ; Bánh Giáng sinh Milano ; Hoa kiểu Art Nouveau ; Tàu điện vàng cổ
+b.toscane: Hoa loa kèn Firenze ; Cây bách trên đồi ; Cẩm thạch xanh và trắng ; Tháp nghiêng Pisa ; Cờ hội đua ngựa Siena ; Cánh đồng hướng dương
+b.trevisane: Cửa sổ Gothic Venezia ; Venezia dưới trăng ; Thủy tinh Murano ; Rau diếp xoăn đỏ Treviso ; Ren Burano ; Mặt nạ hóa trang
+b.triestine: Ngọn kích của thành phố ; Sóng trong gió ; Lâu đài trắng ; Trieste, thành phố cà phê ; Hội đua thuyền mùa thu ; Cây muối đỏ trên Carso
+b.trentine: Dãy Dolomiti và hoa edelweiss ; Hoa edelweiss ; Táo từ các thung lũng ; Ván gỗ chạm khắc ; Đồ len miền núi ; Rừng linh sam ban đêm
+b.bresciane: Hình khắc đá Val Camonica ; Xe đua thập niên 1920 ; Buồm và nhà trồng chanh bên hồ ; Vòng nguyệt quế cho Nữ thần Chiến thắng ; Rượu sủi Franciacorta ; Vòm cung Phục hưng
+b.bergamasche: Arlecchino, người Bergamo ; Phố cổ trên đồi ; Cẩm thạch khảm trong nhà nguyện ; Chiếc bánh nhỏ trứ danh ; Tường thành hình sao ; Gỗ khảm
+b.piacentine: Cửa sổ hoa hồng ; Hoa loa kèn xanh của các công tước ; Lúa mì đồng bằng ; Dòng sông lớn ; Ô vuông trắng trên huy hiệu thành phố ; Palazzo Gotico
+b.romagnole: Vải lanh in bằng gỉ sắt ; Vòm sao Ravenna ; Ô dù bãi biển ; Gốm vẽ ; Cánh buồm màu trên biển Adriatic ; Chốt xe bò Romagna
+b.napoletane: Vesuvio và vịnh biển ; Sừng đỏ cầu may ; Margherita, dĩ nhiên rồi ; Gạch men tu viện Santa Chiara ; Chiếc mặt nạ Napoli ; Cá cơm trong vịnh
+b.siciliane: Bánh xe kéo sơn màu ; Vườn chanh ; Tuyết, lửa và xương rồng lê gai ; Quả xương rồng lê gai ; Cầu thang gạch men ; Đền Hy Lạp ở Agrigento
+b.sarde: Chim dệt trên vải ; Tháp thời đại đồ đồng ; San hô đỏ ; Hồng hạc ở đầm phá ; Cúc áo vàng chạm lộng ; Quả sim

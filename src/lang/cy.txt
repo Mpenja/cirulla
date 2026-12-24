@@ -1,0 +1,140 @@
+name: Cymraeg
+you: Chi
+names: Baciccia ; Giggia ; Steva
+sides: Eich ochr chi ; Yr ochr arall
+usThem: Ni ; Nhw
+to: hyd {n}
+yourTurn: Eich tro chi
+dealer: {who} (yn delio)
+deals: yn delio
+ranks: âs ; jac ; [brenhines|marchog] ; brenin
+short: A ; J ; [Bh|M] ; B
+suits: diemwntau ; calonnau ; rhawiau ; clybiau ; darnau arian ; cwpanau ; cleddyfau ; ffyn
+card: {r} {s}
+players: Chwaraewyr
+v1: 1 yn erbyn 1
+v2: 2 yn erbyn 2
+computer: Cyfrifiadur
+easy: Hawdd
+hard: Anodd
+continue: Parhau
+score: {a} – {b}
+newGame: Gêm newydd
+decks: Cardiau
+options: Dewisiadau
+howTo: Rheolau
+credits: Diolch
+done: Gorffen
+cancel: Canslo
+gotIt: Iawn
+rotate: Daliwch eich ffôn ar i fyny i chwarae.
+language: Iaith
+table: Bwrdd
+backs: Cefnau'r cardiau
+backsOf: Cefnau'r cardiau: {deck}
+allBacks: Cefnau ar gyfer pob pecyn
+allBacksNote: Chwech yr un, o bob rhan o'r Eidal
+backsIntro: Chwech ar gyfer pob pecyn, pob un o'i gornel ei hun o'r Eidal. Mae pob pecyn yn cofio'r un rydych chi'n ei ddewis.
+play: Chwarae
+sound: Sain
+soundNote: Cardiau, cnociau a scope
+fast: Chwarae cyflymach
+fastNote: Seibiau byrrach rhwng troeon
+house: Rheolau'r tŷ
+houseNote: Byddan nhw'n berthnasol o'ch gêm newydd nesaf.
+target: Pwyntiau i ennill
+low13: 13 am dri cherdyn isel yr un fath
+low13Note: Mae 3-3-3 yn cyfrif fel y ddau gnoc. Os yw wedi'i ddiffodd, 10 yw'r sgôr.
+pic7: Mae'r piccola yn mynd hyd at y 7
+pic7Note: Hyd at 7 pwynt. Os yw wedi'i ddiffodd, mae'n stopio ar y 6, gyda 6 phwynt.
+intro: Cipiwch gardiau oddi ar y bwrdd i sgorio. Y cyntaf i gyrraedd 51 sy'n ennill. Yn Genova mae hefyd yn cael ei alw'n ciapachinze, "cipia bymtheg", ar ôl ei symudiad enwocaf. Mae'r âs yn werth 1, y cardiau o 2 i 7 yn werth eu rhif, y jac yn 8, y marchog neu'r frenhines yn 9 a'r brenin yn 10. Mewn pecynnau â darnau arian a chwpanau, y darnau arian yw'r diemwntau a'r cwpanau yw'r calonnau.
+hTake: Cipio cardiau
+take1: Tapiwch gerdyn i'w chwarae. Gall gipio:
+takeList: un cerdyn o'r un gwerth ; sawl cerdyn sy'n adio i'w werth ; cardiau sy'n gwneud 15 gydag ef ; y bwrdd cyfan, os ydych chi'n chwarae âs ac nad oes âs ar y bwrdd yn barod
+take2: Os gall cerdyn gipio rhywbeth, rhaid iddo wneud hynny. Os oes mwy nag un ffordd, chi sy'n dewis. Os na all, mae'n aros ar y bwrdd. Scopa yw clirio'r bwrdd, ac mae'n werth 1 pwynt, heblaw gyda cherdyn olaf un y rownd.
+hKnock: Cnocio (bussare)
+knock1: Ar ôl pob deliad, cyn chwarae eich cerdyn cyntaf, edrychwch ar eich tri cherdyn. Tapiwch Bussa! os oes gennych chi:
+knockList: 9 neu lai i gyd: 3 phwynt ; tri cherdyn yr un fath: 10 pwynt
+knock2: Wedyn rydych chi'n chwarae'r tri cherdyn hynny â'u hwynebau i fyny. Gall 7 y calonnau neu 7 y cwpanau, la matta, fod ag unrhyw werth pan fyddwch chi'n cnocio. Chi sy'n dewis y gwerth, ac mae'n ei gadw nes i rywun ei gipio. Yn y cyfrif terfynol mae'n 7 eto. Os anghofiwch chi gnocio, byddwch chi'n colli'r pwyntiau.
+hLuck: Lwc y deliwr
+luck: Os yw'r pedwar cerdyn cyntaf ar y bwrdd yn adio i 15, mae'r deliwr yn eu cymryd ac yn cael 1 pwynt. Os ydyn nhw'n gwneud 30, mae'n cael 2 bwynt. Mae'r matta yn gerdyn gwyllt yma hefyd.
+hCount: Cyfrif y sgôr
+count1: Mae'r cerdyn sgorio yn Eidaleg. Tapiwch unrhyw res arno i gael esboniad yn Gymraeg.
+countList: Carte, y nifer fwyaf o gardiau (21 neu fwy): 1 ; Denari, y nifer fwyaf o ddiemwntau neu ddarnau arian (6 neu fwy): 1 ; Settebello, 7 y diemwntau neu'r darnau arian: 1 ; Primiera, y cerdyn gorau ym mhob siwt, lle mae'r saithau, y chwechau a'r asau gryfaf: 1 ; Piccola, âs, 2 a 3 y diemwntau neu'r darnau arian: 3, ac 1 arall am bob cerdyn sy'n dilyn heb fwlch ; Grande, jac, brenhines neu farchog, a brenin y diemwntau neu'r darnau arian: 5 ; Cappotto, pob un o'r deg diemwnt neu ddarn arian: rydych chi'n ennill y gêm gyfan yn y fan a'r lle
+crIntro: Gêm am ddim a wnaed am hwyl, heb hysbysebion a heb ddim i'w brynu. Mae dyluniadau'r cardiau yn eiddo i'w crewyr ac i'r bobl a'u sganiodd. Diolch iddyn nhw i gyd. Os mai chi biau rhywbeth yma ac rydych chi am ei newid neu ei dynnu, agorwch adroddiad.
+crReport: Rhoi gwybod am gerdyn neu ofyn am ei dynnu
+crBacks: Wedi'u tynnu ar gyfer y gêm hon, pob un wedi'i ysbrydoli gan ei gornel ei hun o'r Eidal. Cafodd y byrddau eu gwneud ar ei chyfer hefyd.
+hRules: Rheolau
+crRules: Yn seiliedig ar ddisgrifiad John McLeod o Cirulla a'r Wicipedia Eidaleg. Daw enwau Genova ar y pwyntiau o sbiro.eu, gwefan am gemau cardiau traddodiadol Liguria.
+hLic: Trwyddedau
+crLic: Cafodd delweddau CC BY-SA eu tocio a'u newid maint, ac mae'r fersiynau hyn yn cael eu rhannu o dan yr un trwyddedau. Ffontiau: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative a Molle, SIL Open Font License.
+back: Yn ôl i'r ddewislen
+changeDeck: Newid y pecyn
+playCard: Chwarae {card}
+bonus: Pwyntiau o scope a chnociau yn y rownd hon
+clearYou: Rydych chi'n clirio'r bwrdd
+clear: Mae {who} yn clirio'r bwrdd
+deal15You: Fe ddelioch chi 15 ar y bwrdd: 1 pwynt
+deal15: Fe ddeliodd {who} 15 ar y bwrdd: 1 pwynt
+deal30You: Fe ddelioch chi 30 ar y bwrdd: 2 bwynt
+deal30: Fe ddeliodd {who} 30 ar y bwrdd: 2 bwynt
+low9You: Mae gennych chi 9 neu lai: 3 phwynt
+low9: Mae gan {who} 9 neu lai: 3 phwynt
+threeYou: Mae gennych chi dri yr un fath: {p} pwynt
+three: Mae gan {who} dri yr un fath: {p} pwynt
+wild: Mae 7 y [calonnau|cwpanau] yn gerdyn gwyllt. Ei werth nawr: {v}
+cappotto: Pob un o'r deg [diemwnt|darn arian]: mae'r gêm ar ben
+mattaAsk: Beth yw gwerth eich matta?
+mattaNote: Bydd gan 7 y [calonnau|cwpanau] y gwerth hwn.
+takeAsk: Beth hoffech chi ei gipio gyda'r cerdyn hwn: {card}?
+same: Yr un gwerth
+adds: Yn gwneud {n}
+makes15: Yn gwneud 15
+scoreCard: Cerdyn sgorio
+explain: {name}: esboniad
+xCap: Y siwt gyfan ar unwaith
+xCap1: Cipiodd un ochr bob un o'r deg [diemwnt|darn arian]. Mae hynny'n ennill y gêm gyfan yn y fan a'r lle, beth bynnag yw'r sgôr.
+xScope: Clirio'r bwrdd
+xScope1: Un pwynt bob tro rydych chi'n clirio'r bwrdd wrth gipio. Dyw cerdyn olaf un y rownd ddim yn cyfrif.
+xScope2: Mae lwc y deliwr yn cyfrif yma hefyd: 1 pwynt os yw'r pedwar cerdyn agoriadol yn gwneud 15, neu 2 os ydyn nhw'n gwneud 30.
+xBus: Cnociau
+xBus1: Pwyntiau am ddeliad lwcus, i'w hawlio gyda Bussa! cyn eich cerdyn cyntaf.
+xBus9: Tri cherdyn sy'n werth 9 neu lai i gyd: 3 phwynt
+xBus10: Tri cherdyn yr un fath: 10 pwynt
+xBus13: Tri cherdyn yr un fath: 10 pwynt, neu 13 os ydyn nhw hefyd yn gwneud 9 neu lai
+xBus2: Gall 7 y [calonnau|cwpanau], la matta, fod ag unrhyw werth. Mae'n cadw'r gwerth rydych chi'n ei roi iddo tra bydd mewn chwarae, ac yn cyfrif fel 7 eto yma.
+xCarte: Y nifer fwyaf o gardiau
+xCarte1: Un pwynt am gipio mwy na hanner y pecyn: 21 cerdyn neu fwy. Os oes gan bob ochr 20, does neb yn sgorio.
+cardsN: Cardiau: {n}
+xDen: Y nifer fwyaf o [ddiemwntau|ddarnau arian]
+xDen1: Un pwynt am gipio 6 neu fwy o'r deg [diemwnt|darn arian]. Os oes gan bob ochr 5, does neb yn sgorio.
+none: Dim
+xSet: Y saith hardd
+xSet1: Un pwynt am gipio 7 y [diemwntau|darnau arian], y cerdyn y mae pawb ei eisiau fwyaf.
+took: Yn y rownd hon: {who}
+xPri: Y pedwar gorau
+xPri1: Un pwynt am y set orau o bedwar cerdyn, un o bob siwt. Mae gan y cardiau eu gwerthoedd eu hunain yma:
+xPri2: Felly'r saithau sydd bwysicaf. Os nad oes gennych chi gerdyn mewn un siwt, allwch chi ddim ei hennill, ac os yw'n gyfartal does neb yn sgorio.
+missing: Un siwt ar goll
+totalN: Cyfanswm: {n}
+xPic: Y rhediad isel
+xPic1: Cipiwch âs, 2 a 3 y [diemwntau|darnau arian] am 3 phwynt. Mae pob cerdyn nesaf yn y rhes yn ychwanegu 1 arall, hyd at y {n} am {n} o bwyntiau. Mae bwlch yn gorffen y rhediad.
+noRun: Dim rhediad
+xGra: Y rhediad uchel
+xGra1: Cipiwch jac, [brenhines|marchog] a brenin y [diemwntau|darnau arian], y tri ohonyn nhw, am 5 pwynt.
+where: Liguria ; Piemonte ; Lombardia ; Toscana ; Veneto a Friuli ; Trieste ; Trentino ; Brescia ; Bergamo ; Emilia a chanolbarth yr Eidal ; Romagna ; Napoli a'r de ; Sisili ; Sardinia
+tables: Ffelt gwyrdd ; Llechen Liguria ; Melfed lliw gwin ; Pren hen dafarn ; Marmor gwyrdd Genova ; Môr Liguria ; Teils terracotta ; Lliain bwrdd trattoria
+b.genovesi: Goleudy Genova ; Teils wedi'u paentio o Genova ; Mosaig cerrig mân Liguria ; Melfed Genova ; Croes San Siôr ; Basil ar gyfer pesto
+b.piemontesi: Clymau Safwy ; Brenin Carreg yr Alpau ; Mole Antonelliana, Torino ; Cnau cyll ar gyfer gianduja ; Cromen San Lorenzo, Torino ; Coffi haenog Torino
+b.milanesi: Yr eglwys gadeiriol ; Y gromen wydr ; Camlesi a phontydd haearn ; Bara Nadolig Milan ; Blodau art nouveau ; Yr hen dramiau melyn
+b.toscane: Lili Fflorens ; Cypreswydd ar y bryniau ; Marmor gwyrdd a gwyn ; Tŵr cam Pisa ; Baneri ras Siena ; Caeau blodau'r haul
+b.trevisane: Ffenestri Gothig Fenis ; Fenis yng ngolau'r lleuad ; Gwydr Murano ; Sicori coch Treviso ; Les Burano ; Mygydau carnifal
+b.triestine: Halberd y ddinas ; Tonnau yn y gwynt ; Y castell gwyn ; Trieste, dinas y coffi ; Regata'r hydref ; Swmac coch ar y Carso
+b.trentine: Y Dolomitau ac edelweiss ; Edelweiss ; Afalau o'r dyffrynnoedd ; Paneli pren cerfiedig ; Gweuwaith y mynydd ; Coed ffynidwydd liw nos
+b.bresciane: Cerfiadau Val Camonica ; Ceir rasio'r 1920au ; Hwyliau a thai lemwn y llyn ; Llawryf i'r Fuddugoliaeth Asgellog ; Swigod Franciacorta ; Bwâu'r Dadeni
+b.bergamasche: Harlecwin, o Bergamo ; Y ddinas uchaf ; Marmor mewnosod y capel ; Y gacen fach enwog ; Y muriau siâp seren ; Pren mewnosod
+b.piacentine: Ffenestr rosyn ; Lilïau glas y dugiaid ; Gwenith o'r gwastadedd ; Yr afon fawr ; Sgwâr gwyn arfbais y ddinas ; Palazzo Gotico
+b.romagnole: Lliain wedi'i brintio â rhwd ; Nenfwd serennog Ravenna ; Ymbarelau traeth ; Cerameg wedi'i phaentio ; Hwyliau lliwgar yr Adriatig ; Pin cert ychen Romagna
+b.napoletane: Vesuvius a'r bae ; Cyrn coch lwcus ; Margherita, wrth gwrs ; Teils cloestr Santa Chiara ; Mwgwd Napoli ; Brwyniaid o'r bae
+b.siciliane: Olwyn cert wedi'i phaentio ; Llwyni lemwn ; Eira, tân a gellyg pigog ; Gellyg pigog ; Y grisiau teils ; Temlau Groegaidd Agrigento
+b.sarde: Adar wedi'u gwehyddu ; Tyrau'r Oes Efydd ; Cwrel coch ; Fflamingos y morlynnoedd ; Botymau ffiligri aur ; Aeron myrtwydd

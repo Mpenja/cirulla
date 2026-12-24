@@ -12,4 +12,4 @@ Rules follow [pagat.com](https://www.pagat.com/fishing/cirulla.html), with house
 
 ## Languages
 
-Twenty-four, one text file each in `src/lang`. To correct a line, edit it there; `npm test` checks that nothing is missing. The Italian score card, the card back names and the makers' credits are the same in every language.
+Thirty-two, one text file each in `src/lang`. To correct a line, edit it there; `npm test` checks that nothing is missing. The Italian score card, the card back names and the makers' credits are the same in every language.
