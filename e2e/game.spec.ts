@@ -21,7 +21,7 @@ for (const n of [2, 4]) test(`play a hand, ${n} players`, async ({ page }) => {
   let first = true, tray = true, kn = true;
   await playHand(page, async i => { if (first && i >= 0) { first = false; await shot(page, `table${n}`); } if (tray && i === -2) { tray = false; await page.waitForTimeout(450); await shot(page, `tray${n}`); } if (kn && i === -1) { kn = false; await shot(page, `knock${n}`); } if (i > 260 && i < 300) await shot(page, `mid${n}`); });
   await page.waitForTimeout(300); await shot(page, `score${n}`);
-  for (const name of ['Sgobbe', 'Boñe', 'Carte', 'Dinæ', 'Settebello', 'Primmea', 'Scâ bassa', 'Scâ erta']) {
+  for (const name of ['Scope', 'Bussate', 'Carte', 'Denari', 'Settebello', 'Primiera', 'Piccola', 'Grande']) {
     await page.locator('.ex', { hasText: name }).click(); await expect(page.locator('.excard h2')).toHaveText(name); await page.waitForTimeout(250); await shot(page, `ex-${name.normalize('NFD').replace(/[^a-z]/gi, '')}${n}`);
     await page.getByRole('button', { name: 'Got it' }).click(); await expect(page.locator('.excard')).toHaveCount(0);
   }
