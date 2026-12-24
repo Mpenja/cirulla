@@ -1,5 +1,6 @@
 import '@fontsource/bodoni-moda/600.css'; import '@fontsource/bodoni-moda/600-italic.css'; import '@fontsource/bodoni-moda/700-italic.css';
 import '@fontsource/cinzel-decorative/latin-900.css';
+import '@fontsource/molle/latin-400-italic.css';
 import './style.css';
 import { choose, type Level } from './ai';
 import { DEFAULT_RULES, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, type Card, type Rules, type SideScore, type State } from './engine';
@@ -52,8 +53,8 @@ function title(): HTMLElement {
   return h('h1', { class: 'mark', 'aria-label': 'Cirulla' }, svg('0 0 360 168', `
     <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#fff3c9"/><stop offset=".6" stop-color="#e4b554"/><stop offset="1" stop-color="#b98327"/></linearGradient></defs>
     <g class="word">${word(6, 'fill="#06180f" opacity=".45"')}${word(2.5, 'fill="#4a1512"')}${word(0, 'fill="url(#gold)"')}</g>
-    <g stroke="#3a2408" stroke-width="1.600" stroke-linejoin="round"><path d="M80 128L48 136L60 142L52 154L92 148zM280 128L312 136L300 142L308 154L268 148z" fill="#c08f2c"/><path d="M72 118H288V144H72z" fill="#f1cd68"/></g>
-    <text class="motto" x="180" y="137.500" text-anchor="middle" fill="#3a2408">Ciapachinze!</text>`));
+    <g stroke="#3a2408" stroke-width="1.600" stroke-linejoin="round"><path d="M80 128L48 136L60 142L52 154L92 148zM280 128L312 136L300 142L308 154L268 148z" fill="#c08f2c"/><path d="M72 116H288V145H72z" fill="#f1cd68"/></g>
+    <text class="motto" x="180" y="137" text-anchor="middle" fill="#3a2408">Ciapachinze!</text>`));
 }
 
 function home() {
@@ -132,7 +133,7 @@ function credits() {
     links([['Report a card or ask for removal', 'https://github.com/Mpenja/cirulla/issues']]),
     ...DECKS.flatMap(d => [h('h2', { class: 'serif' }, d.name), h('p', {}, d.credit), links(d.links)]),
     h('h2', { class: 'serif' }, 'Rules'), h('p', {}, 'Based on John McLeod\'s description of Cirulla and the Italian Wikipedia.'), links([['pagat.com', 'https://www.pagat.com/fishing/cirulla.html'], ['Wikipedia', 'https://it.wikipedia.org/wiki/Cirulla']]),
-    h('h2', { class: 'serif' }, 'Licences'), h('p', {}, 'Images under CC BY-SA were cropped and resized, and these versions are shared under the same licences. Typefaces: Bodoni Moda and Cinzel Decorative, SIL Open Font License.'),
+    h('h2', { class: 'serif' }, 'Licences'), h('p', {}, 'Images under CC BY-SA were cropped and resized, and these versions are shared under the same licences. Typefaces: Bodoni Moda, Cinzel Decorative and Molle, SIL Open Font License.'),
     links([['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], ['Open Font License', 'https://openfontlicense.org/']]));
 }
 
