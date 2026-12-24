@@ -57,6 +57,10 @@ describe('scoring', () => {
     const [a, b] = scoreHand(s);
     expect(a.total).toBe(3 + 1 + 1 + 1 + 3 + 5); expect(b.total).toBe(1);
   });
+  test('knocks are counted apart from sweeps, and once only', () => {
+    const s = at({ hands: [cs('d1 c2 s3'), cs('b8 b9 b10')], table: cs('s10') }); knock(s, 0); s.scope[0]! += 2; s.piles = [[], []];
+    const [a] = scoreHand(s); expect([a.knocks, a.scope, a.total]).toEqual([3, 2, 5]);
+  });
   test('all the diamonds wins at once', () => {
     const s = at({ hands: [cs('d10 s2 s3'), cs('b8 b9 b10')], table: cs('s10 c4') }); s.piles = [cs('d1 d2 d3 d4 d5 d6 d7 d8 d9'), []];
     expect(play(s, card('d10'), cs('s10')).cappotto).toBe(0); expect(finishHand(s)).toBe(0); expect(s.phase).toBe('gameOver');
@@ -85,7 +89,7 @@ describe('whole matches', () => {
     for (let g = 0; g < 60; g++) {
       const s = newMatch(2, R, r, g % 2); takeOpening(s);
       while (s.phase === 'play') { knock(s, s.turn); const m = choose(s, s.turn ? 'hard' : 'easy', r, 16); play(s, m.card, m.take); }
-      const [a, b] = scoreHand(s); diff += b.total - b.scope * 0 - a.total;
+      const [a, b] = scoreHand(s); diff += b.total - a.total;
     }
     console.log('hard minus easy per hand', diff / 60); expect(diff).toBeGreaterThan(0);
     const s = newMatch(2, R, r), g = guessHidden(s, 0, r);

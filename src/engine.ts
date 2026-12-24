@@ -25,6 +25,7 @@ export interface State {
   stock: Card[]; hands: Card[][]; table: Card[];
   piles: Card[][];         // one per side
   scope: number[];         // one per side: sweeps, knocks and dealer bonuses this hand
+  knocks: number[];        // one per side: how many of those points came from knocking
   shown: boolean[];        // seats whose cards are face up after a knock
   canKnock: boolean[];     // seats still waiting for their first turn of this deal
   lastTaker: number;       // seat, or -1
@@ -86,7 +87,7 @@ export function captures(table: Card[], c: Card): Card[][] {
 
 export function newMatch(n: 2 | 4, rules: Rules, rng: () => number, dealer = Math.floor(rng() * n)): State {
   const s: State = {
-    n, rules: { ...rules }, dealer, turn: 0, stock: [], hands: [], table: [], piles: [[], []], scope: [0, 0],
+    n, rules: { ...rules }, dealer, turn: 0, stock: [], hands: [], table: [], piles: [[], []], scope: [0, 0], knocks: [0, 0],
     shown: [], canKnock: [], lastTaker: -1, totals: [0, 0], handNo: 0, phase: 'play',
   };
   startHand(s, rng);
@@ -96,7 +97,7 @@ export function newMatch(n: 2 | 4, rules: Rules, rng: () => number, dealer = Mat
 /** Shuffles and deals. Returns how many times the cards were thrown in for two or more aces on the table. */
 export function startHand(s: State, rng: () => number): number {
   let redeals = 0;
-  s.handNo++; s.piles = [[], []]; s.scope = [0, 0]; s.lastTaker = -1; s.phase = 'play';
+  s.handNo++; s.piles = [[], []]; s.scope = [0, 0]; s.knocks = [0, 0]; s.lastTaker = -1; s.phase = 'play';
   for (;;) {
     s.stock = shuffled(rng);
     dealThree(s);
@@ -128,7 +129,7 @@ export function knock(s: State, seat: number): Knock | null {
   if (seat !== s.turn || !s.canKnock[seat]) return null;
   const k = knockFor(s.hands[seat]!, s.rules);
   if (!k) return null;
-  s.scope[sideOf(s, seat)]! += k.points; s.shown[seat] = true; s.canKnock[seat] = false;
+  s.scope[sideOf(s, seat)]! += k.points; s.knocks[sideOf(s, seat)]! += k.points; s.shown[seat] = true; s.canKnock[seat] = false;
   return k;
 }
 
@@ -161,6 +162,8 @@ export function play(s: State, c: Card, take: Card[] = []): Played {
 }
 
 export const PRIMIERA = [0, 16, 12, 13, 14, 15, 18, 21, 10, 10, 10];
+/** The strongest card in each suit, or null where the suit is missing. */
+export const bestFour = (pile: Card[]) => [0, 1, 2, 3].map(i => pile.filter(c => suitIx(c) === i).sort((a, b) => PRIMIERA[rank(b)]! - PRIMIERA[rank(a)]!)[0] ?? null);
 export function primiera(pile: Card[]): number | null {
   let t = 0;
   for (let i = 0; i < 4; i++) {
@@ -177,18 +180,18 @@ export function piccola(pile: Card[], rules: Rules): number {
 }
 export const grande = (pile: Card[]) => ([7, 8, 9].every(c => pile.includes(c)) ? 5 : 0);
 
-export interface SideScore { scope: number; cards: number; cardsPt: number; diamonds: number; diamondsPt: number; settebello: number; primiera: number | null; primieraPt: number; piccola: number; grande: number; total: number; cappotto: boolean }
+export interface SideScore { scope: number; knocks: number; cards: number; cardsPt: number; diamonds: number; diamondsPt: number; settebello: number; primiera: number | null; primieraPt: number; piccola: number; grande: number; total: number; cappotto: boolean }
 export function scoreHand(s: State): [SideScore, SideScore] {
   const prim = s.piles.map(primiera);
   const one = (p: 0 | 1): SideScore => {
     const mine = s.piles[p]!, q = 1 - p, dia = mine.filter(isDiamond).length;
     const a = prim[p] ?? null, b = prim[q] ?? null;
     const r = {
-      scope: s.scope[p]!, cards: mine.length, cardsPt: mine.length > 20 ? 1 : 0, diamonds: dia, diamondsPt: dia > 5 ? 1 : 0,
+      scope: s.scope[p]! - s.knocks[p]!, knocks: s.knocks[p]!, cards: mine.length, cardsPt: mine.length > 20 ? 1 : 0, diamonds: dia, diamondsPt: dia > 5 ? 1 : 0,
       settebello: mine.includes(SETTEBELLO) ? 1 : 0, primiera: a, primieraPt: a !== null && (b === null || a > b) ? 1 : 0,
       piccola: piccola(mine, s.rules), grande: grande(mine), total: 0, cappotto: dia === 10,
     };
-    r.total = r.scope + r.cardsPt + r.diamondsPt + r.settebello + r.primieraPt + r.piccola + r.grande;
+    r.total = r.scope + r.knocks + r.cardsPt + r.diamondsPt + r.settebello + r.primieraPt + r.piccola + r.grande;
     return r;
   };
   return [one(0), one(1)];
@@ -207,5 +210,5 @@ export function finishHand(s: State): number {
 
 export const clone = (s: State): State => ({
   ...s, stock: s.stock.slice(), hands: s.hands.map(h => h.slice()), table: s.table.slice(), piles: s.piles.map(p => p.slice()),
-  scope: s.scope.slice(), shown: s.shown.slice(), canKnock: s.canKnock.slice(), totals: s.totals.slice(),
+  scope: s.scope.slice(), knocks: s.knocks.slice(), shown: s.shown.slice(), canKnock: s.canKnock.slice(), totals: s.totals.slice(),
 });
