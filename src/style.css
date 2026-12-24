@@ -74,7 +74,7 @@ button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 .mark { margin: 1vh auto 0; width: min(100%, 60vh); } .mark svg { display: block; width: 100%; overflow: visible; }
 .mark .word text { font: 900 98px "Elsie Swash Caps", "Bodoni Moda", Didot, serif; stroke-linejoin: round; } .mark .motto { font: italic 700 17px "Bodoni Moda", Didot, serif; letter-spacing: .5px; }
 .home > div:first-child { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } .home > div:last-child { flex: none; } .mark { flex: none; }
-.fan { position: relative; flex: 1 1 0; min-height: 84px; max-height: 290px; margin: 8px 0; width: 100%; }
+.fan { position: relative; flex: 1 1 0; min-height: 84px; max-height: min(290px, 59vw); margin: auto 0; width: 100%; }
 .fan img { position: absolute; left: 50%; bottom: 19%; height: 76%; border-radius: 7px; background: #fbf8f0; box-shadow: 0 3px 12px rgba(0,0,0,.45); transform-origin: 50% 150%; }
 .home .seg { background: var(--tile); border-radius: 10px; padding: 4px; margin: 0 0 10px; box-shadow: inset 0 0 0 1px rgba(216,178,90,.55); }
 .home .seg button { border-radius: 7px; min-height: 44px; font-size: 16px; }
