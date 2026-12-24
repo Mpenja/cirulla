@@ -340,24 +340,24 @@ function results() {
   const both = (f: (i: 0 | 1) => Kid[]) => ([0, 1] as const).map(i => h('div', { class: 'side' }, h('b', {}, en[i]!), ...f(i)));
   const text = (t: string) => h('span', {}, t);
   const runTop = s.rules.piccolaTo7 ? 7 : 6;
-  const row = (name: string, meaning: string, x: number, y: number, explain: () => Kid[], dx = '', dy = '') => h('tr', { class: 'ex', on: () => explainer(name, meaning, explain()) },
+  const row = (name: string, zena: string, meaning: string, x: number, y: number, explain: () => Kid[], dx = '', dy = '') => h('tr', { class: 'ex', on: () => explainer(name, zena, meaning, explain()) },
     h('td', {}, h('button', { 'aria-label': `${name}: explain in English` }, name)), h('td', { class: 'pt' }, String(x), dx ? h('small', {}, dx) : null), h('td', { class: 'pt' }, String(y), dy ? h('small', {}, dy) : null));
   const title = winner < 0 ? `Mano ${s.handNo}` : winner === 0 ? (s.n === 2 ? 'Hai vinto!' : 'Avete vinto!') : (s.n === 2 ? `Vince ${them}` : 'Vincono loro');
   const e = h('section', { class: 'sheet points', role: 'dialog', 'aria-label': 'Score' }, h('header', {}, h('h1', { class: 'serif' }, title)),
     h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, us), h('th', {}, them))), h('tbody', {},
-      a.cappotto || b.cappotto ? row('Cappotto', 'A clean sweep of the suit. In Genoese, cappòtto', 0, 0, () => [h('p', {}, `One side took all ten ${suit}. That wins the whole game on the spot, whatever the score.`)], a.cappotto ? '★' : '', b.cappotto ? '★' : '') : null,
-      row('Scope', 'Sweeps. In Genoese, sgobbe', a.scope, b.scope, () => [h('p', {}, 'One point each time you clear the table with a capture. The very last card of the hand doesn\'t count.'), h('p', {}, 'The dealer\'s luck goes here too: 1 point if the four opening cards make 15, or 2 if they make 30.')]),
-      row('Bussate', 'Knocks. In Genoese, boñe', a.knocks, b.knocks, () => [h('p', {}, 'Points for a lucky deal, claimed with Bussa! before your first card.'),
-        h('ul', {}, h('li', {}, 'Three cards worth 9 or less in total: 3 points. In Genoese, barsega'), h('li', {}, `Three of a kind: 10 points${s.rules.stackKnocks ? ', or 13 if they also total 9 or less' : ''}. In Genoese, barsegon`)), h('p', {}, `The ${seven}, la matta, can stand for any value. It keeps the value you give it while it is in play, then counts as a 7 again here.`)]),
-      row('Carte', 'Cards', a.cardsPt, b.cardsPt, () => [h('p', {}, 'One point for taking more than half the deck: 21 cards or more. At 20 each, nobody scores.'), ...both(i => [text(`${sc[i].cards} cards`)])], String(a.cards), String(b.cards)),
-      row('Denari', `${d.french ? 'Diamonds' : 'Coins'}. In Genoese, dinæ`, a.diamondsPt, b.diamondsPt, () => [h('p', {}, `One point for taking 6 or more of the ten ${suit}. At 5 each, nobody scores.`), ...both(i => [dia[i]!.length ? minis(dia[i]!) : text('None')])], String(a.diamonds), String(b.diamonds)),
-      row('Settebello', 'The beautiful seven', a.settebello, b.settebello, () => [h('p', {}, `One point for taking the 7 of ${suit}, the most wanted card in the deck.`), minis([6]), h('p', {}, a.settebello ? `${en[0]} took it this hand.` : `${en[1]} took it this hand.`)]),
-      row('Primiera', 'The best four. In Genoese, primmea', a.primieraPt, b.primieraPt, () => [h('p', {}, 'One point for the best set of four cards, one from each suit. It has its own card values:'),
+      a.cappotto || b.cappotto ? row('Cappotto', 'cappòtto', 'A clean sweep of the suit', 0, 0, () => [h('p', {}, `One side took all ten ${suit}. That wins the whole game on the spot, whatever the score.`)], a.cappotto ? '★' : '', b.cappotto ? '★' : '') : null,
+      row('Scope', 'sgobbe', 'Sweeps', a.scope, b.scope, () => [h('p', {}, 'One point each time you clear the table with a capture. The very last card of the hand doesn\'t count.'), h('p', {}, 'The dealer\'s luck goes here too: 1 point if the four opening cards make 15, or 2 if they make 30.')]),
+      row('Bussate', 'boñe', 'Knocks', a.knocks, b.knocks, () => [h('p', {}, 'Points for a lucky deal, claimed with Bussa! before your first card.'),
+        h('ul', {}, h('li', {}, 'Three cards worth 9 or less in total: 3 points (genovese: ', h('i', { lang: 'lij' }, 'barsega'), ')'), h('li', {}, `Three of a kind: 10 points${s.rules.stackKnocks ? ', or 13 if they also total 9 or less' : ''} (genovese: `, h('i', { lang: 'lij' }, 'barsegon'), ')')), h('p', {}, `The ${seven}, la matta, can stand for any value. It keeps the value you give it while it is in play, then counts as a 7 again here.`)]),
+      row('Carte', 'carte', 'Most cards', a.cardsPt, b.cardsPt, () => [h('p', {}, 'One point for taking more than half the deck: 21 cards or more. At 20 each, nobody scores.'), ...both(i => [text(`${sc[i].cards} cards`)])], String(a.cards), String(b.cards)),
+      row('Denari', 'dinæ', d.french ? 'Most diamonds' : 'Most coins', a.diamondsPt, b.diamondsPt, () => [h('p', {}, `One point for taking 6 or more of the ten ${suit}. At 5 each, nobody scores.`), ...both(i => [dia[i]!.length ? minis(dia[i]!) : text('None')])], String(a.diamonds), String(b.diamonds)),
+      row('Settebello', 'settebello', 'The beautiful seven', a.settebello, b.settebello, () => [h('p', {}, `One point for taking the 7 of ${suit}, the most wanted card in the deck.`), minis([6]), h('p', {}, a.settebello ? `${en[0]} took it this hand.` : `${en[1]} took it this hand.`)]),
+      row('Primiera', 'primmea', 'The best four', a.primieraPt, b.primieraPt, () => [h('p', {}, 'One point for the best set of four cards, one from each suit. It has its own card values:'),
         h('p', { class: 'vals' }, `7 is ${PRIMIERA[7]}, 6 is ${PRIMIERA[6]}, ace is ${PRIMIERA[1]}, 5 is ${PRIMIERA[5]}, 4 is ${PRIMIERA[4]}, 3 is ${PRIMIERA[3]}, 2 is ${PRIMIERA[2]}, and jack, ${nine} and king are ${PRIMIERA[8]}.`),
         h('p', {}, 'So sevens matter most. If you have no card in one suit, you can\'t win it, and a tie scores nothing.'),
         ...both(i => [minis(bestFour(s.piles[i]!)), text(sc[i].primiera === null ? 'Missing a suit' : `Total ${sc[i].primiera}`)])], a.primiera === null ? '–' : String(a.primiera), b.primiera === null ? '–' : String(b.primiera)),
-      row('Piccola', 'The low run. In Genoese, scâ bassa', a.piccola, b.piccola, () => [h('p', {}, `Take the ace, 2 and 3 of ${suit} for 3 points. Each next card in the row adds 1 more, up to the ${runTop} for ${runTop} points. A gap ends the run.`), ...both(i => { const p = sc[i].piccola; return [p ? minis(dia[i]!.slice(0, p)) : text('No run')]; })]),
-      row('Grande', 'The high run. In Genoese, scâ erta', a.grande, b.grande, () => [h('p', {}, `Take the jack, ${nine} and king of ${suit}, all three, for 5 points.`), minis([7, 8, 9]), ...both(i => [text(`${dia[i]!.filter(c => c >= 7).length} of the 3`)])]),
+      row('Piccola', 'scâ bassa', 'The low run', a.piccola, b.piccola, () => [h('p', {}, `Take the ace, 2 and 3 of ${suit} for 3 points. Each next card in the row adds 1 more, up to the ${runTop} for ${runTop} points. A gap ends the run.`), ...both(i => { const p = sc[i].piccola; return [p ? minis(dia[i]!.slice(0, p)) : text('No run')]; })]),
+      row('Grande', 'scâ erta', 'The high run', a.grande, b.grande, () => [h('p', {}, `Take the jack, ${nine} and king of ${suit}, all three, for 5 points.`), minis([7, 8, 9]), ...both(i => [text(`${dia[i]!.filter(c => c >= 7).length} of the 3`)])]),
       h('tr', { class: 'sum' }, h('td', {}, 'Totale'), h('td', {}, String(a.total)), h('td', {}, String(b.total))))),
     h('div', { class: 'race' }, ...[us, them].flatMap((n, i) => { const t = s.totals[i]!, bar = h('i'); bar.style.width = `${Math.min(100, t / s.rules.target * 100)}%`; return [h('div', {}, h('span', { style: 'all:unset' }, n!), h('span', { style: 'all:unset' }, `${t} / ${s.rules.target}`)), h('span', { class: i ? 'them' : '' }, bar)]; })),
     h('button', { class: 'big', 'data-next': '1', on: () => {
@@ -368,12 +368,12 @@ function results() {
     h('button', { class: 'big alt', on: home }, 'Menu'));
   app.append(e);
 }
-function explainer(name: string, meaning: string, body: Kid[]) {
+function explainer(name: string, zena: string, meaning: string, body: Kid[]) {
   const back = document.activeElement as HTMLElement | null;
   const close = () => { veil.remove(); removeEventListener('keydown', esc); back?.focus?.({ preventScroll: true }); };
   const esc = (ev: KeyboardEvent) => { if (ev.key === 'Escape') close(); };
   const ok = h('button', { class: 'big', on: close }, 'Got it');
-  const box = h('div', { class: 'excard', role: 'dialog', 'aria-modal': 'true', 'aria-label': name }, h('h2', { class: 'serif' }, name), h('p', { class: 'mean' }, meaning), ...body, ok);
+  const box = h('div', { class: 'excard', role: 'dialog', 'aria-modal': 'true', 'aria-label': name }, h('h2', { class: 'serif' }, name), h('p', { class: 'zena' }, 'genovese: ', h('i', { lang: 'lij' }, zena)), h('p', { class: 'mean' }, meaning), ...body, ok);
   const veil = h('div', { class: 'veil' }, box);
   veil.addEventListener('click', ev => { if (ev.target === veil) close(); });
   addEventListener('keydown', esc); app.append(veil); ok.focus({ preventScroll: true });
