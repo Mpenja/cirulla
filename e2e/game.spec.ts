@@ -35,10 +35,10 @@ test('sheets, decks and offline', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Decks' }).click(); await page.waitForTimeout(700); await shot(page, 'decks');
   await page.locator('[data-deck=trevisane]').click(); await page.waitForTimeout(400); await shot(page, 'home-trevisane');
   for (const s of ['How to play', 'Options', 'Credits']) { await page.getByRole('button', { name: s }).click(); await shot(page, s.replace(/ /g, '')); await page.getByRole('button', { name: 'Done' }).click(); }
-  await page.getByRole('button', { name: 'Options' }).click(); await page.locator('[data-back=arlecchino]').click(); await expect(page.locator('[data-back=arlecchino]')).toHaveAttribute('aria-pressed', 'true');
-  await shot(page, 'options-backs'); await page.getByRole('button', { name: 'Done' }).click();
+  await page.getByRole('button', { name: 'Options' }).click(); await page.locator('[data-back=gondola]').click(); await expect(page.locator('[data-back=gondola]')).toHaveAttribute('aria-pressed', 'true');
+  await shot(page, 'options-backs'); await page.getByRole('button', { name: /Backs for every deck/ }).click(); await expect(page.locator('.sheet').last().locator('[data-back]')).toHaveCount(84); await page.waitForTimeout(800); await shot(page, 'all-backs'); await page.getByRole('button', { name: 'Done' }).last().click(); if (await page.getByRole('button', { name: 'Done' }).count()) await page.getByRole('button', { name: 'Done' }).click();
   await context.setOffline(true); await page.reload();
   await page.getByRole('button', { name: 'New game' }).click(); await page.waitForSelector('.card.mine:not(.wait)', { timeout: 30_000 }); await page.waitForTimeout(600); await shot(page, 'table-trevisane');
   expect(await page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>('.card img')].every(i => i.naturalWidth > 0))).toBe(true);
-  expect(await page.evaluate(async () => { const u = getComputedStyle(document.querySelector('.card .bk')!).backgroundImage.slice(5, -2); const i = new Image(); i.src = u; await i.decode(); return u.includes('arlecchino') && i.naturalWidth > 0; })).toBe(true);
+  expect(await page.evaluate(async () => { const u = getComputedStyle(document.querySelector('.card .bk')!).backgroundImage.slice(5, -2); const i = new Image(); i.src = u; await i.decode(); return u.includes('gondola') && i.naturalWidth > 0; })).toBe(true);
 });

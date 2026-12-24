@@ -4,15 +4,16 @@ import '@fontsource/molle/latin-400-italic.css';
 import './style.css';
 import { choose, declareMatta, type Level } from './ai';
 import { DEFAULT_RULES, MATTA, PRIMIERA, bestFour, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, value, type Card, type Knock, type Rules, type SideScore, type State } from './engine';
-import { BACKS, DECKS, backFor, backUrl, cardName, cardUrl, deckById } from './decks';
+import { BACKS, backFor, backUrl } from './backs';
+import { DECKS, cardName, cardUrl, deckById } from './decks';
 import { setSound, sfx, unlock } from './sound';
 
-interface Settings { deck: string; back: string; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: 'verde' | 'ardesia' | 'vino'; fast: boolean }
+interface Settings { deck: string; backs: Record<string, string>; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: 'verde' | 'ardesia' | 'vino'; fast: boolean }
 interface Saved { s: State; opening: boolean; result: { sc: [SideScore, SideScore]; winner: number } | null; level: Level }
 const load = <T,>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? 'null') as T; } catch { return null; } };
 const store = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: play on without saving */ } };
 const got = load<Partial<Settings>>('cirulla:settings') ?? {};
-const set: Settings = { deck: 'genovesi', back: 'match', level: 'hard', n: 2, sound: true, table: 'verde', fast: false, ...got, rules: { ...DEFAULT_RULES, ...got.rules } };
+const set: Settings = { deck: 'genovesi', backs: {}, level: 'hard', n: 2, sound: true, table: 'verde', fast: false, ...got, rules: { ...DEFAULT_RULES, ...got.rules } };
 const app = document.getElementById('app')!;
 let game: Saved | null = load<Saved>('cirulla:game');
 if (game) { game.s.matta ??= 0; game.s.knocks ??= [0, 0]; game.result?.sc.forEach(x => { x.knocks ??= 0; }); } // games saved by older versions
@@ -91,20 +92,26 @@ function sheet(title: string, ...kids: Kid[]) {
   app.append(e); return e;
 }
 const backImg = (id: string, aspect = 0.62) => { const i = h('img', { class: 'bkimg', src: backUrl(id), alt: '', loading: 'lazy', draggable: 'false' }); i.style.aspectRatio = String(aspect); return i; };
-function backPicker() {
-  const box = h('div', { class: 'backs', role: 'group', 'aria-label': 'Card backs' });
-  for (const b of [{ id: 'match', name: 'Match the deck', note: 'Changes with each deck' }, ...BACKS]) box.append(h('button', { 'aria-pressed': set.back === b.id, 'data-back': b.id, on: () => {
-    set.back = b.id; apply(); box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.back === b.id)));
-  } }, backImg(backFor(b.id, set.deck)), h('b', {}, b.name), h('small', {}, b.note)));
+/** The six backs of one deck. Each deck remembers its own choice. */
+function backPicker(deck: string) {
+  const d = deckById(deck), box = h('div', { class: 'backs', role: 'group', 'aria-label': `Card backs for ${d.name}` });
+  for (const b of BACKS[deck]!) box.append(h('button', { 'aria-pressed': backFor(set.backs, deck) === b.id, 'data-back': b.id, on: () => {
+    set.backs[deck] = b.id; apply(); box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.back === b.id)));
+  } }, backImg(b.id, d.aspect), h('b', {}, b.name), h('small', {}, b.note)));
   requestAnimationFrame(() => { const on = box.querySelector<HTMLElement>('[aria-pressed=true]'); if (on) box.scrollLeft = on.offsetLeft - 60; });
   return box;
+}
+function allBacks() {
+  const mine = [deckById(set.deck), ...DECKS.filter(d => d.id !== set.deck)];
+  sheet('Card backs', h('p', {}, 'Six for every deck, each from its own part of Italy. Every deck remembers the one you pick.'),
+    ...mine.flatMap(d => [h('h2', { class: 'serif' }, d.name, h('small', { class: 'where' }, d.where)), backPicker(d.id)]));
 }
 function decks() {
   const list = h('div');
   const e = sheet('Decks', list);
   DECKS.forEach(d => list.append(h('button', { class: 'deck', 'aria-pressed': d.id === set.deck, 'data-deck': d.id, on: () => {
     set.deck = d.id; apply(); e.remove(); if (screen === 'home') home(); else { buildCards(); layout(); }
-  } }, h('span', { class: 'n' }, h('b', { class: 'serif' }, d.name), h('small', {}, d.where)), h('span', { class: 'p' }, backImg(d.back, d.aspect), ...['c1', 's9', 'b10'].map(id => { const i = img(id, d.id); i.setAttribute('loading', 'lazy'); return i; })))));
+  } }, h('span', { class: 'n' }, h('b', { class: 'serif' }, d.name), h('small', {}, d.where)), h('span', { class: 'p' }, backImg(backFor(set.backs, d.id), d.aspect), ...['c1', 's9', 'b10'].map(id => { const i = img(id, d.id); i.setAttribute('loading', 'lazy'); return i; })))));
 }
 function toggle(label: string, note: string, cur: boolean, f: (v: boolean) => void) {
   const b = h('button', { class: 'row', role: 'switch', 'aria-checked': cur, on: () => { cur = !cur; b.setAttribute('aria-checked', String(cur)); f(cur); apply(); } }, h('span', {}, label, h('small', {}, note)), h('span', { class: 'sw' }));
@@ -114,7 +121,8 @@ function options() {
   sheet('Options',
     h('h2', { class: 'serif' }, 'Table'),
     seg('Table', [['Green felt', 'verde'], ['Slate', 'ardesia'], ['Wine', 'vino']] as [string, Settings['table']][], set.table, v => { set.table = v; }),
-    h('h2', { class: 'serif' }, 'Card backs'), backPicker(),
+    h('h2', { class: 'serif' }, `Card backs: ${deckById(set.deck).name}`), backPicker(set.deck),
+    h('button', { class: 'row', on: allBacks }, h('span', {}, 'Backs for every deck', h('small', {}, 'Six each, from all over Italy')), h('span', { class: 'go' }, '›')),
     h('h2', { class: 'serif' }, 'Play'),
     toggle('Sound', 'Cards, knocks and scope', set.sound, v => { set.sound = v; unlock(); }),
     toggle('Faster play', 'Shorter pauses between turns', set.fast, v => { set.fast = v; }),
@@ -165,7 +173,7 @@ function table(fresh: boolean) {
 }
 function buildCards() {
   board.querySelectorAll('.card,.tag').forEach(e => e.remove());
-  board.style.setProperty('--back', `url("${backUrl(backFor(set.back, set.deck))}")`);
+  board.style.setProperty('--back', `url("${backUrl(backFor(set.backs, set.deck))}")`);
   els = Array.from({ length: 40 }, (_, c) => {
     const e = h('div', { class: 'card', 'data-card': cardId(c), on: () => tap(c) }, h('div', { class: 'bk' }), img(cardId(c)), c === MATTA ? h('i', { class: 'val' }) : null); board.append(e); return e;
   });
