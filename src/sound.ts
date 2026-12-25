@@ -39,15 +39,15 @@ function samples(make: (rate: number) => Float32Array<ArrayBuffer>, at: number, 
   const d = make(ctx.sampleRate), b = ctx.createBuffer(1, d.length, ctx.sampleRate), s = ctx.createBufferSource(), g = ctx.createGain();
   b.copyToChannel(d, 0); s.buffer = b; g.gain.value = vol; s.connect(g).connect(ctx.destination); s.start(ctx.currentTime + at);
 }
-/** A card slapped flat on the table: a sharp paper snap, the slap of the card, and a low knock from the wood. `pitch` shifts it a little so no two are alike. */
+/** A card slapped flat on the table: mostly the thud of the wood, with a soft pat of paper on top. The thud sits above 200 Hz, where a phone speaker can still play it. `pitch` shifts it a little so no two are alike. */
 export function slap(rate: number, pitch = 1): Float32Array<ArrayBuffer> {
   const d = new Float32Array(Math.ceil(rate * 0.16)); let low = 0, band = 0, last = 0, phase = 0;
-  const f = 2 * Math.sin(Math.PI * 1150 * pitch / rate);
+  const f = 2 * Math.sin(Math.PI * 620 * pitch / rate);
   for (let i = 0; i < d.length; i++) {
-    const t = i / rate, w = Math.random() * 2 - 1, rise = Math.min(1, t / 0.0008);
+    const t = i / rate, w = Math.random() * 2 - 1, rise = Math.min(1, t / 0.002);
     low += f * band; band += f * (w - low - 0.9 * band);
-    phase += 2 * Math.PI * pitch * (210 + 230 * Math.exp(-t / 0.012)) / rate;
-    d[i] = rise * ((w - last) * 0.6 * Math.exp(-t / 0.0035) + band * 1.9 * Math.exp(-t / 0.02) + Math.sin(phase) * 0.42 * Math.exp(-t / 0.028)) * Math.min(1, (0.16 - t) / 0.02);
+    phase += 2 * Math.PI * pitch * (215 + 150 * Math.exp(-t / 0.012)) / rate;
+    d[i] = rise * ((w - last) * 0.2 * Math.exp(-t / 0.003) + band * 2.2 * Math.exp(-t / 0.024) + (Math.sin(phase) + 0.35 * Math.sin(2 * phase)) * 0.5 * Math.exp(-t / 0.032)) * Math.min(1, (0.16 - t) / 0.02);
     last = w;
   }
   const peak = d.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1; return d.map(v => v / peak);
@@ -56,7 +56,7 @@ const chime = (at: number, vol: number) => [523, 659, 784].forEach((f, i) => ton
 const on = () => soundOn && ctx?.state === 'running';
 export const sfx = {
   /** Waits for the card to arrive. */
-  card() { if (on()) samples(r => slap(r, 0.92 + Math.random() * 0.16), 0.13, 0.55); },
+  card() { if (on()) samples(r => slap(r, 0.92 + Math.random() * 0.16), 0.13, 0.4); },
   take() { if (on()) { noise(0, 0.09, 1500, 0.4); noise(0.06, 0.09, 1900, 0.35); } },
   deal(n: number) { if (on()) for (let i = 0; i < n; i++) noise(i * 0.07, 0.05, 3000, 0.3); },
   knock() { if (on()) for (const t of [0, 0.17]) { tone(t, 190, 70, 0.13, 0.8); noise(t, 0.04, 700, 0.8); } },
