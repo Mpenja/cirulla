@@ -375,7 +375,7 @@ async function endHand() {
   const me = run, s = game!.s; busy = true; layout();
   const sc = scoreHand(s), capp = sc[0].cappotto || sc[1].cappotto;
   const winner = finishHand(s); game!.result = { sc, winner }; save();
-  if (capp) { sfx.win(); await say('Cappotto!', t('cappotto'), 2400); } else await wait(500);
+  if (capp) { sfx.scopa(); await say('Cappotto!', t('cappotto'), 2400); } else await wait(500);
   if (me === run) results();
 }
 /** The score card is in Italian. Tapping a row explains it in English and gives the Genoese name (from sbiro.eu). */
