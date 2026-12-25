@@ -58,6 +58,7 @@ knockList: 9 o meno in totale: 3 punti ; un tris: 10 punti
 knock2: Giocherai poi quelle tre carte scoperte. Il 7 di cuori o di coppe, la matta, può assumere qualsiasi valore quando bussi. Il valore lo scegli tu e resta quello finché qualcuno non la prende. Nel conteggio finale torna a essere un 7. Se ti dimentichi di bussare, perdi i punti.
 hLuck: La fortuna del mazziere
 luck: Se le prime quattro carte in tavola sommano 15, il mazziere le prende e fa 1 punto. Se fanno 30, i punti sono 2. Anche qui la matta vale quello che serve.
+monte: Se tra quelle prime quattro carte ci sono due o più assi, è una smazzata a monte: lo stesso mazziere rimescola e ridà le carte.
 hCount: Il conteggio
 count1: Tocca una riga qualsiasi del segnapunti per leggere la spiegazione.
 countList: Carte, chi ne ha di più (21 o più): 1 ; Denari, la maggioranza di quadri o denari (6 o più): 1 ; Settebello, il 7 di quadri o di denari: 1 ; Primiera, la carta migliore di ogni seme, dove contano soprattutto sette, sei e assi: 1 ; Piccola, asso, 2 e 3 di quadri o denari: 3, più 1 per ogni carta che segue senza interruzioni ; Grande, fante, donna o cavallo e re di quadri o denari: 5 ; Cappotto, tutti e dieci i quadri o i denari: vinci subito la partita
@@ -78,6 +79,8 @@ deal15You: 15 in tavola e sei tu il mazziere: 1 punto
 deal15: 15 in tavola, il mazziere è {who}: 1 punto
 deal30You: 30 in tavola e sei tu il mazziere: 2 punti
 deal30: 30 in tavola, il mazziere è {who}: 2 punti
+misdealYou: {n} assi in tavola: ridai le carte tu
+misdeal: {n} assi in tavola: le carte le ridà {who}
 low9You: Hai 9 o meno: {p} punti
 low9: {who} ha 9 o meno: {p} punti
 threeYou: Hai un tris: {p} punti

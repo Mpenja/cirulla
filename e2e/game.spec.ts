@@ -57,3 +57,13 @@ test('every table can be picked and is kept', async ({ page, context }) => {
     await page.getByRole('button', { name: 'Back to menu' }).click();
   }
 });
+test('a misdeal is shown, then dealt again', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 }); await page.goto('/#test'); await page.waitForSelector('body[data-ready]'); await page.getByRole('button', { name: 'New game' }).click(); await page.waitForTimeout(3000);
+  const real = await page.evaluate(() => { const c = (window as any).cirulla, g = c.game, s = g.s; c.home(); const used = [0, 20, 14, 35], rest = [...Array(40).keys()].filter(x => !used.includes(x));
+    const fresh = [...Array(40).keys()].filter(x => ![3, 12, 24, 38].includes(x)); s.dealer = 1; s.turn = 0; s.table = [3, 12, 24, 38]; s.hands = [fresh.splice(0, 3), fresh.splice(5, 3)]; s.stock = fresh; s.piles = [[], []]; s.scope = [0, 0]; s.matta = 0; s.phase = 'play'; s.canKnock = [true, true]; s.shown = [false, false];
+    s.misdeals = [{ table: used, hands: [rest.splice(4, 3), rest.splice(9, 3)], stock: rest }]; g.opening = true; c.table(true); return s.table.slice(); });
+  await expect(page.locator('.say')).toContainText('Smazzata a monte!'); await expect(page.locator('.say span')).toHaveText('2 aces on the table: Baciccia deals again'); await page.waitForTimeout(500); await shot(page, 'misdeal');
+  expect(await page.evaluate(() => (window as any).cirulla.game.s.table)).toEqual(real); // the real deal is never overwritten
+  await expect(page.locator('.say')).toHaveCount(0, { timeout: 5000 }); await page.waitForTimeout(2600); await shot(page, 'misdeal-after');
+  expect(await page.evaluate(() => { const g = (window as any).cirulla.game; return [g.opening, g.s.misdeals.length, new Set([...g.s.table, ...g.s.stock, ...g.s.hands.flat(), ...g.s.piles.flat()]).size]; })).toEqual([false, 0, 40]);
+});

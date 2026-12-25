@@ -58,6 +58,7 @@ knockList: 9 no nas lugha gu lèir: 3 puingean ; trì den aon seòrsa: 10 puinge
 knock2: An uair sin cluichidh tu na trì cairtean sin fosgailte. Faodaidh 7 nan cridhe no 7 nan cupa, la matta, luach sam bith a bhith aice nuair a ghnogas tu. 'S tusa a thaghas an luach, agus cumaidh i e gus an glac cuideigin i. Sa chunntas mu dheireadh 's e 7 a th' innte a-rithist. Ma dhìochuimhnicheas tu gnogadh, caillidh tu na puingean.
 hLuck: Fortan an fhir-roinn
 luck: Ma nì a' chiad cheithir cairtean air a' bhòrd 15, gabhaidh am fear-roinn iad agus gheibh e 1 phuing. Ma nì iad 30, 's e 2 phuing a th' ann. Tha am matta na cairt fhiadhaich an seo cuideachd.
+monte: Ma tha dà aon no barrachd am measg nan ceithir cairtean-toisich sin, thèid an roinn a chur an dàrna taobh: smazzata a monte. Measgaichidh an aon neach na cairtean agus roinnidh e a-rithist iad.
 hCount: An cunntas
 count1: Tha a' chairt-sgòir ann an Eadailtis. Tagh loidhne sam bith oirre gus mìneachadh fhaighinn sa Ghàidhlig.
 countList: Carte, an àireamh as motha de chairtean (21 no barrachd): 1 ; Denari, an àireamh as motha de dhaoimeanan no bhuinn (6 no barrachd): 1 ; Settebello, 7 nan daoimean no nam bonn: 1 ; Primiera, a' chairt as fheàrr anns gach dath, far a bheil na seachdan, na siathan agus na h-aonan nas làidire: 1 ; Piccola, aon, 2 agus 3 nan daoimean no nam bonn: 3, agus 1 eile airson gach cairt a leanas gun bheàrn ; Grande, gille, banrigh no ridire, agus rìgh nan daoimean no nam bonn: 5 ; Cappotto, na deich daoimeanan no buinn uile: buannaichidh tu an geama gu lèir sa bhad
@@ -78,6 +79,8 @@ deal15You: Roinn thu 15 air a' bhòrd: 1 phuing
 deal15: Roinn {who} 15 air a' bhòrd: 1 phuing
 deal30You: Roinn thu 30 air a' bhòrd: 2 phuing
 deal30: Roinn {who} 30 air a' bhòrd: 2 phuing
+misdealYou: Aonan air a' bhòrd: {n}. Roinnidh tusa a-rithist
+misdeal: Aonan air a' bhòrd: {n}. Roinnidh {who} a-rithist
 low9You: Tha 9 no nas lugha agad: 3 puingean
 low9: Tha 9 no nas lugha aig {who}: 3 puingean
 threeYou: Tha trì den aon seòrsa agad: +{p}

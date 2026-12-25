@@ -58,6 +58,7 @@ knockList: 9 neu lai i gyd: 3 phwynt ; tri cherdyn yr un fath: 10 pwynt
 knock2: Wedyn rydych chi'n chwarae'r tri cherdyn hynny â'u hwynebau i fyny. Gall 7 y calonnau neu 7 y cwpanau, la matta, fod ag unrhyw werth pan fyddwch chi'n cnocio. Chi sy'n dewis y gwerth, ac mae'n ei gadw nes i rywun ei gipio. Yn y cyfrif terfynol mae'n 7 eto. Os anghofiwch chi gnocio, byddwch chi'n colli'r pwyntiau.
 hLuck: Lwc y deliwr
 luck: Os yw'r pedwar cerdyn cyntaf ar y bwrdd yn adio i 15, mae'r deliwr yn eu cymryd ac yn cael 1 pwynt. Os ydyn nhw'n gwneud 30, mae'n cael 2 bwynt. Mae'r matta yn gerdyn gwyllt yma hefyd.
+monte: Os oes dau âs neu fwy ymhlith y pedwar cerdyn cyntaf hynny, mae'r rownd yn cael ei dileu: smazzata a monte. Mae'r un deliwr yn cymysgu ac yn delio eto.
 hCount: Cyfrif y sgôr
 count1: Mae'r cerdyn sgorio yn Eidaleg. Tapiwch unrhyw res arno i gael esboniad yn Gymraeg.
 countList: Carte, y nifer fwyaf o gardiau (21 neu fwy): 1 ; Denari, y nifer fwyaf o ddiemwntau neu ddarnau arian (6 neu fwy): 1 ; Settebello, 7 y diemwntau neu'r darnau arian: 1 ; Primiera, y cerdyn gorau ym mhob siwt, lle mae'r saithau, y chwechau a'r asau gryfaf: 1 ; Piccola, âs, 2 a 3 y diemwntau neu'r darnau arian: 3, ac 1 arall am bob cerdyn sy'n dilyn heb fwlch ; Grande, jac, brenhines neu farchog, a brenin y diemwntau neu'r darnau arian: 5 ; Cappotto, pob un o'r deg diemwnt neu ddarn arian: rydych chi'n ennill y gêm gyfan yn y fan a'r lle
@@ -78,6 +79,8 @@ deal15You: Fe ddelioch chi 15 ar y bwrdd: 1 pwynt
 deal15: Fe ddeliodd {who} 15 ar y bwrdd: 1 pwynt
 deal30You: Fe ddelioch chi 30 ar y bwrdd: 2 bwynt
 deal30: Fe ddeliodd {who} 30 ar y bwrdd: 2 bwynt
+misdealYou: {n} âs ar y bwrdd: chi sy'n delio eto
+misdeal: {n} âs ar y bwrdd: {who} sy'n delio eto
 low9You: Mae gennych chi 9 neu lai: 3 phwynt
 low9: Mae gan {who} 9 neu lai: 3 phwynt
 threeYou: Mae gennych chi dri yr un fath: {p} pwynt

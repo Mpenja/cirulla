@@ -58,6 +58,7 @@ knockList: 9 or less in total: 3 points ; three of a kind: 10 points
 knock2: You then play that deal with your cards face up. The 7 of hearts or cups, la matta, can stand for any value when you knock. You choose the value, and it plays as that until someone takes it. For the final count it is a 7 again. If you forget to knock, you lose the points.
 hLuck: The dealer's luck
 luck: If the first four cards on the table add up to 15, the dealer takes them for 1 point. If they make 30, it's 2 points. The matta is wild here too.
+monte: If two or more of those first four cards are aces, the hand is thrown in: smazzata a monte. The same dealer shuffles and deals again.
 hCount: Counting up
 count1: The score card is in Italian. Tap any row on it for an explanation in English.
 countList: Carte, most cards (21 or more): 1 ; Denari, most diamonds or coins (6 or more): 1 ; Settebello, the 7 of diamonds or coins: 1 ; Primiera, the best card in each suit, where sevens, sixes and aces are strongest: 1 ; Piccola, the ace, 2 and 3 of diamonds or coins: 3, and 1 more for each card that follows without a gap ; Grande, the jack, queen or knight, and king of diamonds or coins: 5 ; Cappotto, all ten diamonds or coins: you win the whole game on the spot
@@ -78,6 +79,8 @@ deal15You: You dealt 15 on the table: 1 point
 deal15: {who} dealt 15 on the table: 1 point
 deal30You: You dealt 30 on the table: 2 points
 deal30: {who} dealt 30 on the table: 2 points
+misdealYou: {n} aces on the table: you deal again
+misdeal: {n} aces on the table: {who} deals again
 low9You: You have 9 or less: {p} points
 low9: {who} has 9 or less: {p} points
 threeYou: You have three of a kind: {p} points

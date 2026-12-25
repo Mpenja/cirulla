@@ -165,7 +165,7 @@ function rules() {
   sheet(t('howTo'), P('intro'),
     H(t('hTake')), P('take1'), li('takeList'), P('take2'),
     H(t('hKnock')), P('knock1'), li('knockList'), P('knock2'),
-    H(t('hLuck')), P('luck'),
+    H(t('hLuck')), P('luck'), h('p', {}, t('monte'), ' (genovese: ', h('i', { lang: 'lij' }, 'va a-o muggio'), ')'),
     H(t('hCount')), P('count1'), li('countList'));
 }
 /** The makers' credits stay in English, as they were written. */
@@ -266,24 +266,34 @@ function badge(side: number, x: number, y: number, s: State) {
   b.style.left = `${x - (side ? 0 : 18)}px`; b.style.top = `${y}px`;
 }
 /** The gold ribbon from the title, for the big moments. It carries its own background, so it reads over white cards. */
-const ribbon = (text: string) => svg('0 0 390 112', `<defs><linearGradient id="say-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e08f"/><stop offset="1" stop-color="#d3a13e"/></linearGradient></defs><path d="M6 38l54-8v64l-54 8l20-33zM384 38l-54-8v64l54 8l-20-33z" fill="#a8741f"/><path d="M40 18q155-22 310 0v70q-155-22-310 0z" fill="url(#say-gold)" stroke="#7a4a12" stroke-width="2"/><path id="say-line" d="M40 74q155-22 310 0" fill="none"/><text text-anchor="middle"><textPath href="#say-line" startOffset="50%">${text}</textPath></text>`);
+const ribbon = (text: string) => svg('0 0 390 112', `<defs><linearGradient id="say-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e08f"/><stop offset="1" stop-color="#d3a13e"/></linearGradient></defs><path d="M6 38l54-8v64l-54 8l20-33zM384 38l-54-8v64l54 8l-20-33z" fill="#a8741f"/><path d="M40 18q155-22 310 0v70q-155-22-310 0z" fill="url(#say-gold)" stroke="#7a4a12" stroke-width="2"/><path id="say-line" d="M40 ${text.length > 10 ? 67 : 74}q155-22 310 0" fill="none"/><text text-anchor="middle"><textPath href="#say-line" startOffset="50%"${text.length > 10 ? ' style="font-size:30px"' : ''}>${text}</textPath></text>`);
 async function say(big: string, small = '', ms = 1350) { const e = h('div', { class: 'say', role: 'status', 'aria-label': `${big} ${small}` }, ribbon(big), small ? h('span', {}, small) : null); board.append(e); await wait(ms); e.remove(); }
 
 async function dealIn() {
   const me = run, s = game!.s; busy = true;
-  const real = { hands: s.hands, table: s.table, stock: s.stock }; // show a full stock first, then deal from it
-  s.stock = [...real.stock, ...real.table, ...real.hands.flat()]; s.hands = real.hands.map(() => []); s.table = [];
-  layout(); s.hands = real.hands; s.table = real.table; s.stock = real.stock;
-  await wait(450); if (me !== run) return;
-  const order: Card[] = []; for (let i = 1; i <= s.n; i++) order.push(...s.hands[(s.dealer + i) % s.n]!); order.push(...s.table);
-  layout(c => Math.max(0, order.indexOf(c)) * 65); sfx.deal(order.length); await wait(order.length * 65 + 650); if (me !== run) return;
+  type Deal = Pick<State, 'hands' | 'table' | 'stock'>;
+  // draws a deal without leaving it in the game, so that a save at any moment holds the real one
+  const show = (d: Deal, delay?: (c: Card) => number) => { const real = { hands: s.hands, table: s.table, stock: s.stock }; Object.assign(s, d); layout(delay); Object.assign(s, real); };
+  const full = (d: Deal): Deal => ({ stock: [...d.stock, ...d.table, ...d.hands.flat()], table: [], hands: d.hands.map(() => []) });
+  const deal = async (d: Deal) => {
+    show(full(d)); await wait(450); if (me !== run) return;
+    const order: Card[] = []; for (let i = 1; i <= s.n; i++) order.push(...d.hands[(s.dealer + i) % s.n]!); order.push(...d.table);
+    show(d, c => Math.max(0, order.indexOf(c)) * 65); sfx.deal(order.length); await wait(order.length * 65 + 650);
+  };
+  for (const d of s.misdeals ?? []) {
+    await deal(d); if (me !== run) return;
+    const aces = d.table.filter(c => rank(c) === 1); hot = new Set(aces); show(d);
+    await say('Smazzata a monte!', t(s.dealer ? 'misdeal' : 'misdealYou', { n: aces.length, who: NAMES(s.n)[s.dealer]! }), 2600); if (me !== run) return;
+    hot.clear(); sfx.take(); show(full(d)); await wait(550); if (me !== run) return;
+  }
+  await deal({ hands: s.hands, table: s.table, stock: s.stock }); if (me !== run) return;
   const b = openingBonus(s.table);
   if (b) {
     hot = new Set(s.table); layout(); sfx.scopa();
     await say(b === 2 ? 'Trenta!' : 'Quindici!', t(`deal${b * 15}${s.dealer ? '' : 'You'}`, { who: NAMES(s.n)[s.dealer]! }), 1900); if (me !== run) return;
     hot.clear(); takeOpening(s);
   }
-  game!.opening = false; save(); layout(); await wait(400); if (me !== run) return;
+  game!.opening = false; s.misdeals = []; save(); layout(); await wait(400); if (me !== run) return;
   void loop();
 }
 async function doKnock(seat: number, matta?: number) {

@@ -58,6 +58,7 @@ knockList: 9 or less aw thegither: 3 pynts ; three the same: 10 pynts
 knock2: Syne ye play thae three cairts face up. The 7 o herts or cups, la matta, can be worth onythin ye like when ye chap. Ye pick whit it's worth, and it bides that wey till somebody lifts it. In the hinmaist coont it's a 7 again. If ye forget tae chap, ye lose the pynts.
 hLuck: The dealer's luck
 luck: If the first fower cairts on the table add up tae 15, the dealer lifts them for 1 pynt. If they mak 30, it's 2 pynts. The matta is wild here and aw.
+monte: If twa or mair o thae first fower cairts are aces, the haund is flung in: smazzata a monte. The same dealer shuffles and deals again.
 hCount: Coontin up
 count1: The score cairt is in Italian. Tap ony line on it tae hae it explained in Scots.
 countList: Carte, maist cairts (21 or mair): 1 ; Denari, maist diamonts or siller (6 or mair): 1 ; Settebello, the 7 o diamonts or siller: 1 ; Primiera, the best cairt in ilka suit, whaur seivens, saxes and aces are strangest: 1 ; Piccola, the ace, 2 and 3 o diamonts or siller: 3, and 1 mair for ilka cairt that follaes athoot a gap ; Grande, the jack, queen or knicht, and king o diamonts or siller: 5 ; Cappotto, aw ten diamonts or siller: ye win the hale gemme there and then
@@ -78,6 +79,8 @@ deal15You: Ye dealt 15 on the table: 1 pynt
 deal15: {who} dealt 15 on the table: 1 pynt
 deal30You: Ye dealt 30 on the table: 2 pynts
 deal30: {who} dealt 30 on the table: 2 pynts
+misdealYou: {n} aces on the table: ye deal again
+misdeal: {n} aces on the table: {who} deals again
 low9You: Ye hae 9 or less: {p} pynts
 low9: {who} haes 9 or less: {p} pynts
 threeYou: Ye hae three the same: {p} pynts

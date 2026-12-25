@@ -59,6 +59,7 @@ knockList: zusammen höchstens 9: 3 Punkte ; einen Drilling: 10 Punkte
 knock2: Danach spielst du diese drei Karten offen aus. Die Herz-7 oder Kelch-7, la matta, kann beim Klopfen für jeden Wert stehen. Du wählst den Wert, und sie behält ihn, bis jemand sie aufnimmt. Bei der Endabrechnung ist sie wieder eine 7. Vergisst du zu klopfen, sind die Punkte weg.
 hLuck: Geberglück
 luck: Ergeben die ersten vier Karten auf dem Tisch 15, nimmt der Geber sie auf und bekommt 1 Punkt. Ergeben sie 30, sind es 2 Punkte. Auch hier ist die Matta ein Joker.
+monte: Sind unter diesen ersten vier Karten zwei oder mehr Asse, ist die Runde ungültig: smazzata a monte. Derselbe Geber mischt und gibt noch einmal.
 hCount: Abrechnung
 count1: Der Punktezettel ist auf Italienisch. Tippe auf eine Zeile, um die Erklärung auf Deutsch zu lesen.
 countList: Carte, die meisten Karten (21 oder mehr): 1 ; Denari, die meisten Karo oder Münzen (6 oder mehr): 1 ; Settebello, die Karo-7 oder Münz-7: 1 ; Primiera, die beste Karte jeder Farbe, wobei Siebenen, Sechsen und Asse am stärksten sind: 1 ; Piccola, Ass, 2 und 3 in Karo oder Münzen: 3, und 1 mehr für jede Karte, die lückenlos folgt ; Grande, Bube, Dame oder Reiter und König in Karo oder Münzen: 5 ; Cappotto, alle zehn Karo oder Münzen: Du gewinnst sofort das ganze Spiel
@@ -79,6 +80,8 @@ deal15You: 15 auf dem Tisch, und du gibst: 1 Punkt
 deal15: 15 auf dem Tisch, und {who} gibt: 1 Punkt
 deal30You: 30 auf dem Tisch, und du gibst: 2 Punkte
 deal30: 30 auf dem Tisch, und {who} gibt: 2 Punkte
+misdealYou: {n} Asse auf dem Tisch: Du gibst noch einmal
+misdeal: {n} Asse auf dem Tisch: {who} gibt noch einmal
 low9You: Du hast höchstens 9: {p} Punkte
 low9: {who} hat höchstens 9: {p} Punkte
 threeYou: Du hast einen Drilling: {p} Punkte

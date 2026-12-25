@@ -58,6 +58,7 @@ knockList: yhteensä enintään 9: 3 pistettä ; kolmoset: 10 pistettä
 knock2: Sen jälkeen pelaat sen jaon kortit näkyvissä. Herttaseiska tai maljaseiska, la matta, voi koputtaessa olla minkä arvoinen tahansa. Valitset arvon itse, ja se pysyy, kunnes joku ottaa kortin. Loppulaskussa se on taas seiska. Jos unohdat koputtaa, menetät pisteet.
 hLuck: Jakajan onni
 luck: Jos pöydän neljän ensimmäisen kortin summa on 15, jakaja ottaa ne ja saa 1 pisteen. Jos summa on 30, pisteitä tulee 2. Matta on tässäkin jokeri.
+monte: Jos noista neljästä ensimmäisestä kortista vähintään kaksi on ässiä, jako mitätöidään: smazzata a monte. Sama jakaja sekoittaa ja jakaa uudelleen.
 hCount: Pistelasku
 count1: Pistetaulu on italiaksi. Napauta mitä tahansa riviä, niin saat selityksen suomeksi.
 countList: Carte, eniten kortteja (vähintään 21): 1 ; Denari, eniten ruutuja tai kolikoita (vähintään 6): 1 ; Settebello, ruutuseiska tai kolikkoseiska: 1 ; Primiera, kunkin maan paras kortti, jossa seiskat, kuutoset ja ässät ovat vahvimpia: 1 ; Piccola, ruudun tai kolikon ässä, 2 ja 3: 3, ja 1 lisää jokaisesta aukotta seuraavasta kortista ; Grande, ruudun tai kolikon sotamies, rouva tai ritari sekä kuningas: 5 ; Cappotto, kaikki kymmenen ruutua tai kolikkoa: voitat heti koko pelin
@@ -78,6 +79,8 @@ deal15You: Jaoit pöytään 15: 1 piste
 deal15: {who} jakoi pöytään 15: 1 piste
 deal30You: Jaoit pöytään 30: 2 pistettä
 deal30: {who} jakoi pöytään 30: 2 pistettä
+misdealYou: {n} ässää pöydässä: jaat uudelleen
+misdeal: {n} ässää pöydässä: {who} jakaa uudelleen
 low9You: Sinulla on enintään 9: {p} pistettä
 low9: Korttien summa enintään 9, {who}: {p} pistettä
 threeYou: Sinulla on kolmoset: {p} pistettä

@@ -59,6 +59,7 @@ knockList: 9 o menos en total: 3 puntos ; una tercia: 10 puntos
 knock2: Después juegas ese reparto con las cartas a la vista. El 7 de corazones o de copas, la matta, puede tomar cualquier valor cuando cantas. Tú eliges el valor y lo conserva hasta que alguien la levante. En el conteo final vuelve a ser un 7. Si se te olvida cantar, pierdes los puntos.
 hLuck: La suerte de quien reparte
 luck: Si las primeras cuatro cartas de la mesa suman 15, quien reparte se las lleva y gana 1 punto. Si suman 30, son 2 puntos. Aquí la matta también es comodín.
+monte: Si entre esas primeras cuatro cartas hay dos ases o más, la mano se anula: smazzata a monte. La misma persona baraja y vuelve a repartir.
 hCount: El conteo
 count1: La tabla de puntos está en italiano. Toca cualquier fila para leer la explicación en español.
 countList: Carte, más cartas (21 o más): 1 ; Denari, más diamantes u oros (6 o más): 1 ; Settebello, el 7 de diamantes o de oros: 1 ; Primiera, la mejor carta de cada palo, donde los sietes, los seises y los ases son los más fuertes: 1 ; Piccola, el as, el 2 y el 3 de diamantes u oros: 3, y 1 más por cada carta que siga sin saltos ; Grande, la sota o jota, el caballo o la reina, y el rey de diamantes u oros: 5 ; Cappotto, los diez diamantes u oros: ganas la partida completa en el acto
@@ -79,6 +80,8 @@ deal15You: Repartiste 15 en la mesa: 1 punto
 deal15: {who} repartió 15 en la mesa: 1 punto
 deal30You: Repartiste 30 en la mesa: 2 puntos
 deal30: {who} repartió 30 en la mesa: 2 puntos
+misdealYou: {n} ases en la mesa: vuelves a repartir
+misdeal: {n} ases en la mesa: {who} vuelve a repartir
 low9You: Tienes 9 o menos: {p} puntos
 low9: {who} tiene 9 o menos: {p} puntos
 threeYou: Tienes una tercia: {p} puntos

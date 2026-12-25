@@ -58,6 +58,7 @@ knockList: 9 nó níos lú san iomlán: 3 phointe ; trí cinn mar a chéile: 10 
 knock2: Ina dhiaidh sin imríonn tú na trí chárta sin os cionn boird. Is féidir le 7 hart nó 7 na gcorn, la matta, aon luach a bheith aige nuair a chnagann tú. Tusa a roghnaíonn an luach, agus coinníonn an cárta é go dtí go dtógann duine éigin é. Sa chomhaireamh deiridh is 7 é arís. Má dhéanann tú dearmad cnagadh, cailleann tú na pointí.
 hLuck: Ádh an té a roinneann
 luck: Más 15 suim na chéad cheithre chárta ar an mbord, tógann an té a roinn iad agus faigheann sé 1 phointe. Más 30 an tsuim, is 2 phointe é. Is cárta fiáin í an matta anseo freisin.
+monte: Má tá dhá aon nó níos mó i measc na gceithre chárta tosaigh sin, cuirtear an roinnt ar ceal: smazzata a monte. Suaitheann an duine céanna na cártaí agus roinneann sé arís iad.
 hCount: An comhaireamh
 count1: Tá an cárta scóir san Iodáilis. Tapáil aon líne air chun míniú a fháil i nGaeilge.
 countList: Carte, an líon is mó cártaí (21 nó níos mó): 1 ; Denari, an líon is mó muileataí nó bonn (6 nó níos mó): 1 ; Settebello, 7 muileata nó 7 na mbonn: 1 ; Primiera, an cárta is fearr i ngach dath, áit a bhfuil na seachtanna, na séanna agus na haonta níos láidre ná aon rud eile: 1 ; Piccola, aon, 2 agus 3 muileata nó na mbonn: 3, agus 1 eile ar gach cárta a leanann gan bhearna ; Grande, cuireata, banríon nó ridire, agus rí muileata nó na mbonn: 5 ; Cappotto, na deich muileata nó na deich mbonn ar fad: buann tú an cluiche iomlán láithreach
@@ -78,6 +79,8 @@ deal15You: Roinn tú 15 ar an mbord: 1 phointe
 deal15: Roinn {who} 15 ar an mbord: 1 phointe
 deal30You: Roinn tú 30 ar an mbord: 2 phointe
 deal30: Roinn {who} 30 ar an mbord: 2 phointe
+misdealYou: {n} aon ar an mbord: roinneann tú arís
+misdeal: {n} aon ar an mbord: roinneann {who} arís
 low9You: Tá 9 nó níos lú agat: 3 phointe
 low9: Tá 9 nó níos lú ag {who}: 3 phointe
 threeYou: Tá trí cinn mar a chéile agat: +{p}

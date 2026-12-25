@@ -20,7 +20,10 @@ export const DEFAULT_RULES: Rules = { target: 51, stackKnocks: false, piccolaTo7
 
 /** `mattas` lists the values the matta may be declared as; empty when the hand has no matta. */
 export interface Knock { kind: 'barsega' | 'decino'; points: number; mattas: number[] }
+/** A deal thrown in for two or more aces on the table. Kept only so that it can be shown. */
+export type Misdeal = Pick<State, 'hands' | 'table' | 'stock'>;
 export interface State {
+  misdeals?: Misdeal[];
   n: 2 | 4; rules: Rules;
   dealer: number; turn: number;
   stock: Card[]; hands: Card[][]; table: Card[];
@@ -102,16 +105,16 @@ export function newMatch(n: 2 | 4, rules: Rules, rng: () => number, dealer = Mat
 
 /** Shuffles and deals. Returns how many times the cards were thrown in for two or more aces on the table. */
 export function startHand(s: State, rng: () => number): number {
-  let redeals = 0;
+  s.misdeals = [];
   s.handNo++; s.piles = [[], []]; s.scope = [0, 0]; s.knocks = [0, 0]; s.matta = 0; s.lastTaker = -1; s.phase = 'play';
   for (;;) {
     s.stock = shuffled(rng);
     dealThree(s);
     s.table = s.stock.splice(0, 4);
     if (s.table.filter(c => rank(c) === 1).length < 2) break;
-    redeals++;
+    s.misdeals.push({ hands: s.hands, table: s.table, stock: s.stock });
   }
-  return redeals;
+  return s.misdeals.length;
 }
 
 export function dealThree(s: State) {

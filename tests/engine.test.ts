@@ -110,3 +110,13 @@ describe('whole matches', () => {
     expect(g.hands[0]).toEqual(s.hands[0]); expect([...g.stock, ...g.hands.flat(), ...g.table].length).toBe(40); expect(moves(s).length).toBeGreaterThan(0); expect(SETTEBELLO).toBe(6);
   });
 });
+
+test('a deal with two or more aces on the table is thrown in, remembered, and dealt again by the same dealer', () => {
+  let seed = 7; const rng = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  let thrown = 0; const aces = (t: number[]) => t.filter(c => c % 10 === 0).length;
+  for (let i = 0; i < 3000; i++) {
+    const s = newMatch(2, R, rng, i % 2); expect(s.dealer).toBe(i % 2); expect(aces(s.table)).toBeLessThan(2);
+    for (const d of s.misdeals!) { thrown++; expect(aces(d.table)).toBeGreaterThan(1); expect(new Set([...d.table, ...d.stock, ...d.hands.flat()]).size).toBe(40); }
+  }
+  expect(thrown / 3000).toBeGreaterThan(0.03); expect(thrown / 3000).toBeLessThan(0.06); // about one in 23
+});

@@ -58,6 +58,7 @@ knockList: tổng 9 trở xuống: 3 điểm ; ba lá giống nhau: 10 điểm
 knock2: Sau đó bạn đánh ba lá ấy với mặt bài để ngửa. Lá 7 cơ hoặc 7 cốc, gọi là la matta, có thể mang bất kỳ giá trị nào khi bạn gõ. Bạn chọn giá trị, và lá bài giữ giá trị đó cho đến khi có người ăn. Khi tính điểm cuối cùng, nó lại là 7. Nếu quên gõ, bạn sẽ mất số điểm này.
 hLuck: Vận may của người chia
 luck: Nếu bốn lá đầu tiên trên bàn có tổng là 15, người chia được ăn hết và được 1 điểm. Nếu tổng là 30 thì được 2 điểm. Ở đây la matta cũng là lá bài vạn năng.
+monte: Nếu trong bốn lá đầu tiên có từ hai lá át trở lên, ván chia bị hủy: smazzata a monte. Vẫn người đó xào bài và chia lại.
 hCount: Tính điểm
 count1: Bảng điểm bằng tiếng Ý. Chạm vào bất kỳ dòng nào để đọc giải thích bằng tiếng Việt.
 countList: Carte, nhiều bài nhất (từ 21 lá): 1 ; Denari, nhiều rô hoặc đồng tiền nhất (từ 6 lá): 1 ; Settebello, lá 7 rô hoặc 7 đồng tiền: 1 ; Primiera, lá tốt nhất của mỗi chất, trong đó 7, 6 và át mạnh nhất: 1 ; Piccola, át, 2 và 3 rô hoặc đồng tiền: 3, và thêm 1 cho mỗi lá nối tiếp không đứt quãng ; Grande, bồi, đầm hoặc kỵ sĩ, và già rô hoặc đồng tiền: 5 ; Cappotto, đủ mười lá rô hoặc đồng tiền: bạn thắng cả trận ngay lập tức
@@ -78,6 +79,8 @@ deal15You: Bạn chia được 15 trên bàn: 1 điểm
 deal15: {who} chia được 15 trên bàn: 1 điểm
 deal30You: Bạn chia được 30 trên bàn: 2 điểm
 deal30: {who} chia được 30 trên bàn: 2 điểm
+misdealYou: {n} lá át trên bàn: bạn chia lại
+misdeal: {n} lá át trên bàn: {who} chia lại
 low9You: Bạn có tổng 9 trở xuống: {p} điểm
 low9: {who} có tổng 9 trở xuống: {p} điểm
 threeYou: Bạn có ba lá giống nhau: {p} điểm

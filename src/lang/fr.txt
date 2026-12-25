@@ -58,6 +58,7 @@ knockList: 9 ou moins au total : 3 points ; un brelan : 10 points
 knock2: Vous jouez ensuite cette donne cartes sur table. Le 7 de cœur ou de coupes, la matta, peut prendre n'importe quelle valeur quand vous frappez. Vous choisissez cette valeur, et la carte la garde jusqu'à ce que quelqu'un la ramasse. Au décompte final, elle redevient un 7. Si vous oubliez de frapper, les points sont perdus.
 hLuck: La chance du donneur
 luck: Si les quatre premières cartes de la table font 15, le donneur les ramasse et marque 1 point. Si elles font 30, il en marque 2. Ici aussi, la matta sert de joker.
+monte: Si ces quatre premières cartes comptent deux as ou plus, la donne est annulée : smazzata a monte. Le même donneur mélange et redonne.
 hCount: Le décompte
 count1: La feuille de score est en italien. Touchez une ligne pour lire l'explication en français.
 countList: Carte, le plus de cartes (21 ou plus) : 1 ; Denari, le plus de carreaux ou de deniers (6 ou plus) : 1 ; Settebello, le 7 de carreau ou de deniers : 1 ; Primiera, la meilleure carte de chaque couleur, où les sept, les six et les as sont les plus forts : 1 ; Piccola, l'as, le 2 et le 3 de carreau ou de deniers : 3, plus 1 pour chaque carte qui suit sans interruption ; Grande, le valet, la dame ou le cavalier et le roi de carreau ou de deniers : 5 ; Cappotto, les dix carreaux ou deniers : vous gagnez aussitôt toute la partie
@@ -78,6 +79,8 @@ deal15You: Vous avez donné 15 sur la table : 1 point
 deal15: {who} a donné 15 sur la table : 1 point
 deal30You: Vous avez donné 30 sur la table : 2 points
 deal30: {who} a donné 30 sur la table : 2 points
+misdealYou: {n} as sur la table : vous redonnez
+misdeal: {n} as sur la table : {who} redonne
 low9You: Vous avez 9 ou moins : {p} points
 low9: {who} a 9 ou moins : {p} points
 threeYou: Vous avez un brelan : {p} points

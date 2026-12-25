@@ -59,6 +59,7 @@ knockList: 9 o menys en total: 3 punts ; un trio: 10 punts
 knock2: Després jugues aquell repartiment amb les cartes descobertes. El 7 de cors o de copes, la matta, pot tenir qualsevol valor quan cantes. El valor el tries tu i el conserva fins que algú la recull. Al recompte final torna a ser un 7. Si t'oblides de cantar, perds els punts.
 hLuck: La sort de qui reparteix
 luck: Si les quatre primeres cartes de la taula sumen 15, qui reparteix se les endú i fa 1 punt. Si sumen 30, són 2 punts. Aquí la matta també fa de comodí.
+monte: Si entre aquestes quatre primeres cartes hi ha dos asos o més, la mà s'anul·la: smazzata a monte. La mateixa persona remena i torna a repartir.
 hCount: El recompte
 count1: El full de punts és en italià. Toca qualsevol fila per llegir-ne l'explicació en català.
 countList: Carte, més cartes (21 o més): 1 ; Denari, més diamants o oros (6 o més): 1 ; Settebello, el 7 de diamants o d'oros: 1 ; Primiera, la millor carta de cada coll, on els sets, els sisos i els asos són els més forts: 1 ; Piccola, l'as, el 2 i el 3 de diamants o d'oros: 3, i 1 més per cada carta que segueix sense cap salt ; Grande, la sota o jota, el cavall o la dama, i el rei de diamants o d'oros: 5 ; Cappotto, els deu diamants o oros: guanyes tota la partida a l'instant
@@ -79,6 +80,8 @@ deal15You: Has repartit 15 a la taula: 1 punt
 deal15: {who} ha repartit 15 a la taula: 1 punt
 deal30You: Has repartit 30 a la taula: 2 punts
 deal30: {who} ha repartit 30 a la taula: 2 punts
+misdealYou: {n} asos a la taula: tornes a repartir
+misdeal: {n} asos a la taula: {who} torna a repartir
 low9You: Tens 9 o menys: {p} punts
 low9: {who} té 9 o menys: {p} punts
 threeYou: Tens un trio: {p} punts

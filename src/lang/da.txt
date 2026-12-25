@@ -58,6 +58,7 @@ knockList: 9 eller mindre i alt: 3 point ; tre ens: 10 point
 knock2: Derefter spiller du den uddeling med åbne kort. Hjerter 7 eller bægre 7, la matta, kan have en hvilken som helst værdi, når du banker. Du vælger værdien, og kortet beholder den, indtil nogen tager det. I slutregnskabet er det en 7'er igen. Glemmer du at banke, går pointene tabt.
 hLuck: Giverens held
 luck: Hvis de første fire kort på bordet giver 15, tager giveren dem og får 1 point. Giver de 30, er det 2 point. Mattaen er også joker her.
+monte: Hvis to eller flere af de første fire kort er esser, går runden om: smazzata a monte. Den samme giver blander og giver igen.
 hCount: Optælling
 count1: Pointtavlen er på italiensk. Tryk på en række for at læse forklaringen på dansk.
 countList: Carte, flest kort (21 eller flere): 1 ; Denari, flest ruder eller mønter (6 eller flere): 1 ; Settebello, ruder 7 eller mønter 7: 1 ; Primiera, det bedste kort i hver farve, hvor syvere, seksere og esser er stærkest: 1 ; Piccola, es, 2 og 3 i ruder eller mønter: 3, og 1 mere for hvert kort, der følger uden hul ; Grande, knægt, dame eller ridder, og konge i ruder eller mønter: 5 ; Cappotto, alle ti ruder eller mønter: du vinder hele spillet med det samme
@@ -78,6 +79,8 @@ deal15You: Du gav 15 på bordet: 1 point
 deal15: {who} gav 15 på bordet: 1 point
 deal30You: Du gav 30 på bordet: 2 point
 deal30: {who} gav 30 på bordet: 2 point
+misdealYou: {n} esser på bordet: du giver om
+misdeal: {n} esser på bordet: {who} giver om
 low9You: Du har 9 eller mindre: {p} point
 low9: {who} har 9 eller mindre: {p} point
 threeYou: Du har tre ens: {p} point

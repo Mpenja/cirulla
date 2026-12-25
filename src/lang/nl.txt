@@ -58,6 +58,7 @@ knockList: samen 9 of minder: 3 punten ; drie gelijke: 10 punten
 knock2: Daarna speel je die drie kaarten open. Harten 7 of bekers 7, la matta, kan bij het kloppen elke waarde hebben. Jij kiest de waarde, en die houdt de kaart tot iemand hem pakt. Bij de eindtelling is het weer een 7. Vergeet je te kloppen, dan ben je de punten kwijt.
 hLuck: Geluk van de gever
 luck: Zijn de eerste vier kaarten op tafel samen 15, dan pakt de gever ze en krijgt hij 1 punt. Zijn ze samen 30, dan zijn het 2 punten. Ook hier is de matta een joker.
+monte: Liggen er bij die eerste vier kaarten twee of meer azen, dan is de ronde ongeldig: smazzata a monte. Dezelfde gever schudt en deelt opnieuw.
 hCount: De telling
 count1: Het scoreblad is in het Italiaans. Tik op een regel voor uitleg in het Nederlands.
 countList: Carte, de meeste kaarten (21 of meer): 1 ; Denari, de meeste ruiten of munten (6 of meer): 1 ; Settebello, ruiten 7 of munten 7: 1 ; Primiera, de beste kaart van elke kleur, waarbij zevens, zessen en azen het sterkst zijn: 1 ; Piccola, aas, 2 en 3 van ruiten of munten: 3, plus 1 voor elke kaart die er zonder gat op volgt ; Grande, boer, vrouw of ruiter, en heer van ruiten of munten: 5 ; Cappotto, alle tien ruiten of munten: je wint meteen het hele spel
@@ -78,6 +79,8 @@ deal15You: 15 op tafel, en jij geeft: 1 punt
 deal15: 15 op tafel, en {who} geeft: 1 punt
 deal30You: 30 op tafel, en jij geeft: 2 punten
 deal30: 30 op tafel, en {who} geeft: 2 punten
+misdealYou: {n} azen op tafel: jij deelt opnieuw
+misdeal: {n} azen op tafel: {who} deelt opnieuw
 low9You: Je hebt 9 of minder: {p} punten
 low9: {who} heeft 9 of minder: {p} punten
 threeYou: Je hebt drie gelijke: {p} punten

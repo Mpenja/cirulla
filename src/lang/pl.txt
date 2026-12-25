@@ -59,6 +59,7 @@ knockList: w sumie 9 lub mniej: 3 punkty ; trzy jednakowe: 10 punktów
 knock2: Potem zagrywasz te trzy karty odkryte. Siódemka kier albo kielichów, czyli la matta, może przy pukaniu mieć dowolną wartość. Wybierasz ją ty i obowiązuje ona, dopóki ktoś nie zbierze tej karty. Przy końcowym liczeniu to znów siódemka. Jeśli zapomnisz zapukać, punkty przepadają.
 hLuck: Szczęście rozdającego
 luck: Jeśli pierwsze cztery karty na stole dają w sumie 15, rozdający zabiera je i dostaje 1 punkt. Jeśli dają 30, dostaje 2 punkty. Tu matta też jest jokerem.
+monte: Jeśli wśród tych pierwszych czterech kart są co najmniej dwa asy, rozdanie jest nieważne: smazzata a monte. Ta sama osoba tasuje i rozdaje jeszcze raz.
 hCount: Liczenie punktów
 count1: Tabela wyników jest po włosku. Dotknij dowolnego wiersza, aby przeczytać wyjaśnienie po polsku.
 countList: Carte, najwięcej kart (co najmniej 21): 1 ; Denari, najwięcej kar lub monet (co najmniej 6): 1 ; Settebello, siódemka karo lub monet: 1 ; Primiera, najlepsza karta w każdym kolorze, gdzie najsilniejsze są siódemki, szóstki i asy: 1 ; Piccola, as, 2 i 3 karo lub monet: 3, i jeszcze 1 za każdą kolejną kartę bez przerwy ; Grande, walet, dama lub rycerz i król karo lub monet: 5 ; Cappotto, wszystkie dziesięć kar lub monet: od razu wygrywasz całą grę
@@ -79,6 +80,8 @@ deal15You: Rozdajesz i na stole jest 15: 1 punkt
 deal15: {who} rozdaje i na stole jest 15: 1 punkt
 deal30You: Rozdajesz i na stole jest 30: 2 punkty
 deal30: {who} rozdaje i na stole jest 30: 2 punkty
+misdealYou: {n} asy na stole: rozdajesz jeszcze raz
+misdeal: {n} asy na stole: {who} rozdaje jeszcze raz
 low9You: Masz 9 lub mniej: 3 punkty
 low9: {who} ma 9 lub mniej: 3 punkty
 threeYou: Masz trzy jednakowe: {p} punktów

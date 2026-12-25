@@ -58,6 +58,7 @@ knockList: sammanlagt högst 9: 3 poäng ; triss: 10 poäng
 knock2: Sedan spelar du den given med öppna kort. Hjärter 7 eller bägare 7, la matta, kan ha vilket värde som helst när du knackar. Du väljer värdet, och kortet behåller det tills någon tar in det. I sluträkningen är det en 7:a igen. Glömmer du att knacka går poängen förlorade.
 hLuck: Givarens tur
 luck: Om de fyra första korten på bordet blir 15 tar givaren in dem och får 1 poäng. Blir de 30 ger det 2 poäng. Matta är joker även här.
+monte: Om två eller fler av de fyra första korten är ess blir det omgiv: smazzata a monte. Samma givare blandar och ger om.
 hCount: Räkningen
 count1: Poängtavlan är på italienska. Tryck på en rad för att läsa förklaringen på svenska.
 countList: Carte, flest kort (21 eller fler): 1 ; Denari, flest ruter eller mynt (6 eller fler): 1 ; Settebello, ruter 7 eller mynt 7: 1 ; Primiera, det bästa kortet i varje färg, där sjuor, sexor och ess är starkast: 1 ; Piccola, ess, 2 och 3 i ruter eller mynt: 3, och 1 till för varje kort som följer utan lucka ; Grande, knekt, dam eller riddare, och kung i ruter eller mynt: 5 ; Cappotto, alla tio ruter eller mynt: du vinner hela spelet direkt
@@ -78,6 +79,8 @@ deal15You: Du gav 15 på bordet: 1 poäng
 deal15: {who} gav 15 på bordet: 1 poäng
 deal30You: Du gav 30 på bordet: 2 poäng
 deal30: {who} gav 30 på bordet: 2 poäng
+misdealYou: {n} ess på bordet: du ger om
+misdeal: {n} ess på bordet: {who} ger om
 low9You: Du har högst 9: {p} poäng
 low9: {who} har högst 9: {p} poäng
 threeYou: Du har triss: {p} poäng
