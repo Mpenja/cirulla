@@ -18,11 +18,35 @@ function tone(at: number, from: number, to: number, len: number, vol: number, ty
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
   o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len);
 }
+/** A broom on a stone floor: filtered noise that swells and trails off, roughened by the bristles. `strokes` are [start, length, loudness] in seconds. */
+export function sweep(rate: number, strokes: [number, number, number][] = [[0, 0.36, 0.85], [0.34, 0.46, 1]]): Float32Array<ArrayBuffer> {
+  const out = new Float32Array(Math.ceil(rate * Math.max(...strokes.map(([t, l]) => t + l))));
+  for (const [start, len, vol] of strokes) {
+    const from = Math.round(start * rate), n = Math.floor(len * rate); let low = 0, band = 0, rasp = 0, next = 0, target = 1;
+    for (let i = 0; i < n && from + i < out.length; i++) {
+      const x = i / n, env = x < 0.3 ? Math.sin(x / 0.3 * Math.PI / 2) ** 2 : ((1 - x) / 0.7) ** 1.7;
+      if (i >= next) { target = 0.35 + Math.random() * 0.9; next = i + rate * (0.003 + Math.random() * 0.009); } // each clump of bristles catching
+      rasp += (target - rasp) * 400 / rate;
+      const f = 2 * Math.sin(Math.PI * (1500 + 2300 * Math.sin(Math.PI * Math.min(1, x * 1.15))) / rate); // brighter in mid stroke, when the broom moves fastest
+      low += f * band; const high = Math.random() * 2 - 1 - low - 1.1 * band; band += f * high;
+      out[from + i]! += band * env * rasp * vol;
+    }
+  }
+  const peak = out.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1; return out.map(v => v / peak);
+}
+function broom(vol: number) {
+  if (!ctx) return;
+  const d = sweep(ctx.sampleRate), b = ctx.createBuffer(1, d.length, ctx.sampleRate), s = ctx.createBufferSource(), g = ctx.createGain();
+  b.copyToChannel(d, 0); s.buffer = b; g.gain.value = vol; s.connect(g).connect(ctx.destination); s.start();
+}
+const chime = (at: number, vol: number) => [523, 659, 784].forEach((f, i) => tone(at + i * 0.09, f, f, 0.35, vol, 'triangle'));
 const on = () => soundOn && ctx?.state === 'running';
 export const sfx = {
   card() { if (on()) noise(0, 0.07, 2600, 0.5); },
   take() { if (on()) { noise(0, 0.09, 1500, 0.4); noise(0.06, 0.09, 1900, 0.35); } },
   deal(n: number) { if (on()) for (let i = 0; i < n; i++) noise(i * 0.07, 0.05, 3000, 0.3); },
   knock() { if (on()) for (const t of [0, 0.17]) { tone(t, 190, 70, 0.13, 0.8); noise(t, 0.04, 700, 0.8); } },
-  scopa() { if (on()) [523, 659, 784].forEach((f, i) => tone(i * 0.09, f, f, 0.35, 0.16, 'triangle')); },
+  /** Scopa means broom, so it sweeps. */
+  scopa() { if (on()) { broom(0.6); chime(0.62, 0.12); } },
+  win() { if (on()) chime(0, 0.16); },
 };
