@@ -265,7 +265,9 @@ function badge(side: number, x: number, y: number, s: State) {
   b.replaceChildren(...(s.scope[side] ? [h('em', { title: t('bonus') }, `+${digits(s.scope[side]!)}`)] : []));
   b.style.left = `${x - (side ? 0 : 18)}px`; b.style.top = `${y}px`;
 }
-async function say(big: string, small = '', ms = 1350) { const e = h('div', { class: 'say', role: 'status' }, h('b', { class: 'serif' }, big), small ? h('span', {}, small) : null); board.append(e); await wait(ms); e.remove(); }
+/** The gold ribbon from the title, for the big moments. It carries its own background, so it reads over white cards. */
+const ribbon = (text: string) => svg('0 0 390 112', `<defs><linearGradient id="say-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e08f"/><stop offset="1" stop-color="#d3a13e"/></linearGradient></defs><path d="M6 38l54-8v64l-54 8l20-33zM384 38l-54-8v64l54 8l-20-33z" fill="#a8741f"/><path d="M40 18q155-22 310 0v70q-155-22-310 0z" fill="url(#say-gold)" stroke="#7a4a12" stroke-width="2"/><path id="say-line" d="M40 74q155-22 310 0" fill="none"/><text text-anchor="middle"><textPath href="#say-line" startOffset="50%">${text}</textPath></text>`);
+async function say(big: string, small = '', ms = 1350) { const e = h('div', { class: 'say', role: 'status', 'aria-label': `${big} ${small}` }, ribbon(big), small ? h('span', {}, small) : null); board.append(e); await wait(ms); e.remove(); }
 
 async function dealIn() {
   const me = run, s = game!.s; busy = true;
