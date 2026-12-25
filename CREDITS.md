@@ -7,7 +7,7 @@ The card designs belong to their makers and to the people who scanned them. Imag
 - **Milanesi:** Photo by Goemon, Wikimedia Commons, public domain. Sharpened and cut into cards by the briscola-godot project (mvisosky), so fine details may differ from the printed cards. [Original photo](https://commons.wikimedia.org/wiki/File:Cards_Milan.jpg) · [briscola-godot](https://github.com/mvisosky/briscola-godot)
 - **Toscane:** From the android-scoponememo project (fiskio). The source of the scan is not stated. [android-scoponememo](https://github.com/fiskio/android-scoponememo)
 - **Trevisane:** From the scopone project (EnricoPicci). The source of the scan is not stated. [scopone](https://github.com/EnricoPicci/scopone)
-- **Triestine:** From the briscola project (aflorj). The source of the scan is not stated. [briscola](https://github.com/aflorj/briscola)
+- **Triestine:** A Dal Negro pack, photographed for this app.
 - **Trentine:** By Countakeshi, Wikimedia Commons, CC BY-SA 4.0. Cut and sharpened by the briscola-godot project (mvisosky). [Original scan](https://commons.wikimedia.org/wiki/File:Trentine_pattern.png) · [briscola-godot](https://github.com/mvisosky/briscola-godot)
 - **Bresciane:** Scan of a Dal Negro pack from the Italian-decks collection (mhamilt), GPL-3.0. [Italian-decks](https://github.com/mhamilt/Italian-decks)
 - **Bergamasche:** Masenghini pack scanned by Luigi Chiesa, Wikimedia Commons, marked public domain. Cut into cards by the Scopa project (Marco Scarpetta, Oliver Merkel). [Original scan](https://commons.wikimedia.org/wiki/File:Carte_bergamasche.jpg) · [Scopa](https://github.com/OMerkel/Scopa)
