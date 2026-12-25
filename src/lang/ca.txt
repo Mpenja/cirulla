@@ -76,6 +76,8 @@ playCard: Juga {card}
 bonus: Punts de scope i cants d'aquesta mà
 clearYou: Has netejat la taula
 clear: {who} neteja la taula
+belloYou: T'endús el 7 [de diamants|d'oros]: 1 punt
+bello: {who} s'endú el 7 [de diamants|d'oros]: 1 punt
 deal15You: Has repartit 15 a la taula: 1 punt
 deal15: {who} ha repartit 15 a la taula: 1 punt
 deal30You: Has repartit 30 a la taula: 2 punts

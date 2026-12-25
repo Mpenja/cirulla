@@ -75,6 +75,8 @@ playCard: Speel {card}
 bonus: Punten uit scope en kloppen in deze ronde
 clearYou: Jij maakt de tafel leeg
 clear: {who} maakt de tafel leeg
+belloYou: Jij pakt [ruiten|munten] 7: 1 punt
+bello: {who} pakt [ruiten|munten] 7: 1 punt
 deal15You: 15 op tafel, en jij geeft: 1 punt
 deal15: 15 op tafel, en {who} geeft: 1 punt
 deal30You: 30 op tafel, en jij geeft: 2 punten

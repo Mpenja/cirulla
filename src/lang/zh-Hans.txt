@@ -75,6 +75,8 @@ playCard: 打出{card}
 bonus: 本局清台和敲桌的得分
 clearYou: 你清空了牌桌
 clear: {who}清空了牌桌
+belloYou: 你拿到[方块|金币]7：1分
+bello: {who}拿到[方块|金币]7：1分
 deal15You: 你坐庄，桌上正好15点：1分
 deal15: {who}坐庄，桌上正好15点：1分
 deal30You: 你坐庄，桌上正好30点：2分

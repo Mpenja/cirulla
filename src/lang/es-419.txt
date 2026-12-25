@@ -76,6 +76,8 @@ playCard: Jugar {card}
 bonus: Puntos por scope y cantos en esta mano
 clearYou: Limpiaste la mesa
 clear: {who} limpia la mesa
+belloYou: Te llevas el 7 de [diamantes|oros]: 1 punto
+bello: {who} se lleva el 7 de [diamantes|oros]: 1 punto
 deal15You: Repartiste 15 en la mesa: 1 punto
 deal15: {who} repartió 15 en la mesa: 1 punto
 deal30You: Repartiste 30 en la mesa: 2 puntos

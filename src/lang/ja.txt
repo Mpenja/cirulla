@@ -75,6 +75,8 @@ playCard: {card}を出す
 bonus: このラウンドのスコーパとノックの点
 clearYou: 場を空にしました
 clear: {who}が場を空にしました
+belloYou: [ダイヤ|金貨]の7を取りました：1点
+bello: {who}が[ダイヤ|金貨]の7を取りました：1点
 deal15You: 場の4枚が15。親のあなたに1点
 deal15: 場の4枚が15。親の{who}に1点
 deal30You: 場の4枚が30。親のあなたに2点

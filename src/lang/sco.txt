@@ -75,6 +75,8 @@ playCard: Play the {card}
 bonus: Pynts fae scope and chaps this roond
 clearYou: Ye've cleared the table
 clear: {who} clears the table
+belloYou: Ye lift the 7 o [diamonts|siller]: 1 pynt
+bello: {who} lifts the 7 o [diamonts|siller]: 1 pynt
 deal15You: Ye dealt 15 on the table: 1 pynt
 deal15: {who} dealt 15 on the table: 1 pynt
 deal30You: Ye dealt 30 on the table: 2 pynts

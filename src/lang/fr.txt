@@ -75,6 +75,8 @@ playCard: Jouer : {card}
 bonus: Points des scope et des annonces de cette manche
 clearYou: Vous videz la table
 clear: {who} vide la table
+belloYou: Vous prenez le 7 de [carreau|deniers] : 1 point
+bello: {who} prend le 7 de [carreau|deniers] : 1 point
 deal15You: Vous avez donné 15 sur la table : 1 point
 deal15: {who} a donné 15 sur la table : 1 point
 deal30You: Vous avez donné 30 sur la table : 2 points

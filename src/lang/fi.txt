@@ -75,6 +75,8 @@ playCard: Pelaa {card}
 bonus: Tämän kierroksen pisteet scopista ja koputuksista
 clearYou: Tyhjennät pöydän
 clear: {who} tyhjentää pöydän
+belloYou: Saat [ruutuseiskan|kolikkoseiskan]: 1 piste
+bello: {who} saa [ruutuseiskan|kolikkoseiskan]: 1 piste
 deal15You: Jaoit pöytään 15: 1 piste
 deal15: {who} jakoi pöytään 15: 1 piste
 deal30You: Jaoit pöytään 30: 2 pistettä

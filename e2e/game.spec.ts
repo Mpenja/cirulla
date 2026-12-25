@@ -67,3 +67,20 @@ test('a misdeal is shown, then dealt again', async ({ page }) => {
   await expect(page.locator('.say')).toHaveCount(0, { timeout: 5000 }); await page.waitForTimeout(2600); await shot(page, 'misdeal-after');
   expect(await page.evaluate(() => { const g = (window as any).cirulla.game; return [g.opening, g.s.misdeals.length, new Set([...g.s.table, ...g.s.stock, ...g.s.hands.flat(), ...g.s.piles.flat()]).size]; })).toEqual([false, 0, 40]);
 });
+test('taking the settebello gets its own ribbon, however it is won', async ({ page }) => {
+  test.setTimeout(120_000); await page.setViewportSize({ width: 390, height: 780 }); await page.goto('/#test'); await page.waitForSelector('body[data-ready]'); await page.getByRole('button', { name: 'New game' }).click(); await page.waitForTimeout(3000);
+  // suits: coins 0-9, cups 10-19, swords 20-29, clubs 30-39; the settebello is card 6
+  const set = (o: { table: number[]; me: number[]; him: number[]; stock?: number[]; turn?: number; last?: number; opening?: boolean }) => page.evaluate(o => {
+    const c = (window as any).cirulla, g = c.game, s = g.s; c.home(); const used = [...o.table, ...o.me, ...o.him], rest = [...Array(40).keys()].filter(x => !used.includes(x));
+    s.dealer = 1; s.turn = o.turn ?? 0; s.table = o.table; s.hands = [o.me, o.him]; s.stock = o.stock ?? rest.splice(0, 12); s.piles = [rest.filter(x => !s.stock.includes(x)), []]; s.scope = [0, 0]; s.matta = 0; s.phase = 'play'; s.canKnock = [false, false]; s.shown = [false, false]; s.lastTaker = o.last ?? 0; s.misdeals = [];
+    g.opening = !!o.opening; c.table(!!o.opening); }, o);
+  const big = page.locator('.say'), small = page.locator('.say span'), tap = (id: string) => page.locator(`.card[data-card=${id}]`).click();
+  const sees = async (caption: string) => { await expect(big).toContainText('Settebello!', { timeout: 9000 }); await expect(small).toHaveText(caption); };
+  await set({ table: [6, 8], me: [26, 12, 33], him: [29, 38, 14] }); await page.waitForTimeout(900); await tap('s7'); await sees('You take the 7 of diamonds: 1 point'); await page.waitForTimeout(400); await shot(page, 'settebello'); // from the table
+  await set({ table: [16, 8], me: [6, 12, 33], him: [29, 38, 14] }); await page.waitForTimeout(900); await tap('d7'); await sees('You take the 7 of diamonds: 1 point'); // played from the hand
+  await set({ table: [6], me: [26, 12, 33], him: [29, 38, 14] }); await page.waitForTimeout(900); await tap('s7'); await expect(big).toContainText('Scopa!'); await sees('You take the 7 of diamonds: 1 point'); // after a scopa
+  await set({ table: [6, 28], me: [19, 12, 33], him: [26], turn: 1 }); await sees('Baciccia takes the 7 of diamonds: 1 point');
+  await set({ table: [6, 28], me: [22], him: [], stock: [], last: 1 }); await page.waitForTimeout(900); await tap('s3'); await sees('Baciccia takes the 7 of diamonds: 1 point'); // swept up at the end
+  await set({ table: [6, 10, 22, 33], me: [19, 12, 37], him: [29, 38, 14], opening: true }); await expect(big).toContainText('Quindici!', { timeout: 9000 }); await sees('Baciccia takes the 7 of diamonds: 1 point');
+  await set({ table: [6, 8], me: [23, 12, 33], him: [29, 38, 14] }); await page.waitForTimeout(900); await tap('s4'); await page.waitForTimeout(900); await expect(big).toHaveCount(0); // left on the table: nothing
+});

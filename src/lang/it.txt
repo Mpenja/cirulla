@@ -75,6 +75,8 @@ playCard: Gioca {card}
 bonus: Punti da scope e bussate in questa mano
 clearYou: Hai svuotato il tavolo
 clear: {who} svuota il tavolo
+belloYou: Hai preso il 7 di [quadri|denari]: 1 punto
+bello: {who} prende il 7 di [quadri|denari]: 1 punto
 deal15You: 15 in tavola e sei tu il mazziere: 1 punto
 deal15: 15 in tavola, il mazziere è {who}: 1 punto
 deal30You: 30 in tavola e sei tu il mazziere: 2 punti

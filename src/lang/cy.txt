@@ -75,6 +75,8 @@ playCard: Chwarae {card}
 bonus: Pwyntiau o scope a chnociau yn y rownd hon
 clearYou: Rydych chi'n clirio'r bwrdd
 clear: Mae {who} yn clirio'r bwrdd
+belloYou: Rydych chi'n cipio 7 y [diemwntau|darnau arian]: 1 pwynt
+bello: Mae {who} yn cipio 7 y [diemwntau|darnau arian]: 1 pwynt
 deal15You: Fe ddelioch chi 15 ar y bwrdd: 1 pwynt
 deal15: Fe ddeliodd {who} 15 ar y bwrdd: 1 pwynt
 deal30You: Fe ddelioch chi 30 ar y bwrdd: 2 bwynt

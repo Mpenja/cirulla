@@ -75,6 +75,8 @@ playCard: Imir: {card}
 bonus: Pointí ó scope agus ó chnaga sa bhabhta seo
 clearYou: Ghlan tú an bord
 clear: Ghlan {who} an bord
+belloYou: Thóg tú 7 [muileata|na mbonn]: pointe amháin
+bello: Thóg {who} 7 [muileata|na mbonn]: pointe amháin
 deal15You: Roinn tú 15 ar an mbord: 1 phointe
 deal15: Roinn {who} 15 ar an mbord: 1 phointe
 deal30You: Roinn tú 30 ar an mbord: 2 phointe

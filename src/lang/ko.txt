@@ -75,6 +75,8 @@ playCard: {card} 내기
 bonus: 이번 판의 스코파와 노크 점수
 clearYou: 바닥을 싹 비웠습니다
 clear: {who}가 바닥을 싹 비웠습니다
+belloYou: [다이아|금화] 7을 가져왔습니다: 1점
+bello: {who}가 [다이아|금화] 7을 가져갔습니다: 1점
 deal15You: 내가 딜러, 바닥 합이 15: 1점
 deal15: {who}가 딜러, 바닥 합이 15: 1점
 deal30You: 내가 딜러, 바닥 합이 30: 2점

@@ -76,6 +76,8 @@ playCard: {card} spielen
 bonus: Punkte durch Scope und Klopfen in dieser Runde
 clearYou: Du räumst den Tisch ab
 clear: {who} räumt den Tisch ab
+belloYou: Du nimmst die [Karo|Münz]-7: 1 Punkt
+bello: {who} nimmt die [Karo|Münz]-7: 1 Punkt
 deal15You: 15 auf dem Tisch, und du gibst: 1 Punkt
 deal15: 15 auf dem Tisch, und {who} gibt: 1 Punkt
 deal30You: 30 auf dem Tisch, und du gibst: 2 Punkte

@@ -75,6 +75,8 @@ playCard: Đánh {card}
 bonus: Điểm từ scopa và gõ bàn trong vòng này
 clearYou: Bạn ăn sạch bàn
 clear: {who} ăn sạch bàn
+belloYou: Bạn ăn được lá 7 [rô|đồng tiền]: 1 điểm
+bello: {who} ăn được lá 7 [rô|đồng tiền]: 1 điểm
 deal15You: Bạn chia được 15 trên bàn: 1 điểm
 deal15: {who} chia được 15 trên bàn: 1 điểm
 deal30You: Bạn chia được 30 trên bàn: 2 điểm

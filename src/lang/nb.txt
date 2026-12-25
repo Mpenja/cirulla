@@ -75,6 +75,8 @@ playCard: Spill {card}
 bonus: Poeng fra scope og banking i denne runden
 clearYou: Du tømmer bordet
 clear: {who} tømmer bordet
+belloYou: Du tar [ruter|mynter] 7: 1 poeng
+bello: {who} tar [ruter|mynter] 7: 1 poeng
 deal15You: Du delte ut 15 på bordet: 1 poeng
 deal15: {who} delte ut 15 på bordet: 1 poeng
 deal30You: Du delte ut 30 på bordet: 2 poeng

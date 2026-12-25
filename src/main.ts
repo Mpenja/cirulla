@@ -7,7 +7,7 @@ import '@fontsource/cinzel-decorative/latin-900.css';
 import '@fontsource/molle/latin-400-italic.css';
 import './style.css';
 import { choose, declareMatta, type Level } from './ai';
-import { DEFAULT_RULES, MATTA, PRIMIERA, bestFour, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, value, type Card, type Knock, type Rules, type SideScore, type State } from './engine';
+import { DEFAULT_RULES, MATTA, PRIMIERA, SETTEBELLO, bestFour, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, value, type Card, type Knock, type Rules, type SideScore, type State } from './engine';
 import { BACKS, backFor, backUrl } from './backs';
 import { DECKS, cardUrl, deckById, type Deck } from './decks';
 import { LANGS, RTL, cardText, digits, first, list, loadLang, rankName, setSuits, t } from './i18n';
@@ -291,7 +291,8 @@ async function dealIn() {
   if (b) {
     hot = new Set(s.table); layout(); sfx.scopa();
     await say(b === 2 ? 'Trenta!' : 'Quindici!', t(`deal${b * 15}${s.dealer ? '' : 'You'}`, { who: NAMES(s.n)[s.dealer]! }), 1900); if (me !== run) return;
-    hot.clear(); takeOpening(s);
+    hot.clear(); const mine = s.table.includes(SETTEBELLO); takeOpening(s);
+    if (mine) { layout(); await wait(350); if (me !== run) return; await bello(s.dealer); if (me !== run) return; }
   }
   game!.opening = false; s.misdeals = []; save(); layout(); await wait(400); if (me !== run) return;
   void loop();
@@ -338,6 +339,8 @@ async function loop() {
     await move(m.card, m.take); if (me !== run) return;
   }
 }
+/** The gold ribbon for the seven of coins, however it was won. */
+const bello = (seat: number) => say('Settebello!', t(seat ? 'bello' : 'belloYou', { who: NAMES(game!.s.n)[seat]! }), 1700);
 async function move(c: Card, take: Card[]) {
   const me = run, s = game!.s, g = geo(); busy = true; knockEl?.remove(); knockEl = null; pick = null;
   const seat = s.turn, spots = tableSpots(g, take.length ? s.table.length : s.table.length + 1);
@@ -345,7 +348,7 @@ async function move(c: Card, take: Card[]) {
     const p = spots[s.table.indexOf(take[0]!)]!; floating = { c, x: p.x + p.h * g.a * 0.28, y: Math.min(p.y + p.h * 0.34, g.bandY - p.h * 0.7), k: p.h };
     hot = new Set([...take, c]); layout(); sfx.card(); await wait(seat ? 1050 : 620); if (me !== run) return;
   }
-  const r = play(s, c, take); floating = null; hot.clear(); save();
+  const won = take.length > 0 && [...take, c].includes(SETTEBELLO), r = play(s, c, take); floating = null; hot.clear(); save();
   // when this play also dealt new cards, show them arriving afterwards
   if (r.dealt || r.swept.length) {
     const hands = s.hands, stock = s.stock, piles = s.piles.map(p => p.slice());
@@ -353,13 +356,15 @@ async function move(c: Card, take: Card[]) {
     if (r.swept.length) { const sd = sideOf(s, r.sweptTo); s.piles[sd] = piles[sd]!.filter(x => !r.swept.includes(x)); s.table = r.swept; }
     layout(); take.length ? sfx.take() : sfx.card();
     if (r.scopa) { sfx.scopa(); await say('Scopa!', t(seat ? 'clear' : 'clearYou', { who: NAMES(s.n)[seat]! })); } else await wait(620);
+    if (won && me === run) await bello(seat);
     s.hands = hands; s.stock = stock; s.piles = piles; if (r.swept.length) s.table = [];
     if (me !== run) return;
-    if (r.dealt) { const order: Card[] = []; for (let i = 1; i <= s.n; i++) order.push(...hands[(s.dealer + i) % s.n]!); layout(x => Math.max(0, order.indexOf(x)) * 65); sfx.deal(order.length); await wait(order.length * 65 + 420); } else { layout(); await wait(700); }
+    if (r.dealt) { const order: Card[] = []; for (let i = 1; i <= s.n; i++) order.push(...hands[(s.dealer + i) % s.n]!); layout(x => Math.max(0, order.indexOf(x)) * 65); sfx.deal(order.length); await wait(order.length * 65 + 420); } else { layout(); await wait(700); if (r.swept.includes(SETTEBELLO) && me === run) await bello(r.sweptTo); }
     return;
   }
   layout(); take.length ? sfx.take() : sfx.card();
   if (r.scopa) { sfx.scopa(); await say('Scopa!', t(seat ? 'clear' : 'clearYou', { who: NAMES(s.n)[seat]! })); } else await wait(seat ? 480 : 380);
+  if (won && me === run) await bello(seat);
 }
 function closeTray() { trayEl?.remove(); trayEl = null; pick = null; }
 async function go(c: Card, take: Card[]) { const me = run; closeTray(); await move(c, take); if (me === run) void loop(); }

@@ -76,6 +76,8 @@ playCard: Zagraj: {card}
 bonus: Punkty za scope i pukanie w tym rozdaniu
 clearYou: Czyścisz stół
 clear: {who} czyści stół
+belloYou: Bierzesz siódemkę [karo|monet]: 1 punkt
+bello: {who} bierze siódemkę [karo|monet]: 1 punkt
 deal15You: Rozdajesz i na stole jest 15: 1 punkt
 deal15: {who} rozdaje i na stole jest 15: 1 punkt
 deal30You: Rozdajesz i na stole jest 30: 2 punkty

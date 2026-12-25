@@ -75,6 +75,8 @@ playCard: Spela {card}
 bonus: Poäng från scope och knackningar i den här rundan
 clearYou: Du tömmer bordet
 clear: {who} tömmer bordet
+belloYou: Du tar [ruter|mynt] 7: 1 poäng
+bello: {who} tar [ruter|mynt] 7: 1 poäng
 deal15You: Du gav 15 på bordet: 1 poäng
 deal15: {who} gav 15 på bordet: 1 poäng
 deal30You: Du gav 30 på bordet: 2 poäng

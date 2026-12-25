@@ -75,6 +75,8 @@ playCard: Cluich {card}
 bonus: Puingean bho scope is gnogan sa chuairt seo
 clearYou: Ghlan thu am bòrd
 clear: Ghlan {who} am bòrd
+belloYou: Ghlac thu 7 [nan daoimean|nam bonn]: aon phuing
+bello: Ghlac {who} 7 [nan daoimean|nam bonn]: aon phuing
 deal15You: Roinn thu 15 air a' bhòrd: 1 phuing
 deal15: Roinn {who} 15 air a' bhòrd: 1 phuing
 deal30You: Roinn thu 30 air a' bhòrd: 2 phuing

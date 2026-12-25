@@ -75,6 +75,8 @@ playCard: Play {card}
 bonus: Points from scope and knocks this hand
 clearYou: You clear the table
 clear: {who} clears the table
+belloYou: You take the 7 of [diamonds|coins]: 1 point
+bello: {who} takes the 7 of [diamonds|coins]: 1 point
 deal15You: You dealt 15 on the table: 1 point
 deal15: {who} dealt 15 on the table: 1 point
 deal30You: You dealt 30 on the table: 2 points
