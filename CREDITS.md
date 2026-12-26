@@ -3,7 +3,7 @@
 The card designs belong to their makers and to the people who scanned them. Images were cropped and resized for this game. Versions made from CC BY-SA images are shared under the same licence ([4.0](https://creativecommons.org/licenses/by-sa/4.0/), [3.0](https://creativecommons.org/licenses/by-sa/3.0/)).
 
 - **Genovesi:** Drawn by Abjiklam for the "Chkobba" set on Wikimedia Commons: court cards CC BY-SA 4.0, number cards CC0. Copied from the DuoArcade project. Edges trimmed and an emblem removed from the ace of diamonds. [Original cards](https://commons.wikimedia.org/wiki/Category:Chkobba) · [DuoArcade](https://github.com/lajmiyoussef78-star/DuoArcade)
-- **Piemontesi:** Court cards and wreathed aces from a 1970s Modiano pack pictured by Simon Wintle at The World of Playing Cards (wopc.co.uk). The other cards were assembled for this game from that pack's own suit marks. [The World of Playing Cards](https://www.wopc.co.uk/italy/piedmont-pattern)
+- **Piemontesi:** A Dal Negro pack, photographed for this app.
 - **Milanesi:** Photo by Goemon, Wikimedia Commons, public domain. Sharpened and cut into cards by the briscola-godot project (mvisosky), so fine details may differ from the printed cards. [Original photo](https://commons.wikimedia.org/wiki/File:Cards_Milan.jpg) · [briscola-godot](https://github.com/mvisosky/briscola-godot)
 - **Toscane:** From the android-scoponememo project (fiskio). The source of the scan is not stated. [android-scoponememo](https://github.com/fiskio/android-scoponememo)
 - **Trevisane:** From the scopone project (EnricoPicci). The source of the scan is not stated. [scopone](https://github.com/EnricoPicci/scopone)
