@@ -13,6 +13,6 @@ export default defineConfig({
       start_url: base, scope: base, display: 'standalone', orientation: 'portrait', background_color: '#17463a', theme_color: '#17463a',
       icons: [{ src: `${base}icons/lanterna-192.png`, sizes: '192x192', type: 'image/png' }, { src: `${base}icons/lanterna-512.png`, sizes: '512x512', type: 'image/png' }, { src: `${base}icons/lanterna-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
     },
-    workbox: { globPatterns: ['**/*.{js,css,html,png,webp,woff2,webmanifest}'], navigateFallback: `${base}index.html` },
+    workbox: { globPatterns: ['**/*.{js,css,html,png,webp,woff2,webmanifest,wav}'], navigateFallback: `${base}index.html` },
   })],
 });

@@ -19,4 +19,6 @@ The card designs belong to their makers and to the people who scanned them. Imag
 
 Card backs: drawn for this game.
 
+Sounds: cards, knocks and shuffle recorded at a real card table for this app. The chime is made in code.
+
 Typefaces: Bodoni Moda, Playfair Display, Noto Nastaliq Urdu, Cinzel Decorative and Molle, SIL Open Font License.

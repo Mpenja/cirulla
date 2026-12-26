@@ -275,8 +275,10 @@ async function dealIn() {
   // draws a deal without leaving it in the game, so that a save at any moment holds the real one
   const show = (d: Deal, delay?: (c: Card) => number) => { const real = { hands: s.hands, table: s.table, stock: s.stock }; Object.assign(s, d); layout(delay); Object.assign(s, real); };
   const full = (d: Deal): Deal => ({ stock: [...d.stock, ...d.table, ...d.hands.flat()], table: [], hands: d.hands.map(() => []) });
+  let shuffled = set.fast; // fast play goes straight to the deal
   const deal = async (d: Deal) => {
     show(full(d)); await wait(450); if (me !== run) return;
+    if (!shuffled) { shuffled = true; if (sfx.shuffle()) await wait(2250); if (me !== run) return; }
     const order: Card[] = []; for (let i = 1; i <= s.n; i++) order.push(...d.hands[(s.dealer + i) % s.n]!); order.push(...d.table);
     show(d, c => Math.max(0, order.indexOf(c)) * 65); sfx.deal(order.length); await wait(order.length * 65 + 650);
   };
@@ -289,7 +291,7 @@ async function dealIn() {
   await deal({ hands: s.hands, table: s.table, stock: s.stock }); if (me !== run) return;
   const b = openingBonus(s.table);
   if (b) {
-    hot = new Set(s.table); layout(); sfx.scopa();
+    hot = new Set(s.table); layout(); sfx.chime();
     await say(b === 2 ? 'Trenta!' : 'Quindici!', t(`deal${b * 15}${s.dealer ? '' : 'You'}`, { who: NAMES(s.n)[s.dealer]! }), 1900); if (me !== run) return;
     hot.clear(); const mine = s.table.includes(SETTEBELLO); takeOpening(s);
     if (mine) { layout(); await wait(350); if (me !== run) return; await bello(s.dealer); if (me !== run) return; }
@@ -346,7 +348,7 @@ async function move(c: Card, take: Card[]) {
   const seat = s.turn, spots = tableSpots(g, take.length ? s.table.length : s.table.length + 1);
   if (take.length) {
     const p = spots[s.table.indexOf(take[0]!)]!; floating = { c, x: p.x + p.h * g.a * 0.28, y: Math.min(p.y + p.h * 0.34, g.bandY - p.h * 0.7), k: p.h };
-    hot = new Set([...take, c]); layout(); sfx.card(); await wait(seat ? 1050 : 620); if (me !== run) return;
+    hot = new Set([...take, c]); layout(); if (play(structuredClone(s), c, take).scopa) sfx.slap(); else sfx.card(); await wait(seat ? 1050 : 620); if (me !== run) return;
   }
   const won = take.length > 0 && [...take, c].includes(SETTEBELLO), r = play(s, c, take); floating = null; hot.clear(); save();
   // when this play also dealt new cards, show them arriving afterwards
@@ -354,16 +356,16 @@ async function move(c: Card, take: Card[]) {
     const hands = s.hands, stock = s.stock, piles = s.piles.map(p => p.slice());
     if (r.dealt) { s.stock = [...stock, ...hands.flat()]; s.hands = hands.map(() => []); }
     if (r.swept.length) { const sd = sideOf(s, r.sweptTo); s.piles[sd] = piles[sd]!.filter(x => !r.swept.includes(x)); s.table = r.swept; }
-    layout(); take.length ? sfx.take() : sfx.card();
-    if (r.scopa) { sfx.scopa(); await say('Scopa!', t(seat ? 'clear' : 'clearYou', { who: NAMES(s.n)[seat]! })); } else await wait(620);
+    layout(); if (r.scopa) sfx.scopa(); else if (take.length) sfx.take(); else sfx.card();
+    if (r.scopa) await say('Scopa!', t(seat ? 'clear' : 'clearYou', { who: NAMES(s.n)[seat]! })); else await wait(620);
     if (won && me === run) await bello(seat);
     s.hands = hands; s.stock = stock; s.piles = piles; if (r.swept.length) s.table = [];
     if (me !== run) return;
     if (r.dealt) { const order: Card[] = []; for (let i = 1; i <= s.n; i++) order.push(...hands[(s.dealer + i) % s.n]!); layout(x => Math.max(0, order.indexOf(x)) * 65); sfx.deal(order.length); await wait(order.length * 65 + 420); } else { layout(); await wait(700); if (r.swept.includes(SETTEBELLO) && me === run) await bello(r.sweptTo); }
     return;
   }
-  layout(); take.length ? sfx.take() : sfx.card();
-  if (r.scopa) { sfx.scopa(); await say('Scopa!', t(seat ? 'clear' : 'clearYou', { who: NAMES(s.n)[seat]! })); } else await wait(seat ? 480 : 380);
+  layout(); if (r.scopa) sfx.scopa(); else if (take.length) sfx.take(); else sfx.card();
+  if (r.scopa) await say('Scopa!', t(seat ? 'clear' : 'clearYou', { who: NAMES(s.n)[seat]! })); else await wait(seat ? 480 : 380);
   if (won && me === run) await bello(seat);
 }
 function closeTray() { trayEl?.remove(); trayEl = null; pick = null; }
@@ -390,7 +392,7 @@ async function endHand() {
   const me = run, s = game!.s; busy = true; layout();
   const sc = scoreHand(s), capp = sc[0].cappotto || sc[1].cappotto;
   const winner = finishHand(s); game!.result = { sc, winner }; save();
-  if (capp) { sfx.scopa(); await say('Cappotto!', t('cappotto'), 2400); } else await wait(500);
+  if (capp) { sfx.chime(); await say('Cappotto!', t('cappotto'), 2400); } else await wait(500);
   if (me === run) results();
 }
 /** The score card is in Italian. Tapping a row explains it in English and gives the Genoese name (from sbiro.eu). */
