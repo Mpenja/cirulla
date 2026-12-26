@@ -8,6 +8,7 @@ import './style.css';
 import { choose, declareMatta, type Level } from './ai';
 import { DEFAULT_RULES, MATTA, PRIMIERA, SETTEBELLO, bestFour, captures, card, cardId, finishHand, knock, knockFor, newMatch, openingBonus, play, rank, scoreHand, sideOf, startHand, takeOpening, value, type Card, type Knock, type Rules, type SideScore, type State } from './engine';
 import { BACKS, backFor, backUrl } from './backs';
+import { ENDING_MS, drop, lanterna } from './ending';
 import { DECKS, cardUrl, deckById, type Deck } from './decks';
 import { LANGS, RTL, cardText, digits, first, list, loadLang, rankName, setSuits, t } from './i18n';
 import { setSound, sfx, unlock } from './sound';
@@ -394,7 +395,19 @@ async function endHand() {
   const sc = scoreHand(s), capp = sc[0].cappotto || sc[1].cappotto;
   const winner = finishHand(s); game!.result = { sc, winner }; save();
   if (capp) { sfx.chime(); await say('Cappotto!', t('cappotto'), 2400); } else await wait(500);
+  if (winner >= 0 && me === run) await ending(winner === 0);
   if (me === run) results();
+}
+/** The whole game is over: this fills the screen, and only its own button leads on to the score card. */
+function ending(win: boolean) {
+  const s = game!.s, two = s.n === 2, big = `${two ? 'Hai' : 'Avete'} ${win ? 'vinto' : 'perso'}!`, who = two ? NAMES(2) : list('sides');
+  return new Promise<void>(done => {
+    const go = h('button', { class: 'go-on', disabled: '', on: () => { box.remove(); done(); } }, 'Vedi i punti') as HTMLButtonElement;
+    const rib = h('div', { class: 'rib' }, ribbon(big)), pts = h('div', { class: 'pts' }, ...[0, 1].map(i => h('span', {}, who[i]!, h('b', {}, digits(s.totals[i]!)))));
+    const box = h('section', { class: `ending ${win ? 'win' : 'lose'}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': `${big} ${t('score', { a: s.totals[0], b: s.totals[1] })}` });
+    app.append(box); lanterna(box, win); box.append(rib, pts, go); drop(rib, pts, win);
+    setTimeout(() => { go.disabled = false; go.focus({ preventScroll: true }); }, ENDING_MS);
+  });
 }
 /** The score card is in Italian. Tapping a row explains it in English and gives the Genoese name (from sbiro.eu). */
 function results() {
@@ -423,7 +436,7 @@ function results() {
       row('Grande', 'scâ erta', t('xGra'), a.grande, b.grande, () => [P('xGra1'), minis([7, 8, 9]), ...both(i => [h('span', { dir: 'ltr' }, digits(`${dia[i]!.filter(c => c >= 7).length} / 3`))])]),
       h('tr', { class: 'sum' }, h('td', {}, 'Totale'), h('td', {}, String(a.total)), h('td', {}, String(b.total))))),
     h('div', { class: 'race' }, ...[us, them].flatMap((n, i) => { const pts = s.totals[i]!, bar = h('i'); bar.style.width = `${Math.min(100, pts / s.rules.target * 100)}%`; return [h('div', {}, h('span', { style: 'all:unset' }, n!), h('span', { style: 'all:unset' }, `${pts} / ${s.rules.target}`)), h('span', { class: i ? 'them' : '' }, bar)]; })),
-    h('button', { class: 'big', 'data-next': '1', on: () => {
+    h('button', { class: winner < 0 ? 'big' : 'big again', 'data-next': '1', on: () => {
       unlock(); game!.result = null;
       if (winner < 0) startHand(s, Math.random); else game = { s: newMatch(s.n, set.rules, Math.random), opening: true, result: null, level: set.level };
       game!.opening = true; save(); table(true);

@@ -84,3 +84,20 @@ test('taking the settebello gets its own ribbon, however it is won', async ({ pa
   await set({ table: [6, 10, 22, 33], me: [19, 12, 37], him: [29, 38, 14], opening: true }); await expect(big).toContainText('Quindici!', { timeout: 9000 }); await sees('Baciccia takes the 7 of diamonds: 1 point');
   await set({ table: [6, 8], me: [23, 12, 33], him: [29, 38, 14] }); await page.waitForTimeout(900); await tap('s4'); await page.waitForTimeout(900); await expect(big).toHaveCount(0); // left on the table: nothing
 });
+for (const [who, n, win] of [['you win', 2, true], ['you lose', 2, false], ['your side wins', 4, true]] as const) test(`the end of a game can't be missed: ${who}`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/#test'); await page.waitForSelector('body[data-ready]');
+  if (n === 4) await page.getByRole('button', { name: '2 against 2' }).click();
+  await page.getByRole('button', { name: 'New game' }).click(); await page.waitForTimeout(6500);
+  // one card left to play, with a score that ends the game
+  await page.evaluate(([n, win]) => {
+    const c = (window as any).cirulla, g = c.game, s = g.s, hands = n === 2 ? [[33], []] : [[33], [], [], []], used = [33, 28], rest = [...Array(40).keys()].filter(x => !used.includes(x)); c.home();
+    g.opening = false; s.misdeals = []; s.dealer = n - 1; s.turn = 0; s.table = [28]; s.hands = hands; s.stock = []; s.piles = win ? [rest, []] : [[], rest]; s.scope = [0, 0]; s.totals = win ? [48, 30] : [30, 48]; s.lastTaker = win ? 0 : 1; s.matta = 0; s.phase = 'play'; s.canKnock = Array(n).fill(false); s.shown = Array(n).fill(false); c.table(false);
+  }, [n, win] as const);
+  await page.waitForTimeout(700); await page.locator('.card.mine').first().click();
+  const end = page.locator('.ending'); await expect(end).toBeVisible({ timeout: 12_000 });
+  for (let i = 0; i < 8; i++) { await page.mouse.click(195, 60 + i * 100); await page.waitForTimeout(90); } // hasty taps
+  await expect(end).toBeVisible(); await expect(page.locator('.points')).toHaveCount(0);
+  await expect(end).toHaveAttribute('aria-label', new RegExp(`^${n === 2 ? 'Hai' : 'Avete'} ${win ? 'vinto' : 'perso'}!`)); await page.waitForTimeout(1700); await shot(page, `ending-${n}-${win}`);
+  await page.getByRole('button', { name: 'Vedi i punti' }).click(); await expect(end).toHaveCount(0); await page.waitForTimeout(300); await shot(page, `ending-card-${n}-${win}`);
+  const again = page.getByRole('button', { name: 'Rivincita' }); await expect(again).toHaveCSS('background-color', 'rgb(31, 122, 74)'); await again.click(); await expect(page.locator('.points')).toHaveCount(0);
+});
