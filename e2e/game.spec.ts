@@ -132,3 +132,8 @@ test('Options says which version this is and looks for a newer one', async ({ pa
   await page.goto('/'); await page.waitForSelector('body[data-ready]'); await page.evaluate(async () => { await navigator.serviceWorker.ready; }); await page.waitForTimeout(1500);
   await page.getByRole('button', { name: 'Options' }).click(); const b = page.locator('[data-update]'); await expect(b).toContainText('This version: '); await b.click(); await expect(b).toContainText('You have the newest version.', { timeout: 10_000 });
 });
+test('asking for updates straight after the very first start gives the right answer', async ({ page }) => {
+  await page.goto('/'); await page.getByRole('button', { name: 'Options' }).click(); const b = page.locator('.row', { hasText: 'Check for updates' }); await b.click(); await expect(b).not.toContainText(/This version|Looking/, { timeout: 10_000 }); await expect(b).toContainText('You have the newest version.');
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; }); await page.waitForTimeout(800);
+  await page.route('**/sw.js', r => new Promise(f => setTimeout(() => f(r.continue()), 700))); await page.reload(); await page.getByRole('button', { name: 'Options' }).click(); await b.click(); await expect(b).toContainText('You have the newest version.', { timeout: 10_000 });
+});
