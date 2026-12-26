@@ -48,6 +48,13 @@ low13: Niska trójka daje 13
 low13Note: 3-3-3 liczy się za oba puknięcia. Po wyłączeniu daje 10.
 pic7: Piccola sięga do siódemki
 pic7Note: Do 7 punktów. Po wyłączeniu kończy się na szóstce i 6 punktach.
+updates: Aktualizacje
+upCheck: Sprawdź aktualizacje
+upThis: Ta wersja: {when}
+upLook: Szukam nowszej wersji
+upLatest: Masz najnowszą wersję.
+upOffline: Nie udało się sprawdzić. Czy masz połączenie z internetem?
+upGetting: Pobieram nową wersję. Otworzy się sama.
 intro: Zbieraj karty ze stołu, aby zdobywać punkty. Wygrywa ten, kto pierwszy zdobędzie 51. W Genui gra nazywa się też ciapachinze, „łap piętnaście”, od swojego najbardziej typowego zagrania. As ma wartość 1, karty od 2 do 7 tyle, ile wskazuje ich numer, walet 8, rycerz lub dama 9, a król 10. W taliach z monetami i kielichami monety odpowiadają karom, a kielichy kierom.
 hTake: Zbieranie kart
 take1: Dotknij karty, aby ją zagrać. Możesz nią zebrać:

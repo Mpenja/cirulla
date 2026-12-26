@@ -48,6 +48,13 @@ low13: La tercia baja vale 13
 low13Note: 3-3-3 cuenta para los dos cantos. Si lo apagas, vale 10.
 pic7: La piccola llega hasta el 7
 pic7Note: Hasta 7 puntos. Si lo apagas, termina en el 6, con 6 puntos.
+updates: Actualizaciones
+upCheck: Buscar actualizaciones
+upThis: Esta versión: {when}
+upLook: Buscando una versión más nueva
+upLatest: Tienes la versión más nueva.
+upOffline: No se pudo comprobar. ¿Tienes conexión?
+upGetting: Descargando la nueva versión. Se abre sola.
 intro: Levanta cartas de la mesa para sumar puntos. Gana quien llegue primero a 51. En Génova también se llama ciapachinze, "agarra quince", por su jugada más típica. El as vale 1, las cartas del 2 al 7 su número, la sota o jota 8, el caballo o la reina 9 y el rey 10. En las barajas con oros y copas, los oros hacen de diamantes y las copas de corazones.
 hTake: Levantar cartas
 take1: Toca una carta para jugarla. Puede levantar:

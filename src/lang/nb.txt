@@ -47,6 +47,13 @@ low13: Tre like lave kort gir 13
 low13Note: 3-3-3 teller for begge meldingene. Av gir det 10.
 pic7: Piccola går helt til 7-eren
 pic7Note: Opptil 7 poeng. Av stopper den på 6-eren, med 6 poeng.
+updates: Oppdateringer
+upCheck: Se etter oppdateringer
+upThis: Denne versjonen: {when}
+upLook: Ser etter en nyere versjon
+upLatest: Du har den nyeste versjonen.
+upOffline: Kunne ikke sjekke. Er du på nett?
+upGetting: Henter den nye versjonen. Den åpner seg selv.
 intro: Ta kort fra bordet for å få poeng. Førstemann til 51 vinner. I Genova kalles spillet også ciapachinze, «grip femten», etter det mest typiske trekket. Ess er 1, 2 til 7 har sin egen verdi, knekt er 8, ridder eller dame 9 og konge 10. I kortstokker med mynter og begre tilsvarer mynter ruter og begre hjerter.
 hTake: Å ta kort
 take1: Trykk på et kort for å spille det. Det kan ta:

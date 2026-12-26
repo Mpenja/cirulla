@@ -117,3 +117,18 @@ test.describe('on a touch screen', () => {
     expect(await scale()).toBeGreaterThan(first * 1.3);
   });
 });
+test('sound comes back after leaving the app', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as any, R = window.AudioContext; w.made = []; w.AudioContext = class extends R { played = 0; constructor() { super(); w.made.push(this); } createBufferSource() { this.played++; return super.createBufferSource(); } };
+    let v = 'visible'; Object.defineProperty(document, 'visibilityState', { get: () => v }); w.vis = (x: string) => { v = x; document.dispatchEvent(new Event('visibilitychange')); };
+  });
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/#test'); await page.waitForSelector('body[data-ready]'); await page.getByRole('button', { name: 'New game' }).click(); await page.waitForTimeout(6500);
+  await page.evaluate(() => { const c = (window as any).cirulla, g = c.game, s = g.s, t = [8, 28], me = [23, 12, 33], him = [29, 38, 14], used = [...t, ...me, ...him], rest = [...Array(40).keys()].filter(x => !used.includes(x)); c.home(); g.opening = false; s.misdeals = []; s.dealer = 1; s.turn = 0; s.table = t; s.hands = [me, him]; s.stock = rest.splice(0, 12); s.piles = [rest, []]; s.matta = 0; s.phase = 'play'; s.canKnock = [false, false]; s.shown = [false, false]; c.table(false); });
+  await page.waitForTimeout(700); await page.evaluate(() => { (window as any).vis('hidden'); (window as any).vis('visible'); });
+  await page.locator('.card[data-card=s4]').click(); await page.waitForTimeout(900);
+  const [old, now] = await page.evaluate(() => (window as any).made.map((c: any) => [c.state, c.played])); expect(old[0]).toBe('closed'); expect(now[0]).toBe('running'); expect(now[1]).toBeGreaterThan(0);
+});
+test('Options says which version this is and looks for a newer one', async ({ page }) => {
+  await page.goto('/'); await page.waitForSelector('body[data-ready]'); await page.evaluate(async () => { await navigator.serviceWorker.ready; }); await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: 'Options' }).click(); const b = page.locator('[data-update]'); await expect(b).toContainText('This version: '); await b.click(); await expect(b).toContainText('You have the newest version.', { timeout: 10_000 });
+});

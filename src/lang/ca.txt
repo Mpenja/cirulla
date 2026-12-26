@@ -48,6 +48,13 @@ low13: El trio baix val 13
 low13Note: 3-3-3 compta per als dos cants. Si ho desactives, val 10.
 pic7: La piccola arriba fins al 7
 pic7Note: Fins a 7 punts. Si ho desactives, s'atura al 6, amb 6 punts.
+updates: Actualitzacions
+upCheck: Cerca actualitzacions
+upThis: Aquesta versió: {when}
+upLook: S'està cercant una versió més nova
+upLatest: Tens la versió més nova.
+upOffline: No s'ha pogut comprovar. Tens connexió?
+upGetting: S'està baixant la versió nova. S'obrirà sola.
 intro: Recull cartes de la taula per fer punts. Guanya qui arriba primer a 51. A Gènova també en diuen ciapachinze, «agafa quinze», per la jugada més típica. L'as val 1, les cartes del 2 al 7 el seu número, la sota o jota 8, el cavall o la dama 9 i el rei 10. A les baralles d'oros i copes, els oros fan de diamants i les copes, de cors.
 hTake: Recollir cartes
 take1: Toca una carta per jugar-la. Pot recollir:

@@ -47,6 +47,13 @@ low13: Il tris basso vale 13
 low13Note: 3-3-3 conta per entrambe le bussate. Se disattivato, vale 10.
 pic7: La piccola arriva al 7
 pic7Note: Fino a 7 punti. Se disattivato, si ferma al 6 e a 6 punti.
+updates: Aggiornamenti
+upCheck: Cerca aggiornamenti
+upThis: Questa versione: {when}
+upLook: Cerco una versione più recente
+upLatest: Hai la versione più recente.
+upOffline: Controllo non riuscito. Sei online?
+upGetting: Scarico la nuova versione. Si apre da sola.
 intro: Prendi le carte dal tavolo per fare punti. Vince chi arriva per primo a 51. A Genova si chiama anche ciapachinze, "acchiappa quindici", dalla sua presa più tipica. L'asso vale 1, le carte dal 2 al 7 il loro numero, il fante 8, il cavallo o la donna 9, il re 10. Nei mazzi con denari e coppe, i denari fanno da quadri e le coppe da cuori.
 hTake: Le prese
 take1: Tocca una carta per giocarla. Può prendere:

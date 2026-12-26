@@ -47,6 +47,13 @@ low13: Låg triss ger 13
 low13Note: 3-3-3 räknas som båda knackningarna. Avstängt ger den 10.
 pic7: Piccola går upp till 7:an
 pic7Note: Upp till 7 poäng. Avstängt slutar den vid 6:an, med 6 poäng.
+updates: Uppdateringar
+upCheck: Sök efter uppdateringar
+upThis: Den här versionen: {when}
+upLook: Letar efter en nyare version
+upLatest: Du har den senaste versionen.
+upOffline: Det gick inte att kontrollera. Är du online?
+upGetting: Hämtar den nya versionen. Den öppnas av sig själv.
 intro: Ta in kort från bordet för att få poäng. Först till 51 vinner. I Genua kallas spelet också ciapachinze, ”ta femton”, efter sitt mest typiska drag. Ess är 1, 2 till 7 har sitt eget värde, knekt är 8, riddare eller dam 9 och kung 10. I kortlekar med mynt och bägare motsvarar mynt ruter och bägare hjärter.
 hTake: Ta in kort
 take1: Tryck på ett kort för att spela det. Det kan ta in:

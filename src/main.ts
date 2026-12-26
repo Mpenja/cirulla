@@ -12,6 +12,7 @@ import { ENDING_MS, drop, lanterna } from './ending';
 import { DECKS, cardUrl, deckById, type Deck } from './decks';
 import { LANGS, RTL, cardText, digits, first, list, loadLang, rankName, setSuits, t } from './i18n';
 import { setSound, sfx, unlock } from './sound';
+import { BUILT, check, keepFresh, renew, wasAtTable } from './update';
 
 interface Settings { lang: string; deck: string; backs: Record<string, string>; level: Level; n: 2 | 4; rules: Rules; sound: boolean; table: TableId; fast: boolean }
 interface Saved { s: State; opening: boolean; result: { sc: [SideScore, SideScore]; winner: number } | null; level: Level }
@@ -73,6 +74,7 @@ function title(): HTMLElement {
 }
 
 function home() {
+  if (renew()) return;
   run++; screen = 'home'; app.replaceChildren();
   const fan = h('div', { class: 'fan' });
   (deckById(set.deck).french ? ['b8', 'c10', 'd7', 's9', 'd8'] : ['b1', 'd1', 'd7', 's1', 'c1']).forEach((id, i) => { const e = img(id); e.style.transform = `translateX(-50%) rotate(${(i - 2) * 16}deg)`; fan.append(e); });
@@ -132,6 +134,11 @@ function toggle(label: string, note: string, cur: boolean, f: (v: boolean) => vo
   const b = h('button', { class: 'row', role: 'switch', 'aria-checked': cur, on: () => { cur = !cur; b.setAttribute('aria-checked', String(cur)); f(cur); apply(); } }, h('span', {}, label, h('small', {}, note)), h('span', { class: 'sw' }));
   return b;
 }
+/** Which version this is, and a way to ask for a newer one. */
+function version() {
+  const says = h('small', { 'aria-live': 'polite' }, t('upThis', { when: BUILT.toLocaleString(set.lang, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) }));
+  return h('button', { class: 'row', 'data-update': '1', on: async () => { says.textContent = t('upLook'); const c = await check(); says.textContent = t(c === 'latest' ? 'upLatest' : c === 'offline' ? 'upOffline' : 'upGetting'); } }, h('span', {}, t('upCheck'), says));
+}
 function tablePicker() {
   const box = h('div', { class: 'backs cloths', role: 'group', 'aria-label': t('table') }), notes = list('tables');
   TABLES.forEach((c, i) => box.append(h('button', { 'aria-pressed': set.table === c.id, 'data-cloth': c.id, on: () => {
@@ -150,7 +157,7 @@ function languages() {
 function options() {
   const row = h('button', { class: 'row lang', 'data-languages': '1', on: languages }), globe = svg('0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.700"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.500 9h17M3.500 15h17"/></g>');
   row.append(globe, h('span', {}, t('language'), h('small', {}, LANGS.find(l => l[0] === set.lang)?.[1] ?? '')), h('span', { class: 'go' }, '›'));
-  sheet(t('options'), row,
+  const e = sheet(t('options'), row,
     H(t('table')), tablePicker(),
     H(t('backsOf', { deck: deckById(set.deck).name })), backPicker(set.deck),
     h('button', { class: 'row', 'data-all-backs': '1', on: allBacks }, h('span', {}, t('allBacks'), h('small', {}, t('allBacksNote'))), h('span', { class: 'go' }, '›')),
@@ -160,7 +167,9 @@ function options() {
     H(t('house')), P('houseNote'),
     h('p', { class: 'lab' }, t('target')), seg(t('target'), ([26, 51, 101] as const).map(v => [digits(v), v] as [string, number]), set.rules.target, v => { set.rules.target = v; }),
     toggle(t('low13'), t('low13Note'), set.rules.stackKnocks, v => { set.rules.stackKnocks = v; }),
-    toggle(t('pic7'), t('pic7Note'), set.rules.piccolaTo7, v => { set.rules.piccolaTo7 = v; }));
+    toggle(t('pic7'), t('pic7Note'), set.rules.piccolaTo7, v => { set.rules.piccolaTo7 = v; }),
+    H(t('updates')), version());
+  e.dataset.options = '1';
 }
 function rules() {
   const li = (key: string) => h('ul', {}, ...list(key).map(x => h('li', {}, x)));
@@ -459,4 +468,9 @@ addEventListener('resize', () => { if (screen === 'table') layout(); });
 addEventListener('keydown', ev => { const el = ev.target as HTMLElement; if ((ev.key === 'Enter' || ev.key === ' ') && el.classList?.contains('card')) { ev.preventDefault(); tap(card(el.dataset.card!)); } });
 if (location.hash === '#test') (window as unknown as { cirulla: unknown }).cirulla = { get game() { return game; }, set game(g) { game = g; }, table, set, home };
 const rotate = document.getElementById('rotate')!;
-void loadLang(set.lang).then(id => { set.lang = id; rotate.textContent = t('rotate'); apply(); home(); document.body.dataset.ready = '1'; });
+void loadLang(set.lang).then(id => { set.lang = id; rotate.textContent = t('rotate'); apply();
+  // a new version may take over on the title screen, or when checking in Options; at the table it waits until you leave or come back
+  keepFresh(() => screen === 'home' && !app.querySelector('.sheet:not([data-options])'), () => screen === 'table');
+  if (wasAtTable() && game) table(false); else home();
+  document.body.dataset.ready = '1';
+});

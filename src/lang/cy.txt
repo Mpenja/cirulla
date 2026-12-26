@@ -47,6 +47,13 @@ low13: 13 am dri cherdyn isel yr un fath
 low13Note: Mae 3-3-3 yn cyfrif fel y ddau gnoc. Os yw wedi'i ddiffodd, 10 yw'r sgôr.
 pic7: Mae'r piccola yn mynd hyd at y 7
 pic7Note: Hyd at 7 pwynt. Os yw wedi'i ddiffodd, mae'n stopio ar y 6, gyda 6 phwynt.
+updates: Diweddariadau
+upCheck: Chwilio am ddiweddariadau
+upThis: Y fersiwn hon: {when}
+upLook: Yn chwilio am fersiwn fwy newydd
+upLatest: Mae'r fersiwn ddiweddaraf gennych chi.
+upOffline: Methu gwirio. Ydych chi ar-lein?
+upGetting: Yn nôl y fersiwn newydd. Bydd yn agor ar ei phen ei hun.
 intro: Cipiwch gardiau oddi ar y bwrdd i sgorio. Y cyntaf i gyrraedd 51 sy'n ennill. Yn Genova mae hefyd yn cael ei alw'n ciapachinze, "cipia bymtheg", ar ôl ei symudiad enwocaf. Mae'r âs yn werth 1, y cardiau o 2 i 7 yn werth eu rhif, y jac yn 8, y marchog neu'r frenhines yn 9 a'r brenin yn 10. Mewn pecynnau â darnau arian a chwpanau, y darnau arian yw'r diemwntau a'r cwpanau yw'r calonnau.
 hTake: Cipio cardiau
 take1: Tapiwch gerdyn i'w chwarae. Gall gipio:

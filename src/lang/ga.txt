@@ -47,6 +47,13 @@ low13: 13 ar thrí cinn ísle mar a chéile
 low13Note: Áirítear 3-3-3 mar an dá chnag. Nuair atá sé múchta, 10 atá air.
 pic7: Téann an piccola go dtí an 7
 pic7Note: Suas le 7 bpointe. Nuair atá sé múchta, stopann sé ag an 6, le 6 phointe.
+updates: Nuashonruithe
+upCheck: Lorg nuashonruithe
+upThis: An leagan seo: {when}
+upLook: Ag lorg leagan níos nuaí
+upLatest: Tá an leagan is nuaí agat.
+upOffline: Níorbh fhéidir seiceáil. An bhfuil tú ar líne?
+upGetting: Tá an leagan nua á fháil. Osclóidh sé leis féin.
 intro: Tóg cártaí ón mbord chun pointí a fháil. An chéad duine a shroicheann 51, is leis an bua. In Genova tugtar ciapachinze air freisin, "beir ar chúig cinn déag", as an mbeart is cáiliúla ann. Is fiú 1 an t-aon, is fiú a n-uimhir féin na cártaí ó 2 go 7, is fiú 8 an cuireata, 9 an ridire nó an bhanríon, agus 10 an rí. I bpacaí a bhfuil boinn agus coirn iontu, is ionann na boinn agus na muileataí, agus is ionann na coirn agus na hairt.
 hTake: Cártaí a thógáil
 take1: Tapáil cárta chun é a imirt. Is féidir leis na rudaí seo a thógáil:

@@ -47,6 +47,13 @@ low13: Three wee anes the same gies ye 13
 low13Note: 3-3-3 coonts as baith chaps. Aff, it gies ye 10.
 pic7: The piccola rins up tae the 7
 pic7Note: Up tae 7 pynts. Aff, it stops at the 6 for 6 pynts.
+updates: Updates
+upCheck: Check for updates
+upThis: This version: {when}
+upLook: Leukin for a newer version
+upLatest: Ye hae the newest version.
+upOffline: Couldna check. Are ye online?
+upGetting: Gettin the new version. It opens by itsel.
 intro: Lift cairts aff the table tae score. First tae 51 wins. In Genoa it's cried ciapachinze and aw, "grup fifteen", efter its best-kent move. The ace is 1, 2 tae 7 are whit they say, the jack is 8, the knicht or queen 9 and the king 10. In packs wi siller and cups, the siller is the diamonts and the cups is the herts.
 hTake: Liftin cairts
 take1: Tap a cairt tae play it. It can lift:

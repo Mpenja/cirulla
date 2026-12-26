@@ -1,16 +1,41 @@
 // The cards and knocks were recorded at a real card table (public/sounds). The chime is made on the spot, and so is a stand-in
 // for each recording in case it can't be loaded.
 const NAMES = [...[1, 2, 3, 4, 5, 6].flatMap(i => [`card${i}`, `deal${i}`]), 'take', 'knock', 'slap', 'sweep', 'shuffle'];
-const files = typeof fetch === 'function' && typeof document !== 'undefined' ? NAMES.map(n => fetch(`${import.meta.env.BASE_URL}sounds/${n}.wav`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).catch(() => null)) : [];
+const files = new Map<string, Promise<ArrayBuffer | null>>();
+/** Fetched once, and again later if it didn't work. */
+function file(n: string) {
+  let f = files.get(n);
+  if (!f) files.set(n, f = fetch(`${import.meta.env.BASE_URL}sounds/${n}.wav`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null).then(b => { if (!b) files.delete(n); return b; }));
+  return f;
+}
+if (typeof fetch === 'function' && typeof document !== 'undefined') NAMES.forEach(n => void file(n));
 const clips = new Map<string, AudioBuffer>();
-let decoding = false;
+let decodedBy: AudioContext | null = null;
 let ctx: AudioContext | null = null;
+/** True once the app has been away. iOS then cuts the sound off, often while still calling it "running", so the next tap starts afresh. */
+let stale = false;
+let waking = -1e9;
 export let soundOn = true;
 export const setSound = (v: boolean) => { soundOn = v; };
-export function unlock() { try { ctx ??= new AudioContext(); if (ctx.state !== 'running') void ctx.resume(); decode(ctx); } catch { /* no sound */ } }
+/** Call from a tap: phones only allow sound to start there. */
+export function unlock() {
+  try {
+    const now = performance.now();
+    if (ctx && (stale || (ctx.state !== 'running' && now - waking > 600))) { ctx.onstatechange = null; ctx.close().catch(() => {}); ctx = null; }
+    if (!ctx) { const c = ctx = new AudioContext(); c.onstatechange = () => { if ((c.state as string) === 'interrupted') stale = true; }; }
+    stale = false;
+    if (ctx.state !== 'running') { waking = now; ctx.resume().catch(() => {}); }
+    decode(ctx);
+  } catch { /* no sound */ }
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') stale = true; else void ctx?.resume().catch(() => {}); });
+  addEventListener('pageshow', e => { if (e.persisted) stale = true; });
+  for (const t of ['touchend', 'click', 'keydown']) addEventListener(t, () => { if (stale || (ctx && ctx.state !== 'running')) unlock(); }, { capture: true, passive: true });
+}
 function decode(c: AudioContext) {
-  if (decoding) return; decoding = true;
-  NAMES.forEach(async (n, i) => { const b = await files[i]; if (b) try { clips.set(n, await c.decodeAudioData(b)); } catch { /* the stand-in plays */ } });
+  if (decodedBy === c || clips.size === NAMES.length) return; decodedBy = c;
+  NAMES.forEach(async n => { if (clips.has(n)) return; const b = await file(n); if (b) try { clips.set(n, await c.decodeAudioData(b.slice(0))); } catch { /* the stand-in plays */ } });
 }
 /** Plays a recording. Says whether it could. */
 function clip(name: string, at = 0, vol = 1) {
@@ -34,7 +59,8 @@ function tone(at: number, from: number, to: number, len: number, vol: number, ty
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
   o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len);
 }
-const on = () => soundOn && ctx?.state === 'running';
+/** Just after a tap the sound may still be waking up; what is asked for then plays a moment later. */
+const on = () => soundOn && !!ctx && (ctx.state === 'running' || performance.now() - waking < 600);
 export const sfx = {
   card() { if (on() && !clip(`card${other()}`)) noise(0, 0.07, 2600, 0.5); },
   take() { if (on() && !clip('take')) { noise(0, 0.09, 1500, 0.4); noise(0.06, 0.09, 1900, 0.35); } },

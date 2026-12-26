@@ -47,6 +47,13 @@ low13: Tre ens lave giver 13
 low13Note: 3-3-3 tæller for begge meldinger. Slået fra giver det 10.
 pic7: Piccola går helt op til 7'eren
 pic7Note: Op til 7 point. Slået fra stopper den ved 6'eren med 6 point.
+updates: Opdateringer
+upCheck: Søg efter opdateringer
+upThis: Denne version: {when}
+upLook: Leder efter en nyere version
+upLatest: Du har den nyeste version.
+upOffline: Kunne ikke tjekke. Er du online?
+upGetting: Henter den nye version. Den åbner af sig selv.
 intro: Tag kort fra bordet for at få point. Den første, der når 51, vinder. I Genova kaldes spillet også ciapachinze, »snup femten«, efter det mest typiske træk. Es er 1, 2 til 7 har deres egen værdi, knægt er 8, ridder eller dame 9 og konge 10. I kortspil med mønter og bægre svarer mønter til ruder og bægre til hjerter.
 hTake: At tage kort
 take1: Tryk på et kort for at spille det. Det kan tage:

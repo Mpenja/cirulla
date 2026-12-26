@@ -47,6 +47,13 @@ low13: Pienet kolmoset tuovat 13
 low13Note: 3-3-3 lasketaan molemmiksi koputuksiksi. Pois päältä se tuo 10.
 pic7: Piccola jatkuu seiskaan asti
 pic7Note: Enintään 7 pistettä. Pois päältä se päättyy kuutoseen ja 6 pisteeseen.
+updates: Päivitykset
+upCheck: Tarkista päivitykset
+upThis: Tämä versio: {when}
+upLook: Etsitään uudempaa versiota
+upLatest: Sinulla on uusin versio.
+upOffline: Tarkistus ei onnistunut. Onko sinulla verkkoyhteys?
+upGetting: Haetaan uutta versiota. Se avautuu itsestään.
 intro: Kerää kortteja pöydästä ja saat pisteitä. Ensimmäisenä 51 pisteeseen päässyt voittaa. Genovassa pelin toinen nimi on ciapachinze, ”nappaa viisitoista”, sen tunnetuimman siirron mukaan. Ässä on 1, kortit 2–7 ovat arvonsa mukaisia, sotamies on 8, ritari tai rouva 9 ja kuningas 10. Pakoissa, joissa on kolikoita ja maljoja, kolikot vastaavat ruutuja ja maljat herttoja.
 hTake: Korttien ottaminen
 take1: Pelaa kortti napauttamalla sitä. Sillä voi ottaa:
