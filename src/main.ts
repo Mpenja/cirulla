@@ -454,6 +454,7 @@ function explainer(name: string, zena: string, meaning: string, body: Kid[]) {
   veil.addEventListener('click', ev => { if (ev.target === veil) close(); });
   addEventListener('keydown', esc); app.append(veil); ok.focus({ preventScroll: true });
 }
+addEventListener('dblclick', ev => ev.preventDefault(), { passive: false }); // some versions of Safari zoom on a double tap whatever the style says
 addEventListener('resize', () => { if (screen === 'table') layout(); });
 addEventListener('keydown', ev => { const el = ev.target as HTMLElement; if ((ev.key === 'Enter' || ev.key === ' ') && el.classList?.contains('card')) { ev.preventDefault(); tap(card(el.dataset.card!)); } });
 if (location.hash === '#test') (window as unknown as { cirulla: unknown }).cirulla = { get game() { return game; }, set game(g) { game = g; }, table, set, home };

@@ -101,3 +101,19 @@ for (const [who, n, win] of [['you win', 2, true], ['you lose', 2, false], ['you
   await page.getByRole('button', { name: 'Vedi i punti' }).click(); await expect(end).toHaveCount(0); await page.waitForTimeout(300); await shot(page, `ending-card-${n}-${win}`);
   const again = page.getByRole('button', { name: 'Rivincita' }); await expect(again).toHaveCSS('background-color', 'rgb(31, 122, 74)'); await again.click(); await expect(page.locator('.points')).toHaveCount(0);
 });
+test.describe('on a touch screen', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test('two quick taps never zoom, and two fingers still do', async ({ page }) => {
+    await page.goto('/#test'); await page.waitForSelector('body[data-ready]'); await page.getByRole('button', { name: 'New game' }).tap(); await page.waitForTimeout(6500);
+    const scale = () => page.evaluate(() => visualViewport!.scale), first = await scale();
+    expect(await page.evaluate(() => [...document.querySelectorAll('body, body *')].filter(e => getComputedStyle(e).touchAction !== 'manipulation').length)).toBe(0);
+    // Chrome never zooms on a double tap on a page like this, so the check above is the one that counts for Safari
+    for (const [x, y] of [[195, 400], [60, 560], [195, 760]] as const) { await page.touchscreen.tap(x, y); await page.waitForTimeout(60); await page.touchscreen.tap(x, y); await page.waitForTimeout(500); }
+    expect(await scale()).toBe(first);
+    const cdp = await page.context().newCDPSession(page), at = (d: number) => [{ x: 195, y: 400 - d, id: 0 }, { x: 195, y: 400 + d, id: 1 }];
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(40) });
+    for (let d = 50; d <= 160; d += 10) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(d) }); await page.waitForTimeout(16); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(400);
+    expect(await scale()).toBeGreaterThan(first * 1.3);
+  });
+});
